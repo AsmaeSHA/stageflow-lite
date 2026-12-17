@@ -1,0 +1,30 @@
+# Build
+target/
+build/
+*.class
+
+# Bases de données locales (H2)
+*.db
+*.mv.db
+*.trace.db
+data/
+
+# Secrets : ne jamais versionner
+.env
+*.env
+application-local.properties
+
+# IDE / système
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Playwright / Node
+node_modules/
+test-results/
+playwright-report/
+
+# SonarQube
+.scannerwork/
