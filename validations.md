@@ -11,3 +11,5 @@ Par : initiales de la personne qui a pris la décision (AS, HA, IK, CH).
 | 18/12 | specification.md | résultat | Rédaction de specification.md | ACCEPTÉ | — | CH |
 | 18/12 | donnees.md | plan | Plan de rédaction de donnees.md | VALIDÉ AVEC MODIFICATIONS | Ajout statut ACCEPTEE (EF-08/EF-10) ; Offre.motifRefus et postesAttribues ; correction EF-06 au lieu de EF-03/06 | CH |
 | 18/12 | donnees.md | résultat | Rédaction de donnees.md | ACCEPTÉ | — | CH |
+| 18/12 | architecture.md | plan | Plan de rédaction de architecture.md | VALIDÉ AVEC MODIFICATIONS | Règle ArchUnit pour config (aucune couche ne dépend de config) ; accès refusé → HTTP 403 (EF-02) ; alignement RG-02 avec donnees.md | CH |
+| 18/12 | architecture.md | résultat | Rédaction de architecture.md | ACCEPTÉ | — | CH |
