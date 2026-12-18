@@ -23,4 +23,6 @@ Les commits de l'agent sont préfixés `[agent]`, les retouches manuelles `[manu
 ## Chaymae (CH)
 
 | Date | Début | Fin | Durée | Étape | Messages à l'agent | Requêtes consommées | Remarque |
-|---|---|---|---|---|---|---|---|
+| 18/12 | 16:15 | 16:22 | 7 min | Rédaction `projet.md` | 3 | [à relever dans FCC] | plan → VALIDÉ AVEC MODIFICATIONS → ACCEPTÉ |
+| 18/12 | 16:28 | 16:33 | 5 min | Rédaction `specification.md` | 3 | [à relever dans FCC] | plan → VALIDÉ AVEC MODIFICATIONS → ACCEPTÉ |
+| 18/12 | 16:34 | 16:50 | 16 min | Rédaction `donnees.md` | 3 | [à relever dans FCC] | plan → VALIDÉ AVEC MODIFICATIONS → ACCEPTÉ (réponse lente ~11 min sur la génération) |

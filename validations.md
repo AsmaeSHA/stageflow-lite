@@ -5,4 +5,9 @@ Type : `plan` ou `résultat`. Décision : `VALIDÉ`, `VALIDÉ AVEC MODIFICATIONS
 Par : initiales de la personne qui a pris la décision (AS, HA, IK, CH).
 
 | Date | Étape | Type | Objet | Décision | Défauts ou modifications | Par |
-|---|---|---|---|---|---|---|
+| 18/12 | projet.md | plan | Plan de rédaction de projet.md | VALIDÉ AVEC MODIFICATIONS | H2 mémoire pour test ; retrait dépendance bcrypt séparée ; DataInitializer BCrypt (ENF-01) ; cohérence Q-1..Q-4 et couches web/application/domaine/persistance ; vérification modèle fcc-claude | CH |
+| 18/12 | projet.md | résultat | Rédaction de projet.md | ACCEPTÉ | — | CH |
+| 18/12 | specification.md | plan | Plan de rédaction de specification.md | VALIDÉ AVEC MODIFICATIONS | Retrait statut brouillon sur candidature et ajout RETENUE dans actives ; US-08 dépend aussi de US-07 ; matrice RG-01/RG-02/EF-02 ; retrait/recandidature ; numérotation Q-5..Q-8 | CH |
+| 18/12 | specification.md | résultat | Rédaction de specification.md | ACCEPTÉ | — | CH |
+| 18/12 | donnees.md | plan | Plan de rédaction de donnees.md | VALIDÉ AVEC MODIFICATIONS | Ajout statut ACCEPTEE (EF-08/EF-10) ; Offre.motifRefus et postesAttribues ; correction EF-06 au lieu de EF-03/06 | CH |
+| 18/12 | donnees.md | résultat | Rédaction de donnees.md | ACCEPTÉ | — | CH |
