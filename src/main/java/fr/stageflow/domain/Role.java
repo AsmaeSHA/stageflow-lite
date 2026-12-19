@@ -1,0 +1,17 @@
+package fr.stageflow.domain;
+
+public enum Role {
+    ETUDIANT("Étudiant"),
+    TUTEUR("Tuteur entreprise"),
+    RESPONSABLE("Responsable de filière");
+
+    private final String libelle;
+
+    Role(String libelle) {
+        this.libelle = libelle;
+    }
+
+    public String getLibelle() {
+        return libelle;
+    }
+}

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: entete('Offres de la filière')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navigation}"></header>
+<main id="contenu" tabindex="-1">
+<div th:replace="~{fragments/layout :: messages}"></div>
+<h1>Offres de ma filière</h1>
+<p th:if="${#lists.isEmpty(offres)}">Aucune offre soumise ou publiée.</p>
+<table th:unless="${#lists.isEmpty(offres)}">
+    <caption>Offres de la filière</caption>
+    <thead><tr><th scope="col">Titre</th><th scope="col">Entreprise</th><th scope="col">Lieu</th><th scope="col">Statut</th></tr></thead>
+    <tbody>
+    <tr th:each="o : ${offres}">
+        <td><a th:href="@{/responsable/offres/{id}(id=${o.id})}" th:text="${o.titre}"></a></td>
+        <td th:text="${o.entreprise.nom}"></td>
+        <td th:text="${o.lieu}"></td>
+        <td><span class="badge" th:text="${o.statut.libelle}"></span></td>
+    </tr>
+    </tbody>
+</table>
+</main>
+</body>
+</html>

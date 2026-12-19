@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: entete('Tableau de bord')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navigation}"></header>
+<main id="contenu" tabindex="-1">
+<div th:replace="~{fragments/layout :: messages}"></div>
+<h1>Tableau de bord — <span th:text="${tableau.filiere}"></span></h1>
+<h2>Offres par statut</h2>
+<div class="stats">
+    <div class="stat" th:each="e : ${tableau.offresParStatut}">
+        <div class="valeur" th:text="${e.value}"></div>
+        <div th:text="${e.key.libelle}"></div>
+    </div>
+</div>
+<h2>Candidatures et placement</h2>
+<div class="stats">
+    <div class="stat"><div class="valeur" th:text="${tableau.nombreCandidatures}"></div><div>Candidatures</div></div>
+    <div class="stat"><div class="valeur" th:text="${#numbers.formatDecimal(tableau.tauxPlacement, 1, 1, 'COMMA')} + ' %'"></div>
+        <div>Taux de placement (<span th:text="${tableau.etudiantsPlaces}"></span> / <span th:text="${tableau.etudiantsFiliere}"></span> étudiants)</div></div>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: entete('Candidature')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navigation}"></header>
+<main id="contenu" tabindex="-1">
+<div th:replace="~{fragments/layout :: messages}"></div>
+<h1>Candidature : <span th:text="${candidature.offre.titre}"></span></h1>
+<div class="carte">
+    <p><strong>Statut :</strong> <span class="badge" th:text="${candidature.statut.libelle}"></span></p>
+    <h2>Ma lettre de motivation</h2>
+    <p th:text="${candidature.lettreMotivation}"></p>
+</div>
+<table th:replace="~{fragments/layout :: historique(${historique})}"></table>
+<p><a th:href="@{/etudiant/candidatures}">Retour à mes candidatures</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: entete('Offre')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navigation}"></header>
+<main id="contenu" tabindex="-1">
+<div th:replace="~{fragments/layout :: messages}"></div>
+<h1 th:text="${titrePage}">Offre</h1>
+<form class="carte" th:action="@{${action}}" th:object="${offreForm}" method="post" novalidate>
+    <div class="message erreur" role="alert" th:if="${#fields.hasErrors('*')}">Le formulaire contient des erreurs.</div>
+    <label for="titre">Titre</label>
+    <input type="text" id="titre" th:field="*{titre}" required>
+    <p class="champ-erreur" th:if="${#fields.hasErrors('titre')}" th:errors="*{titre}"></p>
+    <label for="description">Description</label>
+    <textarea id="description" th:field="*{description}" rows="6" required></textarea>
+    <p class="champ-erreur" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></p>
+    <label for="filiereId">Filière ciblée</label>
+    <select id="filiereId" th:field="*{filiereId}" required>
+        <option value="">— Choisir —</option>
+        <option th:each="f : ${filieres}" th:value="${f.id}" th:text="${f.nom}"></option>
+    </select>
+    <p class="champ-erreur" th:if="${#fields.hasErrors('filiereId')}" th:errors="*{filiereId}"></p>
+    <label for="dureeSemaines">Durée (semaines)</label>
+    <input type="number" id="dureeSemaines" th:field="*{dureeSemaines}" required>
+    <p class="champ-erreur" th:if="${#fields.hasErrors('dureeSemaines')}" th:errors="*{dureeSemaines}"></p>
+    <label for="lieu">Lieu</label>
+    <input type="text" id="lieu" th:field="*{lieu}" required>
+    <p class="champ-erreur" th:if="${#fields.hasErrors('lieu')}" th:errors="*{lieu}"></p>
+    <label for="nombrePostes">Nombre de postes</label>
+    <input type="number" id="nombrePostes" th:field="*{nombrePostes}" required>
+    <p class="champ-erreur" th:if="${#fields.hasErrors('nombrePostes')}" th:errors="*{nombrePostes}"></p>
+    <p><button type="submit">Enregistrer</button> <a class="bouton secondaire" th:href="@{/tuteur/offres}">Annuler</a></p>
+</form>
+</main>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: entete('Candidature')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navigation}"></header>
+<main id="contenu" tabindex="-1">
+<div th:replace="~{fragments/layout :: messages}"></div>
+<h1>Candidature de <span th:text="${candidature.etudiant.nomComplet}"></span></h1>
+<div class="carte">
+    <p><strong>Offre :</strong> <a th:href="@{/tuteur/offres/{id}(id=${candidature.offre.id})}" th:text="${candidature.offre.titre}"></a></p>
+    <p><strong>Statut :</strong> <span class="badge" th:text="${candidature.statut.libelle}"></span></p>
+    <h2>Lettre de motivation</h2>
+    <p th:text="${candidature.lettreMotivation}"></p>
+    <div class="actions">
+        <form th:if="${candidature.statut.name() == 'SOUMISE'}" th:action="@{/tuteur/candidatures/{id}/traiter(id=${candidature.id})}" method="post">
+            <input type="hidden" name="statut" value="EN_ETUDE"><button type="submit">Passer en étude</button></form>
+        <form th:if="${candidature.statut.name() == 'EN_ETUDE'}" th:action="@{/tuteur/candidatures/{id}/traiter(id=${candidature.id})}" method="post">
+            <input type="hidden" name="statut" value="RETENUE"><button type="submit">Retenir</button></form>
+        <form th:if="${candidature.statut.name() == 'EN_ETUDE'}" th:action="@{/tuteur/candidatures/{id}/traiter(id=${candidature.id})}" method="post">
+            <input type="hidden" name="statut" value="REFUSEE"><button type="submit" class="danger">Refuser</button></form>
+    </div>
+</div>
+<table th:replace="~{fragments/layout :: historique(${historique})}"></table>
+</main>
+</body>
+</html>

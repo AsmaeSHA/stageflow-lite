@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="entete(titre)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titre} + ' — StageFlow Lite'">StageFlow Lite</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="site" th:fragment="navigation">
+    <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+    <a class="marque" th:href="@{/}">StageFlow Lite</a>
+    <nav aria-label="Navigation principale" sec:authorize="isAuthenticated()">
+        <ul>
+            <li sec:authorize="hasRole('ETUDIANT')"><a th:href="@{/etudiant/offres}">Offres</a></li>
+            <li sec:authorize="hasRole('ETUDIANT')"><a th:href="@{/etudiant/candidatures}">Mes candidatures</a></li>
+            <li sec:authorize="hasRole('TUTEUR')"><a th:href="@{/tuteur/offres}">Mes offres</a></li>
+            <li sec:authorize="hasRole('TUTEUR')"><a th:href="@{/tuteur/offres/nouvelle}">Nouvelle offre</a></li>
+            <li sec:authorize="hasRole('RESPONSABLE')"><a th:href="@{/responsable/tableau-de-bord}">Tableau de bord</a></li>
+            <li sec:authorize="hasRole('RESPONSABLE')"><a th:href="@{/responsable/offres}">Offres de la filière</a></li>
+        </ul>
+    </nav>
+    <div class="utilisateur" sec:authorize="isAuthenticated()">
+        <span>Connecté : <strong sec:authentication="name">utilisateur</strong></span>
+        <form th:action="@{/deconnexion}" method="post">
+            <button type="submit" class="secondaire">Se déconnecter</button>
+        </form>
+    </div>
+</header>
+<div th:fragment="messages">
+    <div class="message erreur" role="alert" th:if="${erreur}" th:text="${erreur}"></div>
+    <div class="message succes" role="status" th:if="${succes}" th:text="${succes}"></div>
+</div>
+<table th:fragment="historique(items)">
+    <caption>Historique des changements de statut</caption>
+    <thead><tr><th scope="col">Date</th><th scope="col">Par</th><th scope="col">Ancien statut</th><th scope="col">Nouveau statut</th><th scope="col">Commentaire</th></tr></thead>
+    <tbody>
+    <tr th:each="h : ${items}">
+        <td th:text="${#temporals.format(h.date, 'dd/MM/yyyy HH:mm')}"></td>
+        <td th:text="${h.acteur}"></td>
+        <td th:text="${h.ancienStatut != null ? h.ancienStatut : '—'}"></td>
+        <td th:text="${h.nouveauStatut}"></td>
+        <td th:text="${h.commentaire}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

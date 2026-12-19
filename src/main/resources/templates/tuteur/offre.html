@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: entete('Offre')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navigation}"></header>
+<main id="contenu" tabindex="-1">
+<div th:replace="~{fragments/layout :: messages}"></div>
+<h1 th:text="${offre.titre}"></h1>
+<div class="carte">
+    <p><strong>Statut :</strong> <span class="badge" th:text="${offre.statut.libelle}"></span></p>
+    <p th:if="${offre.motifRefus != null and offre.statut.name() == 'BROUILLON'}"><strong>Dernier refus du responsable :</strong> <span th:text="${offre.motifRefus}"></span></p>
+    <p><strong>Filière :</strong> <span th:text="${offre.filiere.nom}"></span> — <strong>Lieu :</strong> <span th:text="${offre.lieu}"></span> — <strong>Durée :</strong> <span th:text="${offre.dureeSemaines}"></span> semaines — <strong>Postes attribués :</strong> <span th:text="${offre.postesAttribues} + ' / ' + ${offre.nombrePostes}"></span></p>
+    <p th:text="${offre.description}"></p>
+    <div class="actions" th:if="${offre.statut.name() == 'BROUILLON'}">
+        <a class="bouton secondaire" th:href="@{/tuteur/offres/{id}/modifier(id=${offre.id})}">Modifier</a>
+        <form th:action="@{/tuteur/offres/{id}/soumettre(id=${offre.id})}" method="post"><button type="submit">Soumettre</button></form>
+    </div>
+</div>
+<h2>Candidatures reçues</h2>
+<p th:if="${#lists.isEmpty(candidatures)}">Aucune candidature pour le moment.</p>
+<table th:unless="${#lists.isEmpty(candidatures)}">
+    <caption>Candidatures reçues</caption>
+    <thead><tr><th scope="col">Étudiant</th><th scope="col">Statut</th><th scope="col">Détail</th></tr></thead>
+    <tbody>
+    <tr th:each="c : ${candidatures}">
+        <td th:text="${c.etudiant.nomComplet}"></td>
+        <td><span class="badge" th:text="${c.statut.libelle}"></span></td>
+        <td><a th:href="@{/tuteur/candidatures/{id}(id=${c.id})}">Voir / traiter</a></td>
+    </tr>
+    </tbody>
+</table>
+<h2>Historique</h2>
+<table th:replace="~{fragments/layout :: historique(${historique})}"></table>
+<p><a th:href="@{/tuteur/offres}">Retour aux offres</a></p>
+</main>
+</body>
+</html>
