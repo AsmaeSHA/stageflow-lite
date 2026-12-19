@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Connexion')}"></head>
+<body>
+<header class="site"><strong>StageFlow Lite</strong></header>
+<main id="contenu">
+  <h1>Connexion</h1>
+  <div class="alerte erreur" role="alert" th:if="${param.error}">Identifiant ou mot de passe incorrect.</div>
+  <div class="alerte succes" role="status" th:if="${param.logout}">Vous êtes déconnecté.</div>
+  <form class="carte" th:action="@{/login}" method="post">
+    <label for="username">Identifiant</label>
+    <input type="text" id="username" name="username" autocomplete="username" required autofocus>
+    <label for="password">Mot de passe</label>
+    <input type="password" id="password" name="password" autocomplete="current-password" required>
+    <p><button class="action" type="submit">Se connecter</button></p>
+  </form>
+</main>
+</body>
+</html>

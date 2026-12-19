@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Accès refusé')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: entete}"></header>
+<main id="contenu">
+  <h1>Accès refusé</h1>
+  <p>Vous n'avez pas le droit d'accéder à cette ressource.</p>
+  <p><a class="bouton" th:href="@{/}">Retour à l'accueil</a></p>
+</main>
+</body>
+</html>

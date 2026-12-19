@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Offre')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: entete}"></header>
+<main id="contenu">
+  <h1 th:text="${offre.titre}"></h1>
+  <th:block th:replace="~{fragments/layout :: messages}"></th:block>
+  <div class="carte">
+    <p><strong>Entreprise :</strong> <span th:text="${offre.entreprise.nom}"></span></p>
+    <p><strong>Lieu :</strong> <span th:text="${offre.lieu}"></span> — <strong>Durée :</strong> <span th:text="${offre.dureeSemaines}"></span> semaines
+       — <strong>Postes restants :</strong> <span th:text="${offre.postesRestants()}"></span> / <span th:text="${offre.nombrePostes}"></span></p>
+    <p><strong>Statut :</strong> <span class="badge" th:text="${offre.statut.libelle}"></span></p>
+    <p style="white-space:pre-line" th:text="${offre.description}"></p>
+  </div>
+  <p th:if="${dejaCandidate}">Vous avez déjà candidaté à cette offre. <a th:href="@{/etudiant/candidatures}">Voir mes candidatures</a></p>
+  <form class="carte" th:if="${!dejaCandidate and offre.statut.name() == 'PUBLIEE'}" method="post" th:action="@{/etudiant/offres/{id}/candidature(id=${offre.id})}">
+    <h2>Candidater</h2>
+    <label for="lettre">Lettre de motivation</label>
+    <textarea id="lettre" name="lettre" rows="8" maxlength="4000" required></textarea>
+    <p><button class="action" type="submit">Envoyer ma candidature</button></p>
+  </form>
+  <p><a th:href="@{/etudiant/offres}">← Retour aux offres</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Offre')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: entete}"></header>
+<main id="contenu">
+  <h1 th:text="${offre == null} ? 'Nouvelle offre' : 'Modifier l\'offre'"></h1>
+  <th:block th:replace="~{fragments/layout :: messages}"></th:block>
+  <form class="carte" method="post" th:object="${offreForm}"
+        th:action="${offre == null} ? @{/tuteur/offres} : @{/tuteur/offres/{id}(id=${offre.id})}">
+    <label for="titre">Titre</label>
+    <input type="text" id="titre" th:field="*{titre}" required>
+    <span class="champ-erreur" th:errors="*{titre}"></span>
+    <label for="description">Description</label>
+    <textarea id="description" th:field="*{description}" rows="6" required></textarea>
+    <span class="champ-erreur" th:errors="*{description}"></span>
+    <label for="filiereId">Filière ciblée</label>
+    <select id="filiereId" th:field="*{filiereId}" required>
+      <option value="">— Choisir —</option>
+      <option th:each="f : ${filieres}" th:value="${f.id}" th:text="${f.nom}"></option>
+    </select>
+    <span class="champ-erreur" th:errors="*{filiereId}"></span>
+    <label for="dureeSemaines">Durée (semaines)</label>
+    <input type="number" id="dureeSemaines" th:field="*{dureeSemaines}" min="1" max="52" required>
+    <span class="champ-erreur" th:errors="*{dureeSemaines}"></span>
+    <label for="lieu">Lieu</label>
+    <input type="text" id="lieu" th:field="*{lieu}" required>
+    <span class="champ-erreur" th:errors="*{lieu}"></span>
+    <label for="nombrePostes">Nombre de postes</label>
+    <input type="number" id="nombrePostes" th:field="*{nombrePostes}" min="1" max="100" required>
+    <span class="champ-erreur" th:errors="*{nombrePostes}"></span>
+    <p><button class="action" type="submit">Enregistrer</button> <a th:href="@{/tuteur/offres}">Annuler</a></p>
+  </form>
+</main>
+</body>
+</html>

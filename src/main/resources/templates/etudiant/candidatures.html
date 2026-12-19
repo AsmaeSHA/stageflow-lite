@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Mes candidatures')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: entete}"></header>
+<main id="contenu">
+  <h1>Mes candidatures</h1>
+  <th:block th:replace="~{fragments/layout :: messages}"></th:block>
+  <p th:if="${candidatures.isEmpty()}">Vous n'avez encore aucune candidature.</p>
+  <table th:unless="${candidatures.isEmpty()}">
+    <caption>Candidatures (5 actives au maximum)</caption>
+    <thead><tr><th scope="col">Offre</th><th scope="col">Entreprise</th><th scope="col">Statut</th><th scope="col">Actions</th></tr></thead>
+    <tbody>
+      <tr th:each="c : ${candidatures}">
+        <td><a th:href="@{/etudiant/offres/{id}(id=${c.offre.id})}" th:text="${c.offre.titre}"></a></td>
+        <td th:text="${c.offre.entreprise.nom}"></td>
+        <td><span class="badge" th:text="${c.statut.libelle}"></span></td>
+        <td>
+          <form class="inline" method="post" th:if="${c.statut.name() == 'RETENUE'}" th:action="@{/etudiant/candidatures/{id}/accepter(id=${c.id})}">
+            <button class="action" type="submit">Accepter le stage</button>
+          </form>
+          <form class="inline" method="post" th:if="${c.statut.name() == 'SOUMISE' or c.statut.name() == 'EN_ETUDE'}" th:action="@{/etudiant/candidatures/{id}/retirer(id=${c.id})}">
+            <button class="action danger" type="submit">Retirer</button>
+          </form>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

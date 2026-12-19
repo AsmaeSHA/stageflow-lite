@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Offre')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: entete}"></header>
+<main id="contenu">
+  <h1 th:text="${offre.titre}"></h1>
+  <th:block th:replace="~{fragments/layout :: messages}"></th:block>
+  <div class="carte">
+    <p><strong>Statut :</strong> <span class="badge" th:text="${offre.statut.libelle}"></span>
+       — <strong>Filière :</strong> <span th:text="${offre.filiere.nom}"></span></p>
+    <p><strong>Lieu :</strong> <span th:text="${offre.lieu}"></span> — <strong>Durée :</strong> <span th:text="${offre.dureeSemaines}"></span> semaines
+       — <strong>Postes attribués :</strong> <span th:text="${offre.postesAttribues} + ' / ' + ${offre.nombrePostes}"></span></p>
+    <p th:if="${offre.motifRefus != null}"><strong>Motif du dernier refus :</strong> <span th:text="${offre.motifRefus}"></span></p>
+    <p style="white-space:pre-line" th:text="${offre.description}"></p>
+    <div th:if="${offre.statut.name() == 'BROUILLON'}">
+      <a class="bouton" th:href="@{/tuteur/offres/{id}/modifier(id=${offre.id})}">Modifier</a>
+      <form class="inline" method="post" th:action="@{/tuteur/offres/{id}/soumettre(id=${offre.id})}">
+        <button class="action" type="submit">Soumettre au responsable</button>
+      </form>
+    </div>
+  </div>
+  <h2>Candidatures reçues</h2>
+  <p th:if="${candidatures.isEmpty()}">Aucune candidature pour le moment.</p>
+  <table th:unless="${candidatures.isEmpty()}">
+    <caption>Candidatures</caption>
+    <thead><tr><th scope="col">Étudiant</th><th scope="col">Statut</th><th scope="col">Actions</th></tr></thead>
+    <tbody>
+      <tr th:each="c : ${candidatures}">
+        <td><a th:href="@{/tuteur/candidatures/{id}(id=${c.id})}" th:text="${c.etudiant.nomComplet}"></a></td>
+        <td><span class="badge" th:text="${c.statut.libelle}"></span></td>
+        <td th:if="${offre.statut.name() == 'PUBLIEE'}">
+          <form class="inline" method="post" th:if="${c.statut.name() == 'SOUMISE'}" th:action="@{/tuteur/candidatures/{id}/etude(id=${c.id})}">
+            <button class="action" type="submit">Mettre en étude</button></form>
+          <th:block th:if="${c.statut.name() == 'EN_ETUDE'}">
+            <form class="inline" method="post" th:action="@{/tuteur/candidatures/{id}/retenir(id=${c.id})}">
+              <button class="action" type="submit">Retenir</button></form>
+            <form class="inline" method="post" th:action="@{/tuteur/candidatures/{id}/refuser(id=${c.id})}">
+              <button class="action danger" type="submit">Refuser</button></form>
+          </th:block>
+        </td>
+        <td th:unless="${offre.statut.name() == 'PUBLIEE'}">—</td>
+      </tr>
+    </tbody>
+  </table>
+  <h2>Historique</h2>
+  <table th:replace="~{fragments/layout :: historique(${historique})}"></table>
+</main>
+</body>
+</html>

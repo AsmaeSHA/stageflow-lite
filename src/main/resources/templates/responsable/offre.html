@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Offre')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: entete}"></header>
+<main id="contenu">
+  <h1 th:text="${offre.titre}"></h1>
+  <th:block th:replace="~{fragments/layout :: messages}"></th:block>
+  <div class="carte">
+    <p><strong>Entreprise :</strong> <span th:text="${offre.entreprise.nom}"></span> — <strong>Statut :</strong> <span class="badge" th:text="${offre.statut.libelle}"></span></p>
+    <p><strong>Lieu :</strong> <span th:text="${offre.lieu}"></span> — <strong>Durée :</strong> <span th:text="${offre.dureeSemaines}"></span> semaines
+       — <strong>Postes :</strong> <span th:text="${offre.postesAttribues} + ' / ' + ${offre.nombrePostes}"></span></p>
+    <p style="white-space:pre-line" th:text="${offre.description}"></p>
+  </div>
+  <div class="carte" th:if="${offre.statut.name() == 'SOUMISE'}">
+    <form method="post" th:action="@{/responsable/offres/{id}/publier(id=${offre.id})}">
+      <button class="action" type="submit">Publier l'offre</button>
+    </form>
+    <form method="post" th:action="@{/responsable/offres/{id}/refuser(id=${offre.id})}">
+      <label for="motif">Motif du refus</label>
+      <textarea id="motif" name="motif" rows="3" maxlength="1000" required></textarea>
+      <p><button class="action danger" type="submit">Refuser l'offre</button></p>
+    </form>
+  </div>
+  <h2>Historique</h2>
+  <table th:replace="~{fragments/layout :: historique(${historique})}"></table>
+  <p><a th:href="@{/responsable/offres}">← Retour</a></p>
+</main>
+</body>
+</html>
