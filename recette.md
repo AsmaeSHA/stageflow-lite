@@ -113,25 +113,146 @@ Les scénarios couvrent les dix exigences fonctionnelles (EF-01 à EF-10) et les
 
 ## EF-06 — Candidature
 
-*Scénarios à compléter par Chaymae.*
+### R-EF06-01 — Déposer une candidature à une offre publiée
+
+**Préalable :** Un étudiant est connecté et une offre publiée est disponible dans sa filière.
+
+**Action :** L'étudiant candidate à cette offre en fournissant une lettre de motivation sous forme de texte.
+
+**Attendu :** La candidature est enregistrée avec le statut « soumise » et la lettre de motivation est associée à la candidature.
+
+**Résultat :** A-AS [ ] A-HA [ ] B [ ]
+
+### R-EF06-02 — Refus d'une deuxième candidature à la même offre
+
+**Préalable :** Un étudiant possède déjà une candidature pour une offre donnée.
+
+**Action :** L'étudiant tente de déposer une deuxième candidature pour cette même offre.
+
+**Attendu :** La deuxième candidature est refusée. Une seule candidature par offre est autorisée.
+
+**Résultat :** A-AS [ ] A-HA [ ] B [ ]
+
+### R-EF06-03 — Respect de la limite de cinq candidatures actives
+
+**Préalable :** Un étudiant possède déjà cinq candidatures actives pour différentes offres.
+
+**Action :** L'étudiant tente de déposer une candidature supplémentaire à une sixième offre publiée.
+
+**Attendu :** La nouvelle candidature est refusée. L'étudiant ne peut pas dépasser cinq candidatures actives.
+
+**Résultat :** A-AS [ ] A-HA [ ] B [ ]
 
 ## EF-07 — Traitement des candidatures
 
-*Scénarios à compléter par Chaymae.*
+### R-EF07-01 — Changement du statut d'une candidature
+
+**Préalable :** Un tuteur d'entreprise est connecté et possède une candidature reçue avec le statut « soumise ».
+
+**Action :** Le tuteur fait passer la candidature au statut « en étude », puis décide de la faire passer au statut « retenue ».
+
+**Attendu :** Les changements de statut sont enregistrés correctement et la candidature possède finalement le statut « retenue ».
+
+**Résultat :** A-AS [ ] A-HA [ ] B [ ]
+
+### R-EF07-02 — Refus d'une candidature
+
+**Préalable :** Un tuteur possède une candidature avec le statut « en étude ».
+
+**Action :** Le tuteur décide de refuser cette candidature.
+
+**Attendu :** La candidature passe au statut « refusée » et le changement de statut est enregistré.
+
+**Résultat :** A-AS [ ] A-HA [ ] B [ ]
 
 ## EF-08 — Acceptation d'un stage
 
-*Scénarios à compléter par Chaymae.*
+### R-EF08-01 — Acceptation d'une candidature retenue
+
+**Préalable :** Un étudiant possède une candidature avec le statut « retenue ».
+
+**Action :** L'étudiant accepte cette candidature.
+
+**Attendu :** Le stage est attribué à l'étudiant et un poste de l'offre lui est affecté.
+
+**Résultat :** A-AS [ ] A-HA [ ] B [ ]
+
+### R-EF08-02 — Retrait automatique des autres candidatures actives
+
+**Préalable :** Un étudiant possède plusieurs candidatures actives et l'une d'elles possède le statut « retenue ».
+
+**Action :** L'étudiant accepte la candidature retenue.
+
+**Attendu :** Les autres candidatures actives de cet étudiant sont automatiquement retirées.
+
+**Résultat :** A-AS [ ] A-HA [ ] B [ ]
+
+### R-EF08-03 — Passage d'une offre au statut « pourvue »
+
+**Préalable :** Une offre publiée dispose de deux postes. Un premier étudiant a accepté un stage sur cette offre et un deuxième poste reste disponible.
+
+**Action :** Un deuxième étudiant accepte également une candidature retenue pour cette même offre.
+
+**Attendu :** Après attribution du dernier poste disponible, l'offre passe automatiquement au statut « pourvue ».
+
+**Résultat :** A-AS [ ] A-HA [ ] B [ ]
 
 ## EF-09 — Retrait d'une candidature
 
-*Scénarios à compléter par Chaymae.*
+### R-EF09-01 — Retrait d'une candidature non retenue
+
+**Préalable :** Un étudiant possède une candidature avec le statut « soumise ».
+
+**Action :** L'étudiant décide de retirer sa candidature.
+
+**Attendu :** La candidature est retirée et son statut est mis à jour.
+
+**Résultat :** A-AS [ ] A-HA [ ] B [ ]
+
+### R-EF09-02 — Impossibilité de retirer une candidature retenue
+
+**Préalable :** Un étudiant possède une candidature avec le statut « retenue ».
+
+**Action :** L'étudiant tente de retirer cette candidature.
+
+**Attendu :** Le retrait est refusé, car une candidature retenue ne peut plus être retirée par l'étudiant.
+
+**Résultat :** A-AS [ ] A-HA [ ] B [ ]
 
 ## EF-10 — Tableau de bord
 
-*Scénarios à compléter par Chaymae.*
+### R-EF10-01 — Consultation des indicateurs du tableau de bord
 
----
+**Préalable :** Un responsable de filière est connecté et sa filière possède plusieurs offres avec différents statuts ainsi que des candidatures et des étudiants ayant accepté un stage.
+
+**Action :** Le responsable consulte le tableau de bord de sa filière.
+
+**Attendu :** Le tableau de bord affiche correctement :
+- Le nombre d'offres par statut.
+- Le nombre de candidatures.
+- Le taux de placement de la filière, calculé selon la formule : nombre d'étudiants ayant accepté un stage / nombre total d'étudiants de la filière.
+
+**Résultat :** A-AS [ ] A-HA [ ] B [ ]
+
+### R-EF02-02 — Accès interdit aux offres d'une autre entreprise
+
+**Préalable :** Deux tuteurs appartenant à deux entreprises différentes possèdent chacun un compte. Une offre appartient à la première entreprise.
+
+**Action :** Le deuxième tuteur tente de consulter ou de modifier l'offre appartenant à la première entreprise.
+
+**Attendu :** L'accès est refusé. Un tuteur ne peut accéder qu'aux offres de son entreprise.
+
+**Résultat :** A-AS [ ] A-HA [ ] B [ ]
+
+### R-EF02-03 — Accès interdit aux offres d'une autre filière
+
+**Préalable :** Deux responsables appartenant à deux filières différentes possèdent chacun un compte. Une offre est destinée à la filière du premier responsable.
+
+**Action :** Le deuxième responsable tente d'accéder à cette offre.
+
+**Attendu :** L'accès est refusé. Un responsable ne peut accéder qu'aux offres de sa propre filière.
+
+**Résultat :** A-AS [ ] A-HA [ ] B [ ]
 
 # Synthèse
 
