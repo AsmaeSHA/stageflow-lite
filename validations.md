@@ -5,6 +5,7 @@ Type : `plan` ou `résultat`. Décision : `VALIDÉ`, `VALIDÉ AVEC MODIFICATIONS
 Par : initiales de la personne qui a pris la décision (AS, HA, IK, CH).
 
 | Date | Étape | Type | Objet | Décision | Défauts ou modifications | Par |
+|---|---|---|---|---|---|---|
 | 18/12 | projet.md | plan | Plan de rédaction de projet.md | VALIDÉ AVEC MODIFICATIONS | H2 mémoire pour test ; retrait dépendance bcrypt séparée ; DataInitializer BCrypt (ENF-01) ; cohérence Q-1..Q-4 et couches web/application/domaine/persistance ; vérification modèle fcc-claude | CH |
 | 18/12 | projet.md | résultat | Rédaction de projet.md | ACCEPTÉ | — | CH |
 | 18/12 | specification.md | plan | Plan de rédaction de specification.md | VALIDÉ AVEC MODIFICATIONS | Retrait statut brouillon sur candidature et ajout RETENUE dans actives ; US-08 dépend aussi de US-07 ; matrice RG-01/RG-02/EF-02 ; retrait/recandidature ; numérotation Q-5..Q-8 | CH |
@@ -13,3 +14,4 @@ Par : initiales de la personne qui a pris la décision (AS, HA, IK, CH).
 | 18/12 | donnees.md | résultat | Rédaction de donnees.md | ACCEPTÉ | — | CH |
 | 18/12 | architecture.md | plan | Plan de rédaction de architecture.md | VALIDÉ AVEC MODIFICATIONS | Règle ArchUnit pour config (aucune couche ne dépend de config) ; accès refusé → HTTP 403 (EF-02) ; alignement RG-02 avec donnees.md | CH |
 | 18/12 | architecture.md | résultat | Rédaction de architecture.md | ACCEPTÉ | — | CH |
+| 19/12 | Documents B | résultat | Documents rédigés avec FCC / openrouter/free (projet, specification, donnees, architecture) | À REPRENDRE | Modèle différent de l'approche A (modèle aléatoire) : documents retirés, régénération avec Claude Sonnet 5.5 | AS |
