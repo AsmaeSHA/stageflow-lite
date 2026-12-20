@@ -74,6 +74,24 @@ public class Offre {
         statut = StatutOffre.BROUILLON;
     }
 
+    /**
+     * Attribue un poste à un étudiant ; l'offre devient pourvue au dernier. L'historique est écrit par l'appelant.
+     *
+     * @throws RegleMetierException si aucun poste n'est disponible ou si l'offre n'est pas publiée
+     */
+    public void attribuerPoste() {
+        if (postesAttribues >= nombrePostes) {
+            throw new RegleMetierException("Cette offre n'a plus de poste disponible.");
+        }
+        if (statut != StatutOffre.PUBLIEE) {
+            throw new RegleMetierException("Aucun poste ne peut être attribué : cette offre n'est pas publiée.");
+        }
+        postesAttribues = postesAttribues + 1;
+        if (postesAttribues.equals(nombrePostes)) {
+            statut = StatutOffre.POURVUE;
+        }
+    }
+
     private void exigerSoumise() {
         if (statut != StatutOffre.SOUMISE) {
             throw new RegleMetierException("Action impossible : cette offre n'est pas soumise.");

@@ -96,6 +96,31 @@ public class Candidature {
         }
     }
 
+    /** RETENUE → ACCEPTEE, en attribuant un poste de l'offre. */
+    public void accepter() {
+        if (statut != StatutCandidature.RETENUE) {
+            throw new RegleMetierException("Seule une candidature retenue peut être acceptée.");
+        }
+        offre.attribuerPoste();
+        statut = StatutCandidature.ACCEPTEE;
+    }
+
+    /** Retrait demandé par l'étudiant. */
+    public void retirer() {
+        if (!statut.estRetirable()) {
+            throw new RegleMetierException("Cette candidature ne peut pas être retirée.");
+        }
+        statut = StatutCandidature.RETIREE;
+    }
+
+    /** Retrait provoqué par l'acceptation d'une autre candidature : toute candidature active. */
+    public void retirerAutomatiquement() {
+        if (!statut.estActive()) {
+            throw new RegleMetierException("Cette candidature n'est plus active.");
+        }
+        statut = StatutCandidature.RETIREE;
+    }
+
     public Long getId() {
         return id;
     }
