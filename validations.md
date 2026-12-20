@@ -39,3 +39,4 @@ Par : initiales de la personne qui a pris la décision (AS, HA, IK, CH).
 | 20/12 | US-01 exécution | plan | Plan d'exécution de tous les tests et de la couverture (étape 4) | VALIDÉ | — | IK |
 | 20/12 | US-01 exécution | plan | Plan d'exécution de tous les tests et de la couverture (étape 4) | VALIDÉ | — | IK |
 | 20/12 | US-01 exécution | résultat | Exécution de tous les tests : 51/51, R1-R6 au vert, couverture 89,2 % | ACCEPTÉ | — | IK |
+| 20/12 | US-01 Sonar | plan | Plan d'analyse SonarQube Cloud de la PR #7 (étape 5) | VALIDÉ | — | IK |
