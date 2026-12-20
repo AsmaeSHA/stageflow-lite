@@ -62,3 +62,4 @@ Par : initiales de la personne qui a pris la décision (AS, HA, IK, CH).
 | 20/12 | US-05 plan.md | résultat | Rédaction du plan d'implémentation | ACCEPTÉ | — | IK |
 | 20/12 | US-05 plan-tests.md | plan | Plan de tests de l'US-05 | VALIDÉ AVEC MODIFICATIONS | Chromium de Playwright au lieu d'Edge (portable, y compris WSL), hors du dépôt ; commandes dans le README ; limite du T-20 notée | IK |
 | 20/12 | US-05 plan-tests.md | résultat | Rédaction du plan de tests (39 tests) | ACCEPTÉ | — | IK |
+| 20/12 | US-05 tests | plan | Plan d'écriture des tests (3a, 39 tests) | VALIDÉ | — | IK |
