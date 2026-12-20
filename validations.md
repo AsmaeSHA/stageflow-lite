@@ -65,7 +65,6 @@ Par : initiales de la personne qui a pris la décision (AS, HA, IK, CH).
 | 20/12 | US-02 | plan | Plan du bilan US-02 | VALIDÉ AVEC MODIFICATIONS | Pilote HA, validatrice CH ; durée, messages, requêtes et coût fournis ; défauts interceptés ajoutés ; 92 tests au lieu de 106 | CH |
 | 20/12 | US-02 | résultat | sprints/US-02/bilan.md | ACCEPTÉ | — | CH |
 | 20/12 | US-02 | résultat | Fusion de main (US-05) dans us-02 | ACCEPTÉ | Conflit style.css résolu à la main ; 231/232 tests, seul CandidaterE2ETest non exécuté (navigateur Playwright absent sur le poste de HA) | CH |
-
 | 20/12 | US-03 plan.md | plan | Plan d'implémentation de l'US-03 | VALIDÉ AVEC MODIFICATIONS | Record OffreAValider accepté ; détail d'une offre non soumise en lecture seule, autre filière en 403 ; RegleMetierException commune avec US-02 | IK |
 | 20/12 | US-03 plan.md | résultat | Rédaction du plan d'implémentation | ACCEPTÉ | — | IK |
 | 20/12 | US-03 plan-tests.md | plan | Plan de tests de l'US-03 | VALIDÉ AVEC MODIFICATIONS | Précision T-US03-19 (CRLF = 1 caractère) acceptée, notée comme écart au plan | IK |
