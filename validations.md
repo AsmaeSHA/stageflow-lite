@@ -44,3 +44,5 @@ Par : initiales de la personne qui a pris la décision (AS, HA, IK, CH).
 | 20/12 | US-01 Sonar | résultat | Nouvelle analyse de la PR #7 : quality gate Passed, 0 problème | ACCEPTÉ | — | IK |
 | 20/12 | US-01 bilan | plan | Plan du bilan du sprint (étape 6) | VALIDÉ AVEC MODIFICATIONS | Durée et compteurs /usage ajoutés ; clavier vérifié ; échecs réseau Sonar ajoutés aux écarts | IK |
 | 20/12 | US-01 bilan | résultat | Bilan du sprint (bilan.md) | ACCEPTÉ | Durée : 2 h 19 dans le bilan, 2 h 22 réelles (sans blocage) | IK |
+| 20/12 | US-03 plan.md | plan | Plan d'implémentation de l'US-03 | VALIDÉ AVEC MODIFICATIONS | Record OffreAValider accepté ; détail d'une offre non soumise en lecture seule, autre filière en 403 ; RegleMetierException commune avec US-02 | IK |
+| 20/12 | US-03 plan.md | résultat | Rédaction du plan d'implémentation | ACCEPTÉ | — | IK |
