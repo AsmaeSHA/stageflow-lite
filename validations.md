@@ -36,3 +36,4 @@ Par : initiales de la personne qui a pris la décision (AS, HA, IK, CH).
 | 20/12 | US-01 code | plan | Plan de correction de la racine « / » (tests 35-36) | VALIDÉ | — | IK |
 | 20/12 | US-01 code | résultat | Correction de la racine « / » | ACCEPTÉ | — | IK |
 | 20/12 | US-01 | — | PR #5 fusionnée par erreur (12:38), annulée par PR #6 (12:42), remplacée par la PR #7 | — | — | IK |
+| 20/12 | US-01 exécution | plan | Plan d'exécution de tous les tests et de la couverture (étape 4) | VALIDÉ | — | IK |
