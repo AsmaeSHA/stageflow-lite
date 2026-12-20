@@ -11,6 +11,7 @@
     <h1>Espace responsable</h1>
     <p>Bienvenue, <strong th:text="${nomAffiche}">Nom</strong>.</p>
     <p><a th:href="@{/responsable/offres}">Offres à valider</a></p>
+    <p><a th:href="@{/responsable/tableau-de-bord}">Tableau de bord</a></p>
     <form th:action="@{/deconnexion}" method="post">
         <button type="submit">Se déconnecter</button>
     </form>

@@ -27,4 +27,12 @@ public interface OffreRepository extends JpaRepository<Offre, Long> {
             """)
     List<Offre> rechercherPubliees(@Param("idFiliere") Long idFiliere, @Param("motCle") String motCle,
                                    @Param("lieu") String lieu);
+
+    /** Nombre d'offres d'une filière par statut ; un statut sans offre est absent du résultat. */
+    @Query("""
+            select o.statut, count(o) from Offre o
+            where o.filiereCiblee.id = :idFiliere
+            group by o.statut
+            """)
+    List<Object[]> compterParStatut(@Param("idFiliere") Long idFiliere);
 }
