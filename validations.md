@@ -48,3 +48,4 @@ Par : initiales de la personne qui a pris la décision (AS, HA, IK, CH).
 | 20/12 | US-03 plan.md | résultat | Rédaction du plan d'implémentation | ACCEPTÉ | — | IK |
 | 20/12 | US-03 plan-tests.md | plan | Plan de tests de l'US-03 | VALIDÉ AVEC MODIFICATIONS | Précision T-US03-19 (CRLF = 1 caractère) acceptée, notée comme écart au plan | IK |
 | 20/12 | US-03 plan-tests.md | résultat | Rédaction du plan de tests (27 tests) | ACCEPTÉ | — | IK |
+| 20/12 | US-03 tests | plan | Plan d'écriture des tests (3a, 27 tests) | VALIDÉ | — | IK |
