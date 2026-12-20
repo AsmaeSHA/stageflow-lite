@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tableau de bord — StageFlow Lite</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main>
+    <h1>Tableau de bord — <span th:text="${tableau.codeFiliere}">GI</span></h1>
+    <p th:text="${tableau.nomFiliere}">Nom de la filière</p>
+
+    <h2>Offres par statut</h2>
+    <table>
+        <caption>Nombre d'offres de la filière par statut</caption>
+        <thead>
+        <tr>
+            <th scope="col">Statut</th>
+            <th scope="col">Offres</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="ligne : ${tableau.offresParStatut}">
+            <th scope="row" th:switch="${ligne.key.name()}">
+                <span th:case="'BROUILLON'">Brouillon</span>
+                <span th:case="'SOUMISE'">Soumise</span>
+                <span th:case="'PUBLIEE'">Publiée</span>
+                <span th:case="'POURVUE'">Pourvue</span>
+            </th>
+            <td th:text="${ligne.value}">0</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <h2>Candidatures sur ces offres</h2>
+    <table>
+        <caption>Nombre de candidatures reçues par les offres de la filière, par statut</caption>
+        <thead>
+        <tr>
+            <th scope="col">Statut</th>
+            <th scope="col">Candidatures</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="ligne : ${tableau.candidaturesParStatut}">
+            <th scope="row" th:switch="${ligne.key.name()}">
+                <span th:case="'SOUMISE'">Soumise</span>
+                <span th:case="'EN_ETUDE'">En étude</span>
+                <span th:case="'RETENUE'">Retenue</span>
+                <span th:case="'REFUSEE'">Refusée</span>
+                <span th:case="'ACCEPTEE'">Acceptée</span>
+                <span th:case="'RETIREE'">Retirée</span>
+            </th>
+            <td th:text="${ligne.value}">0</td>
+        </tr>
+        </tbody>
+        <tfoot>
+        <tr>
+            <th scope="row">Total</th>
+            <td th:text="${tableau.totalCandidatures()}">0</td>
+        </tr>
+        </tfoot>
+    </table>
+
+    <h2>Placement</h2>
+    <ul>
+        <li>Étudiants de la filière : <strong th:text="${tableau.nombreEtudiants}">0</strong></li>
+        <li>Étudiants ayant accepté un stage : <strong th:text="${tableau.nombreEtudiantsPlaces}">0</strong></li>
+        <li>Taux de placement :
+            <strong th:text="${#numbers.formatDecimal(tableau.tauxPlacement() * 100, 1, 1, 'COMMA') + ' %'}">0,0 %</strong>
+        </li>
+    </ul>
+
+    <p><a th:href="@{/responsable/accueil}">Retour à l'accueil</a></p>
+</main>
+</body>
+</html>
