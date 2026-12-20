@@ -44,6 +44,28 @@ Par : initiales de la personne qui a pris la décision (AS, HA, IK, CH).
 | 20/12 | US-01 Sonar | résultat | Nouvelle analyse de la PR #7 : quality gate Passed, 0 problème | ACCEPTÉ | — | IK |
 | 20/12 | US-01 bilan | plan | Plan du bilan du sprint (étape 6) | VALIDÉ AVEC MODIFICATIONS | Durée et compteurs /usage ajoutés ; clavier vérifié ; échecs réseau Sonar ajoutés aux écarts | IK |
 | 20/12 | US-01 bilan | résultat | Bilan du sprint (bilan.md) | ACCEPTÉ | Durée : 2 h 19 dans le bilan, 2 h 22 réelles (sans blocage) | IK |
+| 20/12 | US-02 | plan | Plan d'implémentation US-02 | VALIDÉ AVEC MODIFICATIONS | RegleMetierException au lieu de TransitionInterditeException ; AccessDeniedException au lieu de AccesInterditException ; OffreIntrouvableException ; GestionErreurs sans AccessDeniedException ni Exception ; ajouts seulement dans les fichiers partagés avec US-03 | CH |
+| 20/12 | US-02 | résultat | sprints/US-02/plan.md | ACCEPTÉ | — | CH |
+| 20/12 | US-02 | plan | Plan de tests US-02 | VALIDÉ AVEC MODIFICATIONS | T-19 : RegleMetierException ; T-27/28 : 200 avec message ; T-33 : 404 ; couverture ≥ 60 % sur domaine et application | CH |
+| 20/12 | US-02 | résultat | sprints/US-02/plan-tests.md | ACCEPTÉ | — | CH |
+| 20/12 | US-02 | plan | Plan d'écriture des tests US-02 | VALIDÉ AVEC MODIFICATIONS | Signatures alignées sur ServiceValidationOffre ; FiliereVue accepté ; exceptions et constructeur de HistoriqueStatut repris d'US-03 | CH |
+| 20/12 | US-02 | résultat | Tests US-02 (3 classes, 35 tests) | À REPRENDRE | Tests non exécutés : échec Maven (certificat TLS de l'antivirus) ; relancer .\mvnw.cmd test sans modifier pom.xml | CH |
+| 20/12 | US-02 | plan | Plan de reprise des tests US-02 | VALIDÉ | Relancer .\mvnw.cmd test après remplissage du dépôt Maven local | CH |
+| 20/12 | US-02 | résultat | Tests US-02 (exécution) | ACCEPTÉ | Échec de compilation attendu (25 symboles manquants) avant le code | CH |
+| 20/12 | US-02 | plan | Plan du code US-02 | VALIDÉ AVEC MODIFICATIONS | Écarts acceptés (pas de GestionErreurs, FiliereVue, /tuteur/offres/nouvelle) ; vérifier les identifiants O1 à O9 | CH |
+| 20/12 | US-02 | résultat | Code US-02 | À REPRENDRE | 4 échecs de T-US02-23 dus au test (paramètre ajouté au lieu de remplacé) ; correction du seul test T-23 autorisée | CH |
+| 20/12 | US-02 | plan | Plan de correction de T-US02-23 | VALIDÉ | Correction limitée au test T-23, sans changer scénario ni assertion | CH |
+| 20/12 | US-02 | résultat | Code US-02 + correction T-23 | ACCEPTÉ | 138 tests réussis, ArchitectureTest 6/6 | CH |
+| 20/12 | US-02 | plan | Plan d'exécution des tests US-02 (verify, JaCoCo, ArchUnit) | VALIDÉ | — | CH |
+| 20/12 | US-02 | résultat | Exécution des tests US-02 | ACCEPTÉ | 138 tests réussis (92 d'US-02 et ArchUnit, 46 d'US-01), ArchitectureTest 6/6, couverture domaine + application 98 % | CH |
+| 20/12 | US-02 | résultat | Fusion de main (US-03) dans us-02 | ACCEPTÉ | Conflits OffreRepository (2 méthodes conservées) et style.css (version US-02, qui inclut les règles d'US-03) résolus à la main ; 174 tests réussis | CH |
+| 20/12 | US-02 | plan | Plan d'analyse SonarQube US-02 (PR #9) | VALIDÉ | Numéro de PR fourni : 9 | CH |
+| 20/12 | US-02 | résultat | Analyse SonarQube US-02 (PR #9) | À REPRENDRE | 174 tests réussis, mais analyse refusée (« Not authorized ») : permission Execute Analysis manquante pour le compte de Hasnae | CH |
+| 20/12 | US-02 | résultat | Analyse SonarQube US-02 (PR #9) | ACCEPTÉ | Quality gate Passed ; 0 bug, 0 vulnérabilité, 0 code smell, couverture 95,7 %, duplication 0 % ; analyse relancée avec skipJreProvisioning (antivirus du poste) | CH |
+| 20/12 | US-02 | plan | Plan du bilan US-02 | VALIDÉ AVEC MODIFICATIONS | Pilote HA, validatrice CH ; durée, messages, requêtes et coût fournis ; défauts interceptés ajoutés ; 92 tests au lieu de 106 | CH |
+| 20/12 | US-02 | résultat | sprints/US-02/bilan.md | ACCEPTÉ | — | CH |
+| 20/12 | US-02 | résultat | Fusion de main (US-05) dans us-02 | ACCEPTÉ | Conflit style.css résolu à la main ; 231/232 tests, seul CandidaterE2ETest non exécuté (navigateur Playwright absent sur le poste de HA) | CH |
+
 | 20/12 | US-03 plan.md | plan | Plan d'implémentation de l'US-03 | VALIDÉ AVEC MODIFICATIONS | Record OffreAValider accepté ; détail d'une offre non soumise en lecture seule, autre filière en 403 ; RegleMetierException commune avec US-02 | IK |
 | 20/12 | US-03 plan.md | résultat | Rédaction du plan d'implémentation | ACCEPTÉ | — | IK |
 | 20/12 | US-03 plan-tests.md | plan | Plan de tests de l'US-03 | VALIDÉ AVEC MODIFICATIONS | Précision T-US03-19 (CRLF = 1 caractère) acceptée, notée comme écart au plan | IK |
