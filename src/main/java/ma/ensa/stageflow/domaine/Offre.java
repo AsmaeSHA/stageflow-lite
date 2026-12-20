@@ -14,6 +14,8 @@ import jakarta.persistence.Version;
 @Entity
 public class Offre {
 
+    private static final int LONGUEUR_MAX_MOTIF = 500;
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -52,6 +54,30 @@ public class Offre {
 
     protected Offre() {
         // requis par JPA
+    }
+
+    public void publier() {
+        exigerSoumise();
+        statut = StatutOffre.PUBLIEE;
+    }
+
+    /** Ramène l'offre en brouillon ; le motif est conservé dans l'historique par l'appelant. */
+    public void refuser(String motif) {
+        exigerSoumise();
+        if (motif == null || motif.isBlank()) {
+            throw new RegleMetierException("Le motif est obligatoire");
+        }
+        if (motif.length() > LONGUEUR_MAX_MOTIF) {
+            throw new RegleMetierException(
+                    "Le motif ne doit pas dépasser " + LONGUEUR_MAX_MOTIF + " caractères");
+        }
+        statut = StatutOffre.BROUILLON;
+    }
+
+    private void exigerSoumise() {
+        if (statut != StatutOffre.SOUMISE) {
+            throw new RegleMetierException("Action impossible : cette offre n'est pas soumise.");
+        }
     }
 
     public Long getId() {
