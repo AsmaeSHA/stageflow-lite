@@ -84,3 +84,10 @@ Le client n'a pas encore répondu : les réponses ci-dessous sont des interprét
 | Q-3 | Quel périmètre pour « 60 % de couverture sur la logique métier » (ENF-02) ? | Interprétation retenue : couches `application` et `domaine`, mesurées par JaCoCo | 20/12/2026 |
 | Q-4 | « Une seule commande » (ENF-03) suppose-t-elle Maven installé ? | Interprétation retenue : non, le wrapper `mvnw` suffit, avec Java 21 installé | 20/12/2026 |
 | Q-5 | Le mot de passe fictif de démo peut-il figurer dans le README ? | Interprétation retenue : oui, uniquement dans le README, signalé comme fictif | 20/12/2026 |
+| Q-6 | Que signifie « candidature active » (EF-06, EF-08) ? | Interprétation retenue : statuts soumise, en étude et retenue ; refusée et retirée ne comptent pas | 20/12/2026 |
+| Q-7 | Quels statuts de candidature existent en plus de ceux d'EF-07 ? | Interprétation retenue : ajout de « acceptée » et « retirée », états finaux | 20/12/2026 |
+| Q-8 | Une offre peut-elle être modifiée hors brouillon (EF-03) ? | Interprétation retenue : non, seul un brouillon est modifiable ; le refus la ramène en brouillon (EF-04) | 20/12/2026 |
+| Q-9 | Le tuteur peut-il retenir plus de candidatures que de postes ? Que se passe-t-il quand l'offre n'a plus de poste ? | Interprétation retenue : oui pour la sélection, seule l'acceptation consomme un poste ; l'acceptation est refusée avec un message si l'offre n'a plus de poste disponible ; aucune nouvelle candidature sur une offre pourvue (RG-03) | 20/12/2026 |
+| Q-10 | Un étudiant ayant déjà accepté un stage peut-il encore candidater ? | Interprétation retenue : non, la candidature est refusée avec un message | 20/12/2026 |
+| Q-11 | Quel taux de placement si la filière n'a aucun étudiant ? Comment compter un étudiant qui accepte ? | Interprétation retenue : 0 % sans étudiant ; le numérateur compte les étudiants distincts ayant une candidature acceptée | 20/12/2026 |
+| Q-12 | RG-01 (« aucun autre passage n'est permis ») contredit EF-04 (offre refusée → brouillon). Que retenir ? | Interprétation retenue : le refus (soumise → brouillon) est la seule exception à RG-01, car EF-04 le demande explicitement | 20/12/2026 |
