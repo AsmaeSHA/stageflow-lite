@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Détail de l'offre — StageFlow Lite</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main>
+    <h1 th:text="${offre.titre}">Titre</h1>
+    <p th:if="${erreur}" class="message erreur" role="alert" th:text="${erreur}"></p>
+    <dl>
+        <dt>Entreprise</dt>
+        <dd th:text="${offre.entreprise}">Entreprise</dd>
+        <dt>Lieu</dt>
+        <dd th:text="${offre.lieu}">Lieu</dd>
+        <dt>Durée (semaines)</dt>
+        <dd th:text="${offre.dureeSemaines}">8</dd>
+        <dt>Nombre de postes</dt>
+        <dd th:text="${offre.nombrePostes}">1</dd>
+        <dt>Description</dt>
+        <dd th:text="${offre.description}">Description</dd>
+    </dl>
+    <form th:action="@{/etudiant/offres/{id}/candidature(id=${offre.id})}" th:object="${candidature}" method="post">
+        <label for="lettreMotivation">Lettre de motivation</label>
+        <textarea th:field="*{lettreMotivation}" rows="8" maxlength="4000" required></textarea>
+        <p th:if="${#fields.hasErrors('lettreMotivation')}" class="message erreur" role="alert"
+           th:errors="*{lettreMotivation}"></p>
+        <button type="submit">Envoyer ma candidature</button>
+    </form>
+    <p><a th:href="@{/etudiant/offres}">Retour aux offres</a></p>
+</main>
+</body>
+</html>

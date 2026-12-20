@@ -10,6 +10,10 @@
 <main>
     <h1>Espace étudiant</h1>
     <p>Bienvenue, <strong th:text="${nomAffiche}">Nom</strong>.</p>
+    <ul>
+        <li><a th:href="@{/etudiant/offres}">Offres de stage</a></li>
+        <li><a th:href="@{/etudiant/candidatures}">Mes candidatures</a></li>
+    </ul>
     <form th:action="@{/deconnexion}" method="post">
         <button type="submit">Se déconnecter</button>
     </form>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mes candidatures — StageFlow Lite</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main>
+    <h1>Mes candidatures</h1>
+    <p th:if="${confirmation}" class="message" role="status" th:text="${confirmation}"></p>
+    <p th:if="${candidatures.isEmpty()}">Vous n'avez aucune candidature.</p>
+    <table th:unless="${candidatures.isEmpty()}">
+        <thead>
+        <tr>
+            <th scope="col">Offre</th>
+            <th scope="col">Entreprise</th>
+            <th scope="col">Statut</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="candidature : ${candidatures}">
+            <td th:text="${candidature.titreOffre}">Titre</td>
+            <td th:text="${candidature.entreprise}">Entreprise</td>
+            <td th:text="${candidature.libelleStatut()}">soumise</td>
+        </tr>
+        </tbody>
+    </table>
+    <p><a th:href="@{/etudiant/accueil}">Retour à l'accueil</a></p>
+</main>
+</body>
+</html>
