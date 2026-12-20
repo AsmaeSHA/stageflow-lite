@@ -24,6 +24,7 @@ Les commits de l'agent sont préfixés `[agent]`, les retouches manuelles `[manu
 | 20/12 | 10:28 | 11:04 | 36 min | specification.md (B, pilote) | 3 (skill, VALIDÉ AVEC MODIFICATIONS, ACCEPTÉ) | 7 (session 5→16 %, semaine 4→5 %) | ACCEPTÉ par IK (PR #2) ; coût estimé 0,31 $ ; % de session incluant l'usage du chat Claude (hors Claude Code) |
 | 20/12 | 12:01 | 12:16 | 15 min | architecture.md (B, pilote) | 3 (skill, VALIDÉ AVEC MODIFICATIONS, ACCEPTÉ) | 8 (session 18→24 %, semaine 6→7 %) | ACCEPTÉ par CH ; coût estimé 0,37 $ ; % de session incluant l'usage du chat Claude (hors Claude Code) |
 | 20/12 | 15:19 | 17:35 | 2 h 16 | US-02 (B, pilote) | ~25 | 72 (session 0→42 %, semaine 9→15 %) | Sprint terminé, ACCEPTÉ par CH (PR #9) ; coût estimé 3,50 $ ; % de session incluant l'usage du chat Claude |
+| 20/12 | 18:43 | 19:35 | 52 min | US-04 (B, pilote) | ~20 | 46 (session 54→74 %, semaine 17→20 %) | Sprint terminé, ACCEPTÉ par IK (PR #11) ; coût estimé 1,96 $ ; % de session incluant l'usage du chat Claude |
 
 ## Ikram (IK)
 
