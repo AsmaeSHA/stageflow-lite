@@ -10,6 +10,7 @@ Les commits de l'agent sont préfixés `[agent]`, les retouches manuelles `[manu
 | Date | Début | Fin | Durée | Étape | Messages à l'agent | Requêtes consommées | Remarque |
 |---|---|---|---|---|---|---|---|
 | 19/12 | 14:44 | 14:56 | 12 min | Exécution A (run-AS) | 1 (consigne) | 28 (session 16→22 %) | FIN DU DÉVELOPPEMENT, 0 Continue. |
+| 20/12 | 09:44 | 10:02 | 18 min | Rédaction projet.md (pilote, validatrice CH) | 3 | 7 (session 8→13 %, semaine 24→25 %) — 0,31 $ | plan → VALIDÉ AVEC MODIFICATIONS → ACCEPTÉ ; skill redaction-document |
 
 ## Hasnae (HA)
 
