@@ -67,6 +67,7 @@ Par : initiales de la personne qui a pris la décision (AS, HA, IK, CH).
 | 20/12 | US-05 code | plan | Plan d'écriture du code de l'US-05 | VALIDÉ AVEC MODIFICATIONS | @GetMapping/@PostMapping seulement (S3752) ; 404 dans le contrôleur, sans @ControllerAdvice ; aucune entité du domaine dans web ; essai réel | IK |
 | 20/12 | US-05 code | résultat | Code de l'US-05 (147 exécutions réussies, dont 2 de bout en bout) | ACCEPTÉ | Clavier vérifié par AS ; bout en bout vérifiés sur le poste de la pilote | IK |
 | 20/12 | US-05 exécution | plan | Plan d'exécution de tous les tests et de la couverture (étape 4) | VALIDÉ | — | IK |
+| 20/12 | US-05 exécution | résultat | Exécution de tous les tests : 147/147, R1-R6 au vert, couverture 96,9 % | ACCEPTÉ | CandidatureDeposee à 70 % (sans blocage) | IK |
 | 20/12 | US-05 Sonar | plan | Plan d'analyse SonarQube Cloud de la PR #10 (étape 5) | VALIDÉ | — | IK |
 | 20/12 | US-05 Sonar | résultat | Analyse de la PR #10 : quality gate Passed dès la première analyse, 0 problème | ACCEPTÉ | — | IK |
 | 20/12 | US-05 bilan | plan | Plan du bilan du sprint (étape 6) | VALIDÉ AVEC MODIFICATIONS | Durée et compteurs /usage ajoutés ; clavier vérifié par AS ; effet de bord Playwright et dossier temporaire ajoutés aux écarts | IK |
