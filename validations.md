@@ -51,3 +51,4 @@ Par : initiales de la personne qui a pris la décision (AS, HA, IK, CH).
 | 20/12 | US-03 tests | plan | Plan d'écriture des tests (3a, 27 tests) | VALIDÉ | — | IK |
 | 20/12 | US-03 tests | résultat | Écriture des tests de l'US-03 (27 tests) | ACCEPTÉ | Échec de compilation attendu (16 symboles manquants, tous de l'US-03) | IK |
 | 20/12 | US-03 code | plan | Plan d'écriture du code de l'US-03 | VALIDÉ AVEC MODIFICATIONS | @GetMapping/@PostMapping seulement (S3752) ; 404 dans le contrôleur, sans @ControllerAdvice ; essai réel ; HistoriqueStatut sans setter | IK |
+| 20/12 | US-03 code | résultat | Code de l'US-03 (88 exécutions réussies) | ACCEPTÉ | Violation web → Offre corrigée par l'agent, non détectée par ArchUnit (remarque pour le bilan) ; essai agent sur base en mémoire | IK |
