@@ -109,6 +109,14 @@ Par : initiales de la personne qui a pris la décision (AS, HA, IK, CH).
 | 20/12 | US-05 bilan | résultat | Bilan du sprint (bilan.md) | À REPRENDRE | Compteurs /usage de fin, coût et temps de calcul manquants (oubli de la pilote) | IK |
 | 20/12 | US-05 bilan | plan | Plan de correction du bilan (section « Temps et coût ») | VALIDÉ | — | IK |
 | 20/12 | US-05 bilan | résultat | Bilan du sprint corrigé | ACCEPTÉ | — | IK |
+| 20/12 | US-06 | plan | Plan d'implémentation US-06 | VALIDÉ AVEC MODIFICATIONS | Pas de verrou (risque noté) ; réutiliser l'exception 404 d'US-07 ; @GetMapping/@PostMapping ; 404 dans le contrôleur ; pas d'entité du domaine dans web ; essai réel | CH |
+| 20/12 | US-06 | résultat | sprints/US-06/plan.md | ACCEPTÉ | — | CH |
+| 20/12 | US-06 | Plan de tests | HA | VALIDÉ AVEC MODIFICATIONS (liste T-20 alignée sur T-08, 2 points tranchés, noms ASCII) | CH | ACCEPTÉ |
+| 20/12 | US-06 | Tests (3a) | HA | VALIDÉ AVEC MODIFICATIONS (CandidatureRecue dans application, types simples) | CH | ACCEPTÉ |
+| 20/12 | US-06 | Code (3b) | HA | VALIDÉ (écarts acceptés : libellés, tri historique, pas de verrou) | CH | ACCEPTÉ |
+| 20/12 | US-06 | Exécution (4) | HA | VALIDÉ (essai complémentaire C4 ajouté) | CH | ACCEPTÉ |
+| 20/12 | US-06 | SonarQube (5) | HA | VALIDÉ AVEC MODIFICATIONS (numéro de PR, option TLS Windows-ROOT) | CH | ACCEPTÉ |
+| 20/12 | US-06 | Bilan (6) | HA | VALIDÉ (réponses : initiales, heures, messages, usage) | CH | ACCEPTÉ |
 | 20/12 | US-07 plan.md | plan | Plan d'implémentation de l'US-07 | VALIDÉ AVEC MODIFICATIONS | CA-2 et CA-3 par tests automatisés seulement ; page de détail, liste sans bouton (T-US05-24 inchangé) ; nom ServiceCandidature conservé ; absence de verrou sur Candidature signalée pour US-06 ; Playwright « accepter un stage » obligatoire | CH |
 | 20/12 | US-07 plan.md | résultat | Rédaction du plan d'implémentation | ACCEPTÉ | — | CH |
 | 20/12 | US-07 plan-tests.md | plan | Plan de tests de l'US-07 | VALIDÉ AVEC MODIFICATIONS | Caractère invisible (U+200B) dans le nom du T-US07-24, à supprimer | CH |
