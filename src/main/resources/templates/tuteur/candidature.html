@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Candidature reçue — StageFlow Lite</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="large">
+    <h1 th:text="${candidature.nomCandidat}">Candidat</h1>
+    <p th:if="${confirmation}" class="message" role="status" th:text="${confirmation}">Confirmation</p>
+    <p th:if="${erreur}" class="message erreur" role="alert" th:text="${erreur}">Erreur</p>
+    <dl>
+        <dt>Offre</dt>
+        <dd th:text="${candidature.titreOffre}">Offre</dd>
+        <dt>Statut</dt>
+        <dd th:text="${candidature.libelleStatut()}">Soumise</dd>
+        <dt>Lettre de motivation</dt>
+        <dd th:text="${candidature.lettre}">Lettre</dd>
+    </dl>
+    <form th:if="${candidature.peutEtreMiseEnEtude()}"
+          th:action="@{/tuteur/candidatures/{id}/etude(id=${candidature.id})}" method="post">
+        <button type="submit">Mettre en étude</button>
+    </form>
+    <th:block th:if="${candidature.peutEtreDecidee()}">
+        <form th:action="@{/tuteur/candidatures/{id}/retenue(id=${candidature.id})}" method="post">
+            <button type="submit">Retenir</button>
+        </form>
+        <form th:action="@{/tuteur/candidatures/{id}/refus(id=${candidature.id})}" method="post">
+            <button type="submit">Refuser</button>
+        </form>
+    </th:block>
+    <h2>Historique</h2>
+    <ul>
+        <li th:each="entree : ${candidature.historique}">
+            <span th:text="${#temporals.format(entree.dateHeure, 'dd/MM/yyyy HH:mm')}">date</span> —
+            <span th:if="${entree.ancienStatut != null}" th:text="${entree.libelleAncien()} + ' → '">Soumise →</span>
+            <span th:text="${entree.libelleNouveau()}">Soumise</span>
+            par <span th:text="${entree.auteur}">Auteur</span>
+        </li>
+    </ul>
+    <p><a th:href="@{/tuteur/candidatures}">Retour aux candidatures reçues</a></p>
+</main>
+</body>
+</html>

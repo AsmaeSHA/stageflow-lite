@@ -121,6 +121,31 @@ public class Candidature {
         statut = StatutCandidature.RETIREE;
     }
 
+    /** SOUMISE → EN_ETUDE, décidé par le tuteur de l'entreprise de l'offre. */
+    public void mettreEnEtude() {
+        passer(StatutCandidature.SOUMISE, StatutCandidature.EN_ETUDE,
+                "Seule une candidature soumise peut être mise en étude.");
+    }
+
+    /** EN_ETUDE → RETENUE ; l'offre n'est pas modifiée (Q-9). */
+    public void retenir() {
+        passer(StatutCandidature.EN_ETUDE, StatutCandidature.RETENUE,
+                "Seule une candidature en étude peut être retenue.");
+    }
+
+    /** EN_ETUDE → REFUSEE. */
+    public void refuser() {
+        passer(StatutCandidature.EN_ETUDE, StatutCandidature.REFUSEE,
+                "Seule une candidature en étude peut être refusée.");
+    }
+
+    private void passer(StatutCandidature depart, StatutCandidature arrivee, String message) {
+        if (statut != depart) {
+            throw new RegleMetierException(message);
+        }
+        statut = arrivee;
+    }
+
     public Long getId() {
         return id;
     }
