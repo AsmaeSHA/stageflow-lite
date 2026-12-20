@@ -37,6 +37,8 @@ Par : initiales de la personne qui a pris la décision (AS, HA, IK, CH).
 | 20/12 | US-01 code | résultat | Correction de la racine « / » | ACCEPTÉ | — | IK |
 | 20/12 | US-01 | — | PR #5 fusionnée par erreur (12:38), annulée par PR #6 (12:42), remplacée par la PR #7 | — | — | IK |
 | 20/12 | US-01 exécution | plan | Plan d'exécution de tous les tests et de la couverture (étape 4) | VALIDÉ | — | IK |
-| 20/12 | US-01 exécution | plan | Plan d'exécution de tous les tests et de la couverture (étape 4) | VALIDÉ | — | IK |
 | 20/12 | US-01 exécution | résultat | Exécution de tous les tests : 51/51, R1-R6 au vert, couverture 89,2 % | ACCEPTÉ | — | IK |
 | 20/12 | US-01 Sonar | plan | Plan d'analyse SonarQube Cloud de la PR #7 (étape 5) | VALIDÉ | — | IK |
+| 20/12 | US-01 Sonar | résultat | Analyse de la PR #7 : quality gate en échec (1 vulnérabilité mineure java:S3752) | ACCEPTÉ | Compte rendu exact ; 3 échecs réseau avant l'analyse | IK |
+| 20/12 | US-01 Sonar | plan | Plan de correction java:S3752 (test 37, GET + POST) | VALIDÉ | — | IK |
+| 20/12 | US-01 Sonar | résultat | Nouvelle analyse de la PR #7 : quality gate Passed, 0 problème | ACCEPTÉ | — | IK |
