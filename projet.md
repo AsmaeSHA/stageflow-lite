@@ -14,12 +14,14 @@ Il s'adresse à trois acteurs : l'étudiant, le tuteur entreprise et le responsa
 | Élément | Choix | Version |
 |---|---|---|
 | Langage | Java | 21 |
-| Framework | Spring Boot (Web, Security, Data JPA, Thymeleaf, Validation) | 3.x (version exacte à figer au sprint US-01) |
+| Framework | Spring Boot (Web, Security, Data JPA, Thymeleaf, Validation) | 3.5.16 (3.x ; voir la remarque ci-dessous) |
 | Base de données | H2 : fichier en développement (`jdbc:h2:file:./data/stageflow`), mémoire pour les tests. PostgreSQL facultatif, non livré | version gérée par Spring Boot |
-| Build | Maven via le wrapper (mvnw) | version du wrapper figée au sprint US-01 |
-| Tests | JUnit 5, Spring Boot Test, MockMvc, Spring Security Test, ArchUnit, Playwright for Java | versions gérées par Spring Boot, sauf ArchUnit et Playwright (à figer au sprint US-01) |
-| Couverture | JaCoCo | à figer au sprint US-01 |
-| Qualité | SonarQube Cloud (organisation `asmaesha`, projet `AsmaeSHA_stageflow-lite`) | service en ligne |
+| Build | Maven via le wrapper (mvnw) | Maven 3.9.16, Maven Wrapper 3.3.4 |
+| Tests | JUnit 5, Spring Boot Test, MockMvc, Spring Security Test, ArchUnit, Playwright for Java | versions gérées par Spring Boot, sauf ArchUnit 1.5.1 et Playwright 1.66.1 |
+| Couverture | JaCoCo | 0.8.16 |
+| Qualité | SonarQube Cloud (organisation `asmaesha`, projet `AsmaeSHA_stageflow-lite`) | service en ligne ; `sonar-maven-plugin` 5.9.0.7382 |
+
+Remarque : le support libre de Spring Boot 3.5 a pris fin le 30 juin 2026 ; 3.5.16 est sa dernière version libre et ne recevra plus de correctifs gratuits. La version est conservée car le projet impose Spring Boot 3.x.
 
 ## Dépendances prévues
 | Dépendance | Raison |
