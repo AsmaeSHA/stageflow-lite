@@ -133,4 +133,10 @@ Par : initiales de la personne qui a pris la décision (AS, HA, IK, CH).
 | 20/12 | US-07 Sonar | résultat | Analyse de la PR #12 : quality gate Passed dès la première analyse, 0 problème, couverture 100 % | ACCEPTÉ | — | CH |
 | 20/12 | US-07 bilan | plan | Plan du bilan du sprint (étape 6) | VALIDÉ AVEC MODIFICATIONS | Pilote et validatrice, durée et compteurs /usage ajoutés ; vérification au clavier précisée | CH |
 | 20/12 | US-07 bilan | résultat | Bilan du sprint (bilan.md) | ACCEPTÉ | — | CH |
-
+| 20/12 | US-08 | Plan d'implémentation | HA | VALIDÉ AVEC MODIFICATIONS (points ouverts tranchés, numérateur du taux, leçons Sonar/404, essai réel) | CH | ACCEPTÉ |
+| 20/12 | US-08 | Plan de tests | HA | VALIDÉ AVEC MODIFICATIONS (points A-B-C tranchés, nom T-26 en ASCII, T-09 précisé, comptage 26) | CH | ACCEPTÉ |
+| 20/12 | US-08 | Tests (3a) | HA | VALIDÉ AVEC MODIFICATIONS (exécution sous PowerShell) | CH | ACCEPTÉ |
+| 20/12 | US-08 | Code (3b) | HA | VALIDÉ AVEC MODIFICATIONS (format « 33,3 % », suite complète, contrôle du rôle accepté) | CH | ACCEPTÉ |
+| 20/12 | US-08 | Exécution (4) | HA | VALIDÉ | CH | ACCEPTÉ |
+| 20/12 | US-08 | SonarQube (5) | HA | VALIDÉ AVEC MODIFICATIONS (numéro de PR corrigé, commande sur une ligne) | CH | ACCEPTÉ |
+| 20/12 | US-08 | Bilan (6) | HA | VALIDÉ AVEC MODIFICATIONS (libellé « Numérateur du taux ») | CH | ACCEPTÉ |
