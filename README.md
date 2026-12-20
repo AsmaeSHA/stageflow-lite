@@ -38,6 +38,20 @@ Les commandes sont pour PowerShell ; sous bash, remplacer `.\mvnw.cmd` par `./mv
 
 L'application est ensuite disponible sur <http://localhost:8080>.
 
+### Tests de bout en bout (Playwright)
+
+Les tests de bout en bout utilisent le Chromium de Playwright. Il s'installe **une seule fois par poste**, dans le cache utilisateur de Playwright, hors du dépôt. Sans lui, ces tests échouent, y compris avec `.\mvnw.cmd test`.
+
+| Action | Commande |
+|---|---|
+| Installer le navigateur (Windows) | `.\mvnw.cmd org.codehaus.mojo:exec-maven-plugin:3.5.0:java "-Dexec.mainClass=com.microsoft.playwright.CLI" "-Dexec.args=install chromium" "-Dexec.classpathScope=test"` |
+| Installer le navigateur (Linux, WSL) | `./mvnw org.codehaus.mojo:exec-maven-plugin:3.5.0:java "-Dexec.mainClass=com.microsoft.playwright.CLI" "-Dexec.args=install --with-deps chromium" "-Dexec.classpathScope=test"` |
+| Lancer les tests de bout en bout | `.\mvnw.cmd test "-Dtest=*E2ETest"` |
+
+Sous Linux et WSL, `--with-deps` installe aussi les bibliothèques système et demande les droits administrateur.
+
+Si le disque système manque de place, on peut définir la variable d'environnement `PLAYWRIGHT_BROWSERS_PATH` vers un autre dossier, hors du dépôt. Elle doit être définie à l'installation comme au lancement des tests.
+
 ### Comptes de démonstration (fictifs)
 
 | Identifiant | Rôle | Filière ou entreprise |
