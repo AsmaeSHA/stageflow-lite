@@ -42,3 +42,8 @@ Par : initiales de la personne qui a pris la décision (AS, HA, IK, CH).
 | 20/12 | US-01 Sonar | résultat | Analyse de la PR #7 : quality gate en échec (1 vulnérabilité mineure java:S3752) | ACCEPTÉ | Compte rendu exact ; 3 échecs réseau avant l'analyse | IK |
 | 20/12 | US-01 Sonar | plan | Plan de correction java:S3752 (test 37, GET + POST) | VALIDÉ | — | IK |
 | 20/12 | US-01 Sonar | résultat | Nouvelle analyse de la PR #7 : quality gate Passed, 0 problème | ACCEPTÉ | — | IK |
+| 20/12 | US-01 Sonar | résultat | Analyse de la PR #7 : quality gate en échec (1 vulnérabilité mineure java:S3752) | ACCEPTÉ | Compte rendu exact ; 3 échecs réseau avant l'analyse | IK |
+| 20/12 | US-01 Sonar | plan | Plan de correction java:S3752 (test 37, GET + POST) | VALIDÉ | — | IK |
+| 20/12 | US-01 Sonar | résultat | Nouvelle analyse de la PR #7 : quality gate Passed, 0 problème | ACCEPTÉ | — | IK |
+| 20/12 | US-01 bilan | plan | Plan du bilan du sprint (étape 6) | VALIDÉ AVEC MODIFICATIONS | Durée et compteurs /usage ajoutés ; clavier vérifié ; échecs réseau Sonar ajoutés aux écarts | IK |
+| 20/12 | US-01 bilan | résultat | Bilan du sprint (bilan.md) | ACCEPTÉ | Durée : 2 h 19 dans le bilan, 2 h 22 réelles (sans blocage) | IK |
