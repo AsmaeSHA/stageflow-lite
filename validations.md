@@ -46,3 +46,5 @@ Par : initiales de la personne qui a pris la décision (AS, HA, IK, CH).
 | 20/12 | US-01 bilan | résultat | Bilan du sprint (bilan.md) | ACCEPTÉ | Durée : 2 h 19 dans le bilan, 2 h 22 réelles (sans blocage) | IK |
 | 20/12 | US-03 plan.md | plan | Plan d'implémentation de l'US-03 | VALIDÉ AVEC MODIFICATIONS | Record OffreAValider accepté ; détail d'une offre non soumise en lecture seule, autre filière en 403 ; RegleMetierException commune avec US-02 | IK |
 | 20/12 | US-03 plan.md | résultat | Rédaction du plan d'implémentation | ACCEPTÉ | — | IK |
+| 20/12 | US-03 plan-tests.md | plan | Plan de tests de l'US-03 | VALIDÉ AVEC MODIFICATIONS | Précision T-US03-19 (CRLF = 1 caractère) acceptée, notée comme écart au plan | IK |
+| 20/12 | US-03 plan-tests.md | résultat | Rédaction du plan de tests (27 tests) | ACCEPTÉ | — | IK |
