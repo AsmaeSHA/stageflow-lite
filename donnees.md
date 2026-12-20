@@ -170,6 +170,10 @@ Les données de démonstration contiennent uniquement les empreintes BCrypt des 
 | O4 | Tableau de suivi de production | Rif Industrie | GI | 1 (0) | PUBLIEE |
 | O5 | Automatisation des tests | Rif Industrie | GI | 1 (1) | POURVUE |
 | O6 | Optimisation d'un atelier | Rif Industrie | GIND | 2 (0) | PUBLIEE |
+| O7 | Portail de réservation de salles | Atlas Logiciel | GI | 1 (0) | PUBLIEE |
+| O8 | Supervision de capteurs | Rif Industrie | GI | 1 (0) | PUBLIEE |
+| O9 | Outil de gestion des tickets | Atlas Logiciel | GI | 1 (0) | PUBLIEE |
+| O10 | Tableau de bord qualité | Rif Industrie | GI | 1 (0) | PUBLIEE |
 
 ### Candidatures
 | Réf. | Étudiant | Offre | Statut |
@@ -181,5 +185,22 @@ Les données de démonstration contiennent uniquement les empreintes BCrypt des 
 | C5 | etu.gi3 | O3 | EN_ETUDE |
 | C6 | etu.gi3 | O4 | REFUSEE |
 | C7 | etu.gind1 | O6 | SOUMISE |
+| C8 | etu.gi2 | O7 | SOUMISE |
+| C9 | etu.gi2 | O8 | EN_ETUDE |
+
+### Vérification de la limite de 5 candidatures actives (EF-06)
+Au démarrage, etu.gi2 a 4 candidatures actives (C3, C4, C8, C9), n'a accepté aucun stage et n'a pas candidaté à O9 ni à O10.
+1. etu.gi2 candidate à O9 : la candidature est acceptée (5e active).
+2. etu.gi2 candidate ensuite à O10 : la candidature est refusée avec un message (6e active).
+
+### Historique des offres O7 à O10 et des candidatures C8 et C9
+| Objet | Passages (auteur) |
+|---|---|
+| O7, O9 | (création) → BROUILLON → SOUMISE (tuteur.atlas), puis → PUBLIEE (resp.gi) |
+| O8, O10 | (création) → BROUILLON → SOUMISE (tuteur.rif), puis → PUBLIEE (resp.gi) |
+| C8 | (création) → SOUMISE (etu.gi2) |
+| C9 | (création) → SOUMISE (etu.gi2), puis → EN_ETUDE (tuteur.rif) |
+
+Chaque candidature est datée après la publication de son offre.
 
 Chaque offre et chaque candidature de démonstration a un historique complet et cohérent avec les deux cycles de vie, depuis sa création.
