@@ -20,6 +20,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class ServiceCandidature {
 
+    private static final int LONGUEUR_MAX_MOT_CLE = 150;
+    private static final int LONGUEUR_MAX_LIEU = 100;
+
     private final OffreRepository offres;
     private final CandidatureRepository candidatures;
     private final UtilisateurRepository utilisateurs;
@@ -35,8 +38,15 @@ public class ServiceCandidature {
 
     @Transactional(readOnly = true)
     public List<OffreOuverte> listerOffres(String identifiant) {
+        return listerOffres(identifiant, null, null);
+    }
+
+    /** Offres publiées de la filière de l'étudiant, filtrées par mot-clé (titre, description) et par lieu (EF-05). */
+    @Transactional(readOnly = true)
+    public List<OffreOuverte> listerOffres(String identifiant, String motCle, String lieu) {
         Long idFiliere = etudiant(identifiant).getFiliere().getId();
-        return offres.findByFiliereCibleeIdAndStatutOrderById(idFiliere, StatutOffre.PUBLIEE).stream()
+        return offres.rechercherPubliees(idFiliere, motif(motCle, LONGUEUR_MAX_MOT_CLE),
+                        motif(lieu, LONGUEUR_MAX_LIEU)).stream()
                 .map(OffreOuverte::de)
                 .toList();
     }
@@ -81,5 +91,15 @@ public class ServiceCandidature {
             throw new AccessDeniedException("Offre non ouverte à cet étudiant");
         }
         return offre;
+    }
+
+    /** Motif LIKE « contient » : critère rogné, tronqué, caractères spéciaux échappés ; « % » s'il est vide. */
+    private static String motif(String critere, int longueurMax) {
+        String texte = critere == null ? "" : critere.strip();
+        if (texte.length() > longueurMax) {
+            texte = texte.substring(0, longueurMax);
+        }
+        String echappe = texte.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
+        return "%" + echappe + "%";
     }
 }

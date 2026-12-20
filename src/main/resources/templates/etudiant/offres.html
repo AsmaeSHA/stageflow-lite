@@ -9,11 +9,21 @@
 <body>
 <main>
     <h1>Offres de stage</h1>
-    <p th:if="${offres.isEmpty()}">Aucune offre ouverte pour votre filière.</p>
+    <form th:action="@{/etudiant/offres}" method="get">
+        <label for="motCle">Mot-clé (titre ou description)</label>
+        <input type="text" id="motCle" name="motCle" maxlength="150" th:value="${motCle}">
+        <label for="lieu">Lieu</label>
+        <input type="text" id="lieu" name="lieu" maxlength="100" th:value="${lieu}">
+        <button type="submit">Rechercher</button>
+    </form>
+    <p><a th:href="@{/etudiant/offres}">Réinitialiser</a></p>
+    <p th:if="${offres.isEmpty() and recherche}">Aucune offre ne correspond à votre recherche.</p>
+    <p th:if="${offres.isEmpty() and !recherche}">Aucune offre ouverte pour votre filière.</p>
     <ul th:unless="${offres.isEmpty()}">
         <li th:each="offre : ${offres}">
             <a th:href="@{/etudiant/offres/{id}(id=${offre.id})}" th:text="${offre.titre}">Titre</a>
             — <span th:text="${offre.entreprise}">Entreprise</span>
+            — <span th:text="${offre.lieu}">Lieu</span>
         </li>
     </ul>
     <p><a th:href="@{/etudiant/accueil}">Retour à l'accueil</a></p>
