@@ -13,9 +13,31 @@ main {
     border-radius: 0.5rem;
 }
 
-label, input, button {
+main.large {
+    max-width: 48rem;
+}
+
+label, input, button, select, textarea {
     display: block;
     font: inherit;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 0.5rem;
+    border-bottom: 1px solid #d5d8de;
+    text-align: left;
+}
+
+select, textarea {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0.25rem 0 1rem;
+    padding: 0.5rem;
 }
 
 input {

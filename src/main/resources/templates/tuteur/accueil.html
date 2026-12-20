@@ -10,6 +10,7 @@
 <main>
     <h1>Espace tuteur</h1>
     <p>Bienvenue, <strong th:text="${nomAffiche}">Nom</strong>.</p>
+    <p><a th:href="@{/tuteur/offres}">Mes offres</a></p>
     <form th:action="@{/deconnexion}" method="post">
         <button type="submit">Se déconnecter</button>
     </form>

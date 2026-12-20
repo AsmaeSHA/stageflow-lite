@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Offre — StageFlow Lite</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="large">
+    <h1 th:text="${titrePage}">Créer une offre</h1>
+    <p th:if="${erreur}" class="message erreur" role="alert" th:text="${erreur}">Erreur</p>
+    <form th:action="@{${action}}" th:object="${offre}" method="post">
+        <label for="titre">Titre</label>
+        <input type="text" id="titre" th:field="*{titre}" maxlength="150" required autofocus>
+        <p th:if="${#fields.hasErrors('titre')}" class="erreur" th:errors="*{titre}">Erreur</p>
+
+        <label for="description">Description</label>
+        <textarea id="description" th:field="*{description}" rows="6" maxlength="4000" required></textarea>
+        <p th:if="${#fields.hasErrors('description')}" class="erreur" th:errors="*{description}">Erreur</p>
+
+        <label for="idFiliere">Filière ciblée</label>
+        <select id="idFiliere" th:field="*{idFiliere}" required>
+            <option value="">— Choisir une filière —</option>
+            <option th:each="filiere : ${filieres}" th:value="${filiere.id}"
+                    th:text="${filiere.code} + ' — ' + ${filiere.nom}">GI</option>
+        </select>
+        <p th:if="${#fields.hasErrors('idFiliere')}" class="erreur" th:errors="*{idFiliere}">Erreur</p>
+
+        <label for="dureeSemaines">Durée (en semaines)</label>
+        <input type="number" id="dureeSemaines" th:field="*{dureeSemaines}" min="1" required>
+        <p th:if="${#fields.hasErrors('dureeSemaines')}" class="erreur" th:errors="*{dureeSemaines}">Erreur</p>
+
+        <label for="lieu">Lieu</label>
+        <input type="text" id="lieu" th:field="*{lieu}" maxlength="100" required>
+        <p th:if="${#fields.hasErrors('lieu')}" class="erreur" th:errors="*{lieu}">Erreur</p>
+
+        <label for="nombrePostes">Nombre de postes</label>
+        <input type="number" id="nombrePostes" th:field="*{nombrePostes}" min="1" required>
+        <p th:if="${#fields.hasErrors('nombrePostes')}" class="erreur" th:errors="*{nombrePostes}">Erreur</p>
+
+        <button type="submit">Enregistrer</button>
+    </form>
+    <p><a th:href="@{/tuteur/offres}">Retour à mes offres</a></p>
+</main>
+</body>
+</html>

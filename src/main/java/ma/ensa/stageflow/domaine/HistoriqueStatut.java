@@ -43,6 +43,17 @@ public class HistoriqueStatut {
         // requis par JPA
     }
 
+    public HistoriqueStatut(TypeObjet objetType, Long objetId, String ancienStatut, String nouveauStatut,
+                            Utilisateur auteur, Instant dateHeure, String motif) {
+        this.objetType = objetType;
+        this.objetId = objetId;
+        this.ancienStatut = ancienStatut;
+        this.nouveauStatut = nouveauStatut;
+        this.auteur = auteur;
+        this.dateHeure = dateHeure;
+        this.motif = motif;
+    }
+
     public Long getId() {
         return id;
     }

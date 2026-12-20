@@ -97,4 +97,71 @@ public class Offre {
     public Long getVersion() {
         return version;
     }
+
+    /** Nouvelle offre : toujours en brouillon, sans poste attribué, rattachée à l'entreprise du tuteur. */
+    public static Offre creer(String titre, String description, Filiere filiereCiblee, Integer dureeSemaines,
+                              String lieu, Integer nombrePostes, Entreprise entreprise) {
+        if (entreprise == null) {
+            throw new RegleMetierException("L'entreprise est obligatoire.");
+        }
+        Offre offre = new Offre();
+        offre.appliquerSaisie(titre, description, filiereCiblee, dureeSemaines, lieu, nombrePostes);
+        offre.entreprise = entreprise;
+        offre.postesAttribues = 0;
+        offre.statut = StatutOffre.BROUILLON;
+        return offre;
+    }
+
+    /** Modifie les six champs saisis ; seul un brouillon est modifiable (Q-8). */
+    public void modifier(String titre, String description, Filiere filiereCiblee, Integer dureeSemaines,
+                         String lieu, Integer nombrePostes) {
+        exigerBrouillon();
+        appliquerSaisie(titre, description, filiereCiblee, dureeSemaines, lieu, nombrePostes);
+    }
+
+    /** BROUILLON → SOUMISE ; l'historique est écrit par l'appelant. */
+    public void soumettre() {
+        exigerBrouillon();
+        statut = StatutOffre.SOUMISE;
+    }
+
+    private void exigerBrouillon() {
+        if (statut != StatutOffre.BROUILLON) {
+            throw new RegleMetierException("Action impossible : cette offre n'est plus un brouillon.");
+        }
+    }
+
+    /** Vérifie tous les champs avant d'en modifier un : en cas d'erreur, l'offre reste inchangée. */
+    private void appliquerSaisie(String titreSaisi, String descriptionSaisie, Filiere filiere, Integer duree,
+                                 String lieuSaisi, Integer postes) {
+        exigerTexte(titreSaisi, 150, "Le titre");
+        exigerTexte(descriptionSaisie, 4000, "La description");
+        exigerTexte(lieuSaisi, 100, "Le lieu");
+        if (filiere == null) {
+            throw new RegleMetierException("La filière ciblée est obligatoire.");
+        }
+        exigerAuMoinsUn(duree, "La durée");
+        exigerAuMoinsUn(postes, "Le nombre de postes");
+        this.titre = titreSaisi;
+        this.description = descriptionSaisie;
+        this.filiereCiblee = filiere;
+        this.dureeSemaines = duree;
+        this.lieu = lieuSaisi;
+        this.nombrePostes = postes;
+    }
+
+    private static void exigerTexte(String valeur, int longueurMax, String nom) {
+        if (valeur == null || valeur.isBlank()) {
+            throw new RegleMetierException(nom + " est obligatoire.");
+        }
+        if (valeur.length() > longueurMax) {
+            throw new RegleMetierException(nom + " ne doit pas dépasser " + longueurMax + " caractères.");
+        }
+    }
+
+    private static void exigerAuMoinsUn(Integer valeur, String nom) {
+        if (valeur == null || valeur < 1) {
+            throw new RegleMetierException(nom + " doit être d'au moins 1.");
+        }
+    }
 }

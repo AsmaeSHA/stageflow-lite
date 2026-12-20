@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mes offres — StageFlow Lite</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="large">
+    <h1>Mes offres</h1>
+    <p th:if="${confirmation}" class="message" role="status" th:text="${confirmation}">Confirmation</p>
+    <p><a th:href="@{/tuteur/offres/nouvelle}">Créer une offre</a></p>
+    <p th:if="${#lists.isEmpty(offres)}">Aucune offre pour le moment.</p>
+    <table th:unless="${#lists.isEmpty(offres)}">
+        <caption>Offres de mon entreprise</caption>
+        <thead>
+        <tr>
+            <th scope="col">Titre</th>
+            <th scope="col">Filière</th>
+            <th scope="col">Lieu</th>
+            <th scope="col">Postes</th>
+            <th scope="col">Statut</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="offre : ${offres}">
+            <td><a th:href="@{/tuteur/offres/{id}(id=${offre.id})}" th:text="${offre.titre}">Titre</a></td>
+            <td th:text="${offre.filiere}">Filière</td>
+            <td th:text="${offre.lieu}">Lieu</td>
+            <td th:text="${offre.nombrePostes}">1</td>
+            <td th:switch="${offre.statut.name()}">
+                <span th:case="'BROUILLON'">Brouillon</span>
+                <span th:case="'SOUMISE'">Soumise</span>
+                <span th:case="'PUBLIEE'">Publiée</span>
+                <span th:case="'POURVUE'">Pourvue</span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <p><a th:href="@{/tuteur/accueil}">Retour à l'accueil</a></p>
+</main>
+</body>
+</html>
