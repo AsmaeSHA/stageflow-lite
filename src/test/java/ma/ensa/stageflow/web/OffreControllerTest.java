@@ -14,6 +14,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrlPattern;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.stream.Stream;
 import ma.ensa.stageflow.domaine.Filiere;
 import ma.ensa.stageflow.domaine.Offre;
@@ -80,6 +82,21 @@ class OffreControllerTest {
                 .param("nombrePostes", "2");
     }
 
+    /** Formulaire valide dont le champ testé est remplacé (et non ajouté) par la valeur donnée. */
+    private MockHttpServletRequestBuilder avecFormulaireValideSauf(MockHttpServletRequestBuilder requete,
+                                                                   String champ, String valeur) {
+        Map<String, String> champs = new LinkedHashMap<>();
+        champs.put("titre", TITRE_CREE);
+        champs.put("description", "Description de l'offre");
+        champs.put("idFiliere", idFiliere("GI"));
+        champs.put("dureeSemaines", "12");
+        champs.put("lieu", "Rabat");
+        champs.put("nombrePostes", "2");
+        champs.put(champ, valeur);
+        champs.forEach(requete::param);
+        return requete;
+    }
+
     private Offre offre(long id) {
         return offres.findById(id).orElseThrow();
     }
@@ -141,7 +158,7 @@ class OffreControllerTest {
     void reafficheLeFormulaireInvalide(String champ, String valeur) throws Exception {
         long avant = offres.count();
 
-        mockMvc.perform(avecFormulaireValide(post(LISTE)).param(champ, valeur)
+        mockMvc.perform(avecFormulaireValideSauf(post(LISTE), champ, valeur)
                         .with(compte(ATLAS)).with(csrf()))
                 .andExpect(status().isOk())
                 .andExpect(model().attributeHasFieldErrors("offre", champ));
