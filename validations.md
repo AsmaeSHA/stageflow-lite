@@ -58,3 +58,7 @@ Par : initiales de la personne qui a pris la décision (AS, HA, IK, CH).
 | 20/12 | US-03 Sonar | résultat | Analyse de la PR #8 : quality gate Passed dès la première analyse, 0 problème | ACCEPTÉ | — | IK |
 | 20/12 | US-03 bilan | plan | Plan du bilan du sprint (étape 6) | VALIDÉ AVEC MODIFICATIONS | Durée et compteurs /usage ajoutés ; clavier vérifié par AS ; trou d'ArchUnit (web → Offre) ajouté pour la suite | IK |
 | 20/12 | US-03 bilan | résultat | Bilan du sprint (bilan.md) | ACCEPTÉ | — | IK |
+| 20/12 | US-05 plan.md | plan | Plan d'implémentation de l'US-05 | VALIDÉ AVEC MODIFICATIONS | Liste minimale des offres (complétée par US-04) ; « Mes candidatures » en lecture seule ; 403 (Q-18) ; Playwright « candidater » obligatoire ; réconciliation par la branche fusionnée en second | IK |
+| 20/12 | US-05 plan.md | résultat | Rédaction du plan d'implémentation | ACCEPTÉ | — | IK |
+| 20/12 | US-05 plan-tests.md | plan | Plan de tests de l'US-05 | VALIDÉ AVEC MODIFICATIONS | Chromium de Playwright au lieu d'Edge (portable, y compris WSL), hors du dépôt ; commandes dans le README ; limite du T-20 notée | IK |
+| 20/12 | US-05 plan-tests.md | résultat | Rédaction du plan de tests (39 tests) | ACCEPTÉ | — | IK |
