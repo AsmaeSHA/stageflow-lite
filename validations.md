@@ -122,7 +122,6 @@ Par : initiales de la personne qui a pris la décision (AS, HA, IK, CH).
 | 20/12 | US-07 exécution | plan | Plan d'exécution de tous les tests et de la couverture (étape 4) | VALIDÉ | — | CH |
 | 20/12 | US-07 exécution | résultat | Exécution de tous les tests : 323/323, R1-R6 au vert, couverture 100 % des lignes | ACCEPTÉ | — | CH |
 | 20/12 | US-07 Sonar | plan | Plan d'analyse SonarQube Cloud de la PR #12 (étape 5) | VALIDÉ | — | CH |
-| 20/12 | US-07 Sonar | plan | Plan d'analyse SonarQube Cloud de la PR #12 (étape 5) | VALIDÉ | — | CH |
 | 20/12 | US-07 Sonar | résultat | Analyse de la PR #12 : quality gate Passed dès la première analyse, 0 problème, couverture 100 % | ACCEPTÉ | — | CH |
 | 20/12 | US-07 bilan | plan | Plan du bilan du sprint (étape 6) | VALIDÉ AVEC MODIFICATIONS | Pilote et validatrice, durée et compteurs /usage ajoutés ; vérification au clavier précisée | CH |
 | 20/12 | US-07 bilan | résultat | Bilan du sprint (bilan.md) | ACCEPTÉ | — | CH |
