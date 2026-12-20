@@ -15,3 +15,5 @@ Par : initiales de la personne qui a pris la décision (AS, HA, IK, CH).
 | 18/12 | architecture.md | plan | Plan de rédaction de architecture.md | VALIDÉ AVEC MODIFICATIONS | Règle ArchUnit pour config (aucune couche ne dépend de config) ; accès refusé → HTTP 403 (EF-02) ; alignement RG-02 avec donnees.md | CH |
 | 18/12 | architecture.md | résultat | Rédaction de architecture.md | ACCEPTÉ | — | CH |
 | 19/12 | Documents B | résultat | Documents rédigés avec FCC / openrouter/free (projet, specification, donnees, architecture) | À REPRENDRE | Modèle différent de l'approche A (modèle aléatoire) : documents retirés, régénération avec Claude Sonnet 5.5 | AS |
+| 20/12 | projet.md | plan | Plan de rédaction de projet.md | VALIDÉ AVEC MODIFICATIONS | Mots de passe démo en empreintes BCrypt + Q-5 ; jeton Sonar non passé en paramètre ; clés SonarQube Cloud ; versions de Claude Code, effort et rôles | CH |
+| 20/12 | projet.md | résultat | Rédaction de projet.md | ACCEPTÉ | Convention de nommage E2ETest ajoutée par l'agent, signalée et acceptée | CH |

@@ -1,0 +1,86 @@
+# StageFlow Lite — projet
+
+## Le projet en deux lignes
+StageFlow Lite centralise la publication des offres de stage de l'établissement et le suivi des candidatures, jusqu'à l'attribution des postes (besoin.md §1).
+Il s'adresse à trois acteurs : l'étudiant, le tuteur entreprise et le responsable de filière (besoin.md §2).
+
+## Équipe et outils
+- Équipe : Asmae (AS), Hasnae (HA), Ikram (IK), Chaymae (CH)
+- Rôles dans l'approche B : pilotes AS et HA ; validatrices IK et CH
+- Assistant de code : Claude Code 2.1.353 (Asmae) et 2.1.351 (Hasnae), effort Medium
+- Modèle de langage : Claude Sonnet 5.5 (`claude-sonnet-5-5`), Anthropic — identique pour les approches A et B
+
+## Pile technique et versions
+| Élément | Choix | Version |
+|---|---|---|
+| Langage | Java | 21 |
+| Framework | Spring Boot (Web, Security, Data JPA, Thymeleaf, Validation) | 3.x (version exacte à figer au sprint US-01) |
+| Base de données | H2 : fichier en développement (`jdbc:h2:file:./data/stageflow`), mémoire pour les tests. PostgreSQL facultatif, non livré | version gérée par Spring Boot |
+| Build | Maven via le wrapper (mvnw) | version du wrapper figée au sprint US-01 |
+| Tests | JUnit 5, Spring Boot Test, MockMvc, Spring Security Test, ArchUnit, Playwright for Java | versions gérées par Spring Boot, sauf ArchUnit et Playwright (à figer au sprint US-01) |
+| Couverture | JaCoCo | à figer au sprint US-01 |
+| Qualité | SonarQube Cloud (organisation `asmaesha`, projet `AsmaeSHA_stageflow-lite`) | service en ligne |
+
+## Dépendances prévues
+| Dépendance | Raison |
+|---|---|
+| `spring-boot-starter-web` | Contrôleurs MVC et serveur web |
+| `spring-boot-starter-thymeleaf` | Interface rendue côté serveur (besoin.md §6) |
+| `spring-boot-starter-security` | Authentification, autorisations, `BCryptPasswordEncoder` (EF-01, EF-02, ENF-01) |
+| `spring-boot-starter-data-jpa` | Persistance (besoin.md §6) |
+| `spring-boot-starter-validation` | Validation des formulaires |
+| `h2` | Base de développement et de test |
+| `spring-boot-starter-test` | JUnit 5, Spring Boot Test, MockMvc |
+| `spring-security-test` | Tests des droits d'accès (EF-02) |
+| `archunit-junit5` | Règles de dépendance entre couches (architecture.md) |
+| `playwright` | Tests de bout en bout |
+| `jacoco-maven-plugin` | Mesure de la couverture (ENF-02) |
+| `sonar-maven-plugin` | Analyse SonarQube Cloud |
+
+Aucune bibliothèque BCrypt séparée : Spring Security fournit déjà `BCryptPasswordEncoder`.
+Toute dépendance ajoutée plus tard doit être annoncée dans un plan validé.
+
+## Conventions
+- Package racine : `ma.ensa.stageflow`, sous-packages `web`, `application`, `domaine`, `persistance` (voir architecture.md)
+- Classes en PascalCase, méthodes et variables en camelCase, constantes en UPPER_SNAKE_CASE
+- Code (identifiants) en français, appliqué partout (ex. `Offre`, `Candidature`, `statut`)
+- Interface en français, utilisable au clavier (ENF-04)
+- Tests de bout en bout : classes suffixées `E2ETest`
+- Branches : `us-xx` par sprint, fusionnée dans `main` après ACCEPTÉ
+- Commits préfixés `[agent]` ou `[manuel]`
+
+## Commandes exactes
+Commandes pour PowerShell (Windows) ; sous bash, remplacer `.\mvnw.cmd` par `./mvnw`.
+Le projet Maven n'existe pas encore : chaque commande est à vérifier au sprint US-01.
+
+| Action | Commande |
+|---|---|
+| Lancer l'application (avec données de démo) | `.\mvnw.cmd spring-boot:run` |
+| Lancer les tests | `.\mvnw.cmd test` |
+| Tests + couverture | `.\mvnw.cmd verify` (rapport JaCoCo dans `target/site/jacoco`) |
+| Analyse SonarQube Cloud (pull request `us-xx` vers `main`) | `.\mvnw.cmd verify sonar:sonar "-Dsonar.host.url=https://sonarcloud.io" "-Dsonar.organization=asmaesha" "-Dsonar.projectKey=AsmaeSHA_stageflow-lite" "-Dsonar.pullrequest.key=<numéro>" "-Dsonar.pullrequest.branch=us-xx" "-Dsonar.pullrequest.base=main"` — le scanner lit le jeton dans la variable d'environnement `SONAR_TOKEN` |
+| Tests de bout en bout | `.\mvnw.cmd test "-Dtest=*E2ETest"` (installation des navigateurs Playwright à préciser au sprint concerné) |
+
+## Sécurité et secrets
+- Mots de passe stockés hachés (BCrypt) ; aucun mot de passe en clair ni secret dans le dépôt (ENF-01)
+- Les données de démonstration fictives contiennent directement les empreintes BCrypt ; aucun code ne contient de mot de passe en clair
+- Le mot de passe fictif de démonstration peut figurer uniquement dans le README, signalé comme fictif (Q-5)
+- Le jeton SonarQube est la variable d'environnement `SONAR_TOKEN`, jamais un fichier versionné ni un paramètre de commande
+
+## Définition de « terminé » (pour une user story)
+- Chaque étape du sprint a été validée puis acceptée (validations.md)
+- Les tests de la story passent, ainsi que la règle ArchUnit
+- La couverture de la logique métier est d'au moins 60 % (ENF-02)
+- La quality gate « Sonar way » passe sur le nouveau code de la pull request `us-xx`
+- Le bilan sprints/US-xx/bilan.md est rédigé
+
+## Réponses du client
+Le client n'a pas encore répondu : les réponses ci-dessous sont des interprétations retenues par l'équipe, à remplacer par les réponses du client.
+
+| # | Question | Réponse du client (ou interprétation retenue, signalée comme telle) | Date |
+|---|---|---|---|
+| Q-1 | Quelle base de données pour la livraison ? | Interprétation retenue : H2 uniquement ; PostgreSQL facultatif, non livré | 20/12/2026 |
+| Q-2 | Que désigne « la quality gate SonarQube du cours » (ENF-02) ? | Interprétation retenue : SonarQube Cloud, quality gate « Sonar way » appliquée au nouveau code | 20/12/2026 |
+| Q-3 | Quel périmètre pour « 60 % de couverture sur la logique métier » (ENF-02) ? | Interprétation retenue : couches `application` et `domaine`, mesurées par JaCoCo | 20/12/2026 |
+| Q-4 | « Une seule commande » (ENF-03) suppose-t-elle Maven installé ? | Interprétation retenue : non, le wrapper `mvnw` suffit, avec Java 21 installé | 20/12/2026 |
+| Q-5 | Le mot de passe fictif de démo peut-il figurer dans le README ? | Interprétation retenue : oui, uniquement dans le README, signalé comme fictif | 20/12/2026 |
