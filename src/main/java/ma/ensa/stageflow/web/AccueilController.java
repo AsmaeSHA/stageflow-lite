@@ -9,6 +9,12 @@ import org.springframework.web.bind.annotation.GetMapping;
 @Controller
 public class AccueilController {
 
+    // Un visiteur est renvoyé vers la connexion par Spring Security avant d'arriver ici
+    @GetMapping("/")
+    public String racine(@AuthenticationPrincipal UtilisateurConnecte utilisateur) {
+        return "redirect:" + Accueils.pour(utilisateur.getRole());
+    }
+
     @GetMapping("/etudiant/accueil")
     public String accueilEtudiant(@AuthenticationPrincipal UtilisateurConnecte utilisateur, Model modele) {
         return accueil("etudiant/accueil", utilisateur, modele);

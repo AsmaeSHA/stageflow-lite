@@ -1,8 +1,8 @@
 package ma.ensa.stageflow.config;
 
-import java.util.Map;
 import ma.ensa.stageflow.application.UtilisateurConnecte;
 import ma.ensa.stageflow.domaine.Role;
+import ma.ensa.stageflow.web.Accueils;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -14,11 +14,6 @@ import org.springframework.security.web.authentication.SimpleUrlAuthenticationFa
 
 @Configuration
 public class SecurityConfig {
-
-    private static final Map<Role, String> ACCUEILS = Map.of(
-            Role.ETUDIANT, "/etudiant/accueil",
-            Role.TUTEUR, "/tuteur/accueil",
-            Role.RESPONSABLE, "/responsable/accueil");
 
     @Bean
     public PasswordEncoder encodeurMotDePasse() {
@@ -54,7 +49,7 @@ public class SecurityConfig {
     private static AuthenticationSuccessHandler versLAccueilDuRole() {
         return (requete, reponse, authentification) -> {
             UtilisateurConnecte utilisateur = (UtilisateurConnecte) authentification.getPrincipal();
-            reponse.sendRedirect(requete.getContextPath() + ACCUEILS.get(utilisateur.getRole()));
+            reponse.sendRedirect(requete.getContextPath() + Accueils.pour(utilisateur.getRole()));
         };
     }
 }

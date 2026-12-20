@@ -36,7 +36,7 @@ Les commandes sont pour PowerShell ; sous bash, remplacer `.\mvnw.cmd` par `./mv
 | Lancer les tests | `.\mvnw.cmd test` |
 | Tests et couverture (`target/site/jacoco`) | `.\mvnw.cmd verify` |
 
-L'application est ensuite disponible sur <http://localhost:8080/connexion>.
+L'application est ensuite disponible sur <http://localhost:8080>.
 
 ### Comptes de démonstration (fictifs)
 

@@ -88,6 +88,7 @@ Les chemins Java sont relatifs à `src/main/java/ma/ensa/stageflow/`. Sauf menti
 | tout le reste | authentifié |
 
 - La vérification se fait côté serveur, dans `SecurityConfig`.
+- La racine `/` redirige un visiteur vers `/connexion` et un utilisateur connecté vers l'accueil de son rôle.
 - Un visiteur non connecté est redirigé vers la connexion. Un mauvais rôle reçoit un 403 avec un message explicite.
 - La protection CSRF reste active. La session technique créée pour le jeton CSRF est acceptée.
 - Le contrôle d'appartenance ne s'applique pas encore : US-01 n'affiche aucune offre ni candidature.

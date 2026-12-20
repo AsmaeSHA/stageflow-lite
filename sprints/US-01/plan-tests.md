@@ -62,8 +62,10 @@
 | T-US01-32 | Architecture | `ArchitectureTest.persistanceIsolee` | `persistance` ne dépend ni de `web`, ni de `application`, ni de `config` | R4 |
 | T-US01-33 | Architecture | `ArchitectureTest.sansCycle` | Aucun cycle entre les cinq paquets | R5 |
 | T-US01-34 | Architecture | `ArchitectureTest.aucuneCoucheNeDependDeConfig` | `domaine`, `application`, `persistance` ne dépendent pas de `config` | R6 |
+| T-US01-35 | Intégration | `RacineTest.redirigeUnVisiteurVersLaConnexion` | Non connecté, sur `/` → redirigé vers `/connexion` | CA-3 |
+| T-US01-36 | Intégration | `RacineTest.redirigeUnUtilisateurConnecteVersLAccueilDeSonRole` (3 rôles) | Connecté, sur `/` → redirigé vers l'accueil de son rôle | CA-1 |
 
-**Total :** 6 unitaires, 22 d'intégration, 6 d'architecture, aucun de bout en bout.
+**Total :** 6 unitaires, 24 d'intégration, 6 d'architecture, aucun de bout en bout.
 
 **Points d'application du skill :**
 - US-01 n'exécute aucune transition : pas de test de transition interdite. Les tests 24 et 25 contrôlent les passages présents dans les données.
