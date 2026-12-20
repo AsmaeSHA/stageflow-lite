@@ -110,3 +110,21 @@ Par : initiales de la personne qui a pris la décision (AS, HA, IK, CH).
 | 20/12 | US-05 bilan | résultat | Bilan du sprint (bilan.md) | À REPRENDRE | Compteurs /usage de fin, coût et temps de calcul manquants (oubli de la pilote) | IK |
 | 20/12 | US-05 bilan | plan | Plan de correction du bilan (section « Temps et coût ») | VALIDÉ | — | IK |
 | 20/12 | US-05 bilan | résultat | Bilan du sprint corrigé | ACCEPTÉ | — | IK |
+| 20/12 | US-07 plan.md | plan | Plan d'implémentation de l'US-07 | VALIDÉ AVEC MODIFICATIONS | CA-2 et CA-3 par tests automatisés seulement ; page de détail, liste sans bouton (T-US05-24 inchangé) ; nom ServiceCandidature conservé ; absence de verrou sur Candidature signalée pour US-06 ; Playwright « accepter un stage » obligatoire | CH |
+| 20/12 | US-07 plan.md | résultat | Rédaction du plan d'implémentation | ACCEPTÉ | — | CH |
+| 20/12 | US-07 plan-tests.md | plan | Plan de tests de l'US-07 | VALIDÉ AVEC MODIFICATIONS | Caractère invisible (U+200B) dans le nom du T-US07-24, à supprimer | CH |
+| 20/12 | US-07 plan-tests.md | résultat | Rédaction du plan de tests (36 tests) | ACCEPTÉ | — | CH |
+| 20/12 | US-07 tests | plan | Plan d'écriture des tests (3a, 36 tests) | VALIDÉ | — | CH |
+| 20/12 | US-07 tests | résultat | Écriture des tests de l'US-07 (36 tests) | À REPRENDRE | T-US07-24 interdisait tout bouton, y compris « Se déconnecter » ; à limiter aux actions Accepter et Retirer | CH |
+| 20/12 | US-07 tests | plan | Plan de correction du T-US07-24 | VALIDÉ AVEC MODIFICATIONS | Seules les actions Accepter et Retirer sont vérifiées ; pas d'exigence sur « Se déconnecter » | CH |
+| 20/12 | US-07 tests | résultat | Tests de l'US-07 corrigés (T-US07-24) | ACCEPTÉ | Échec de compilation attendu (éléments de l'US-07 seulement) | CH |
+| 20/12 | US-07 code | plan | Plan d'écriture du code de l'US-07 | VALIDÉ AVEC MODIFICATIONS | @GetMapping/@PostMapping (S3752) ; 404 dans le contrôleur, sans @ControllerAdvice ; aucune entité du domaine dans web ; écart estRetirable() accepté ; essai réel ; recherche de caractères invisibles | CH |
+| 20/12 | US-07 code | résultat | Code de l'US-07 (323 exécutions réussies) | ACCEPTÉ | Écarts : estRetirable() dans StatutCandidature, idOffre conservé dans CandidatureDeposee ; clavier vérifié par AS | CH |
+| 20/12 | US-07 exécution | plan | Plan d'exécution de tous les tests et de la couverture (étape 4) | VALIDÉ | — | CH |
+| 20/12 | US-07 exécution | résultat | Exécution de tous les tests : 323/323, R1-R6 au vert, couverture 100 % des lignes | ACCEPTÉ | — | CH |
+| 20/12 | US-07 Sonar | plan | Plan d'analyse SonarQube Cloud de la PR #12 (étape 5) | VALIDÉ | — | CH |
+| 20/12 | US-07 Sonar | plan | Plan d'analyse SonarQube Cloud de la PR #12 (étape 5) | VALIDÉ | — | CH |
+| 20/12 | US-07 Sonar | résultat | Analyse de la PR #12 : quality gate Passed dès la première analyse, 0 problème, couverture 100 % | ACCEPTÉ | — | CH |
+| 20/12 | US-07 bilan | plan | Plan du bilan du sprint (étape 6) | VALIDÉ AVEC MODIFICATIONS | Pilote et validatrice, durée et compteurs /usage ajoutés ; vérification au clavier précisée | CH |
+| 20/12 | US-07 bilan | résultat | Bilan du sprint (bilan.md) | ACCEPTÉ | — | CH |
+
