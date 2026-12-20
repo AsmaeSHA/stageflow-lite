@@ -11,10 +11,14 @@ import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
+import java.util.Collection;
 
 @Entity
 @Table(uniqueConstraints = @UniqueConstraint(columnNames = {"etudiant_id", "offre_id"}))
 public class Candidature {
+
+    private static final int LONGUEUR_MAX_LETTRE = 4000;
+    private static final int MAX_ACTIVES = 5;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -35,6 +39,61 @@ public class Candidature {
 
     protected Candidature() {
         // requis par JPA
+    }
+
+    private Candidature(Utilisateur etudiant, Offre offre, String lettreMotivation) {
+        this.etudiant = etudiant;
+        this.offre = offre;
+        this.lettreMotivation = lettreMotivation;
+        this.statut = StatutCandidature.SOUMISE;
+    }
+
+    /**
+     * Nouvelle candidature, au statut SOUMISE.
+     *
+     * @param existantes toutes les candidatures de cet étudiant
+     * @throws RegleMetierException si une règle de candidature n'est pas respectée
+     */
+    public static Candidature soumettre(Utilisateur etudiant, Offre offre, String lettreMotivation,
+                                        Collection<Candidature> existantes) {
+        verifierOffre(etudiant, offre);
+        verifierLettre(lettreMotivation);
+        verifierCandidaturesExistantes(offre, existantes);
+        return new Candidature(etudiant, offre, lettreMotivation);
+    }
+
+    private static void verifierOffre(Utilisateur etudiant, Offre offre) {
+        if (etudiant.getRole() != Role.ETUDIANT) {
+            throw new RegleMetierException("Seul un étudiant peut candidater.");
+        }
+        if (offre.getStatut() != StatutOffre.PUBLIEE
+                || !offre.getFiliereCiblee().getId().equals(etudiant.getFiliere().getId())) {
+            throw new RegleMetierException("Cette offre n'est pas ouverte à votre candidature.");
+        }
+    }
+
+    private static void verifierLettre(String lettre) {
+        if (lettre == null || lettre.isBlank()) {
+            throw new RegleMetierException("La lettre de motivation est obligatoire");
+        }
+        if (lettre.length() > LONGUEUR_MAX_LETTRE) {
+            throw new RegleMetierException(
+                    "La lettre de motivation ne doit pas dépasser " + LONGUEUR_MAX_LETTRE + " caractères");
+        }
+    }
+
+    private static void verifierCandidaturesExistantes(Offre offre, Collection<Candidature> existantes) {
+        if (existantes.stream().anyMatch(c -> c.statut == StatutCandidature.ACCEPTEE)) {
+            throw new RegleMetierException(
+                    "Vous avez déjà accepté un stage : vous ne pouvez plus candidater.");
+        }
+        if (existantes.stream().anyMatch(c -> c.offre.getId().equals(offre.getId()))) {
+            throw new RegleMetierException("Vous avez déjà candidaté à cette offre.");
+        }
+        if (existantes.stream().filter(c -> c.statut.estActive()).count() >= MAX_ACTIVES) {
+            throw new RegleMetierException(
+                    "Vous avez déjà " + MAX_ACTIVES + " candidatures actives (maximum).");
+        }
     }
 
     public Long getId() {
