@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Détail de l'offre — StageFlow Lite</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main>
+    <h1 th:text="${offre.titre}">Titre</h1>
+    <p th:if="${erreur}" class="message erreur" role="alert" th:text="${erreur}"></p>
+    <dl>
+        <dt>Statut</dt>
+        <dd th:text="${offre.statut}">Statut</dd>
+        <dt>Entreprise</dt>
+        <dd th:text="${offre.entreprise}">Entreprise</dd>
+        <dt>Filière ciblée</dt>
+        <dd th:text="${offre.filiere}">Filière</dd>
+        <dt>Lieu</dt>
+        <dd th:text="${offre.lieu}">Lieu</dd>
+        <dt>Durée (semaines)</dt>
+        <dd th:text="${offre.dureeSemaines}">8</dd>
+        <dt>Nombre de postes</dt>
+        <dd th:text="${offre.nombrePostes}">1</dd>
+        <dt>Description</dt>
+        <dd th:text="${offre.description}">Description</dd>
+    </dl>
+    <th:block th:if="${offre.estSoumise()}">
+        <form th:action="@{/responsable/offres/{id}/publication(id=${offre.id})}" method="post">
+            <button type="submit">Publier</button>
+        </form>
+        <form th:action="@{/responsable/offres/{id}/refus(id=${offre.id})}" th:object="${refus}" method="post">
+            <label for="motif">Motif du refus</label>
+            <textarea id="motif" th:field="*{motif}" rows="4" maxlength="500" required></textarea>
+            <p th:if="${#fields.hasErrors('motif')}" class="message erreur" role="alert" th:errors="*{motif}"></p>
+            <button type="submit">Refuser</button>
+        </form>
+    </th:block>
+    <p><a th:href="@{/responsable/offres}">Retour aux offres à valider</a></p>
+</main>
+</body>
+</html>

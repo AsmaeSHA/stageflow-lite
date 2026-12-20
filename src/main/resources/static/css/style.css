@@ -13,12 +13,12 @@ main {
     border-radius: 0.5rem;
 }
 
-label, input, button {
+label, input, textarea, button {
     display: block;
     font: inherit;
 }
 
-input {
+input, textarea {
     box-sizing: border-box;
     width: 100%;
     margin: 0.25rem 0 1rem;
