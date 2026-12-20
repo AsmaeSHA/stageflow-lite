@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Offres à valider — StageFlow Lite</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main>
+    <h1>Offres à valider</h1>
+    <p th:if="${confirmation}" class="message" role="status" th:text="${confirmation}"></p>
+    <p th:if="${offres.isEmpty()}">Aucune offre à valider.</p>
+    <ul th:unless="${offres.isEmpty()}">
+        <li th:each="offre : ${offres}">
+            <a th:href="@{/responsable/offres/{id}(id=${offre.id})}" th:text="${offre.titre}">Titre</a>
+            — <span th:text="${offre.entreprise}">Entreprise</span>
+        </li>
+    </ul>
+    <p><a th:href="@{/responsable/accueil}">Retour à l'accueil</a></p>
+</main>
+</body>
+</html>
