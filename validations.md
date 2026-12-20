@@ -19,3 +19,7 @@ Par : initiales de la personne qui a pris la décision (AS, HA, IK, CH).
 | 20/12 | projet.md | résultat | Rédaction de projet.md | ACCEPTÉ | Convention de nommage E2ETest ajoutée par l'agent, signalée et acceptée | CH |
 | 20/12 | specification.md | plan | Plan de rédaction de specification.md | VALIDÉ AVEC MODIFICATIONS | Dépendances sur US-01 seulement (sprints en parallèle) ; US-07 acceptation refusée sans poste libre (Q-9) ; US-05 étudiant placé ne candidate plus (Q-10) ; contradiction RG-01/EF-04 signalée (Q-12) ; Q-6 à Q-12 reportées dans projet.md | IK |
 | 20/12 | specification.md | résultat | Rédaction de specification.md (PR #2) | ACCEPTÉ | — | IK |
+| 20/12 | donnees.md | plan | Plan de rédaction de donnees.md | VALIDÉ AVEC MODIFICATIONS | Mots de passe démo en empreintes BCrypt + liste des comptes ; création historisée (Q-14, RG-02) | IK |
+| 20/12 | donnees.md | résultat | Rédaction de donnees.md | À REPRENDRE | Données de démo ne permettant pas de vérifier la limite de 5 candidatures actives (EF-06) | IK |
+| 20/12 | donnees.md | plan | Plan de correction des données de démo (O7 à O10, C8, C9) | VALIDÉ | — | IK |
+| 20/12 | donnees.md | résultat | Correction des données de démo | ACCEPTÉ | — | IK |
