@@ -2,6 +2,7 @@ package ma.ensa.stageflow.application;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.function.Consumer;
 import ma.ensa.stageflow.domaine.Candidature;
 import ma.ensa.stageflow.domaine.HistoriqueStatut;
 import ma.ensa.stageflow.domaine.Offre;
@@ -16,7 +17,7 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Candidature d'un étudiant aux offres publiées de sa filière (EF-06, RG-03). */
+/** Candidatures d'un étudiant : dépôt (EF-06, RG-03), acceptation et retrait (EF-08, EF-09). */
 @Service
 public class ServiceCandidature {
 
@@ -59,13 +60,43 @@ public class ServiceCandidature {
     @Transactional
     public void candidater(Long idOffre, String lettre, String identifiant) {
         // Verrou avant de lire ses candidatures : la limite tient face à deux envois simultanés
-        Utilisateur etudiant = utilisateurs.findAvecVerrouByIdentifiant(identifiant)
-                .orElseThrow(ServiceCandidature::compteInconnu);
+        Utilisateur etudiant = etudiantVerrouille(identifiant);
         Offre offre = offreOuverte(idOffre, etudiant);
         Candidature candidature = candidatures.save(Candidature.soumettre(etudiant, offre, lettre,
                 candidatures.findByEtudiantIdOrderById(etudiant.getId())));
-        historiques.save(new HistoriqueStatut(TypeObjet.CANDIDATURE, candidature.getId(), null,
-                candidature.getStatut().name(), etudiant, Instant.now(), null));
+        historiser(TypeObjet.CANDIDATURE, candidature.getId(), null, candidature.getStatut().name(), etudiant);
+    }
+
+    @Transactional(readOnly = true)
+    public CandidatureDeposee consulterCandidature(Long idCandidature, String identifiant) {
+        return CandidatureDeposee.de(saCandidature(idCandidature, etudiant(identifiant)));
+    }
+
+    /**
+     * Accepte une candidature retenue : les autres candidatures actives sont retirées et un poste est attribué.
+     * Tout est appliqué ou annulé ensemble (EF-08).
+     */
+    @Transactional
+    public void accepter(Long idCandidature, String identifiant) {
+        Utilisateur etudiant = etudiantVerrouille(identifiant);
+        Candidature acceptee = saCandidature(idCandidature, etudiant);
+        Offre offre = acceptee.getOffre();
+        StatutOffre ancienStatutOffre = offre.getStatut();
+
+        changerStatut(acceptee, Candidature::accepter, etudiant);
+        candidatures.findByEtudiantIdOrderById(etudiant.getId()).stream()
+                .filter(autre -> autre.getStatut().estActive())
+                .forEach(autre -> changerStatut(autre, Candidature::retirerAutomatiquement, etudiant));
+        if (offre.getStatut() != ancienStatutOffre) {
+            historiser(TypeObjet.OFFRE, offre.getId(), ancienStatutOffre.name(), offre.getStatut().name(),
+                    etudiant);
+        }
+    }
+
+    @Transactional
+    public void retirer(Long idCandidature, String identifiant) {
+        Utilisateur etudiant = etudiantVerrouille(identifiant);
+        changerStatut(saCandidature(idCandidature, etudiant), Candidature::retirer, etudiant);
     }
 
     @Transactional(readOnly = true)
@@ -77,6 +108,33 @@ public class ServiceCandidature {
 
     private Utilisateur etudiant(String identifiant) {
         return utilisateurs.findByIdentifiant(identifiant).orElseThrow(ServiceCandidature::compteInconnu);
+    }
+
+    /** Verrou sur l'étudiant : ses candidatures ne changent pas pendant qu'on les lit. */
+    private Utilisateur etudiantVerrouille(String identifiant) {
+        return utilisateurs.findAvecVerrouByIdentifiant(identifiant)
+                .orElseThrow(ServiceCandidature::compteInconnu);
+    }
+
+    /** Refuse l'accès à la candidature d'un autre étudiant. */
+    private Candidature saCandidature(Long idCandidature, Utilisateur etudiant) {
+        Candidature candidature = candidatures.findById(idCandidature)
+                .orElseThrow(() -> new CandidatureIntrouvableException(idCandidature));
+        if (!candidature.getEtudiant().getId().equals(etudiant.getId())) {
+            throw new AccessDeniedException("Candidature d'un autre étudiant");
+        }
+        return candidature;
+    }
+
+    /** Transition puis historique, dans la transaction de l'appelant. */
+    private void changerStatut(Candidature candidature, Consumer<Candidature> transition, Utilisateur auteur) {
+        String ancien = candidature.getStatut().name();
+        transition.accept(candidature);
+        historiser(TypeObjet.CANDIDATURE, candidature.getId(), ancien, candidature.getStatut().name(), auteur);
+    }
+
+    private void historiser(TypeObjet type, Long id, String ancien, String nouveau, Utilisateur auteur) {
+        historiques.save(new HistoriqueStatut(type, id, ancien, nouveau, auteur, Instant.now(), null));
     }
 
     private static AccessDeniedException compteInconnu() {

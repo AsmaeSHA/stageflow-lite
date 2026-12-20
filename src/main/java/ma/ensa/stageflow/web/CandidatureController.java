@@ -1,10 +1,12 @@
 package ma.ensa.stageflow.web;
 
 import jakarta.validation.Valid;
+import ma.ensa.stageflow.application.CandidatureIntrouvableException;
 import ma.ensa.stageflow.application.OffreIntrouvableException;
 import ma.ensa.stageflow.application.ServiceCandidature;
 import ma.ensa.stageflow.application.UtilisateurConnecte;
 import ma.ensa.stageflow.domaine.RegleMetierException;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
@@ -24,6 +26,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 public class CandidatureController {
 
     private static final String VUE_DETAIL = "etudiant/offre";
+    private static final String REDIRECTION_CANDIDATURES = "redirect:/etudiant/candidatures";
 
     private final ServiceCandidature service;
 
@@ -67,7 +70,7 @@ public class CandidatureController {
             return "redirect:/etudiant/offres/" + id;
         }
         redirection.addFlashAttribute("confirmation", "Candidature envoyée.");
-        return "redirect:/etudiant/candidatures";
+        return REDIRECTION_CANDIDATURES;
     }
 
     @GetMapping("/etudiant/candidatures")
@@ -76,9 +79,47 @@ public class CandidatureController {
         return "etudiant/candidatures";
     }
 
-    @ExceptionHandler(OffreIntrouvableException.class)
+    @GetMapping("/etudiant/candidatures/{id}")
+    public String candidature(@PathVariable Long id, @AuthenticationPrincipal UtilisateurConnecte utilisateur,
+                              Model modele) {
+        modele.addAttribute("candidature", service.consulterCandidature(id, utilisateur.getUsername()));
+        return "etudiant/candidature";
+    }
+
+    @PostMapping("/etudiant/candidatures/{id}/acceptation")
+    public String accepter(@PathVariable Long id, @AuthenticationPrincipal UtilisateurConnecte utilisateur,
+                           RedirectAttributes redirection) {
+        return executer(id, () -> service.accepter(id, utilisateur.getUsername()), "Candidature acceptée.",
+                redirection);
+    }
+
+    @PostMapping("/etudiant/candidatures/{id}/retrait")
+    public String retirer(@PathVariable Long id, @AuthenticationPrincipal UtilisateurConnecte utilisateur,
+                          RedirectAttributes redirection) {
+        return executer(id, () -> service.retirer(id, utilisateur.getUsername()), "Candidature retirée.",
+                redirection);
+    }
+
+    @ExceptionHandler({OffreIntrouvableException.class, CandidatureIntrouvableException.class})
     @ResponseStatus(HttpStatus.NOT_FOUND)
-    public String offreIntrouvable() {
+    public String introuvable() {
         return "error";
+    }
+
+    private static String executer(Long id, Runnable action, String confirmation, RedirectAttributes redirection) {
+        try {
+            action.run();
+        } catch (RegleMetierException e) {
+            return retourALaCandidature(id, e.getMessage(), redirection);
+        } catch (OptimisticLockingFailureException e) {
+            return retourALaCandidature(id, "L'offre a été modifiée entre-temps : réessayez.", redirection);
+        }
+        redirection.addFlashAttribute("confirmation", confirmation);
+        return REDIRECTION_CANDIDATURES;
+    }
+
+    private static String retourALaCandidature(Long id, String erreur, RedirectAttributes redirection) {
+        redirection.addFlashAttribute("erreur", erreur);
+        return REDIRECTION_CANDIDATURES + "/" + id;
     }
 }

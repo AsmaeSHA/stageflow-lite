@@ -7,4 +7,9 @@ public enum StatutCandidature {
     public boolean estActive() {
         return this == SOUMISE || this == EN_ETUDE || this == RETENUE;
     }
+
+    /** Retrait par l'étudiant : une candidature retenue ne peut pas être retirée à la main (EF-09). */
+    public boolean estRetirable() {
+        return this == SOUMISE || this == EN_ETUDE;
+    }
 }
