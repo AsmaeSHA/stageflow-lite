@@ -12,6 +12,7 @@ Les commits de l'agent sont préfixés `[agent]`, les retouches manuelles `[manu
 | 19/12 | 14:44 | 14:56 | 12 min | Exécution A (run-AS) | 1 (consigne) | 28 (session 16→22 %) | FIN DU DÉVELOPPEMENT, 0 Continue. |
 | 20/12 | 09:44 | 10:02 | 18 min | Rédaction projet.md (pilote, validatrice CH) | 3 | 7 (session 8→13 %, semaine 24→25 %) — 0,31 $ | plan → VALIDÉ AVEC MODIFICATIONS → ACCEPTÉ ; skill redaction-document |
 | 20/12 | 11:31 | 11:51 | 20 min | Rédaction donnees.md (pilote, validatrice IK, PR #3) | 5 | 8 (session 20→26 %, semaine 26→27 %) — 0,45 $ | plan → VALIDÉ AVEC MODIFICATIONS → À REPRENDRE (démo limite 5) → VALIDÉ → ACCEPTÉ ; Q-13 à Q-17 dans projet.md |
+| 20/12 | 12:23 | 14:45 | 2 h 22 min | Sprint US-01 (pilote, validatrice IK, PR #7), étapes 1 à 6 | 22 + messages du bilan (total dans bilan.md) | non mesuré (semaine 28→34 % ; session 32 % à 12:25, fenêtre réinitialisée à 14:40) — 3,04 $ | skills plan-implementation, plan-tests, tests-puis-code, analyse-sonar, bilan-sprint ; 3b À REPRENDRE (racine /) puis ACCEPTÉ ; quality gate Sonar en échec (java:S3752) puis Passed ; 3 échecs réseau Sonar ; PR #5 fusionnée par erreur puis annulée ; temps de calcul de l'agent 13 min 16 s |
 
 ## Hasnae (HA)
 
