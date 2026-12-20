@@ -44,7 +44,6 @@ Par : initiales de la personne qui a pris la décision (AS, HA, IK, CH).
 | 20/12 | US-01 Sonar | résultat | Nouvelle analyse de la PR #7 : quality gate Passed, 0 problème | ACCEPTÉ | — | IK |
 | 20/12 | US-01 bilan | plan | Plan du bilan du sprint (étape 6) | VALIDÉ AVEC MODIFICATIONS | Durée et compteurs /usage ajoutés ; clavier vérifié ; échecs réseau Sonar ajoutés aux écarts | IK |
 | 20/12 | US-01 bilan | résultat | Bilan du sprint (bilan.md) | ACCEPTÉ | Durée : 2 h 19 dans le bilan, 2 h 22 réelles (sans blocage) | IK |
-| 20/12 | US-03 plan.md | plan | Plan d'implémentation de l'US-03 | VALIDÉ AVEC MODIFICATIONS | Record OffreAValider accepté ; détail d'une offre non soumise en lecture seule, autre filière en 403 ; RegleMetierException commune avec US-02 | IK |
 | 20/12 | US-03 plan.md | résultat | Rédaction du plan d'implémentation | ACCEPTÉ | — | IK |
 | 20/12 | US-03 plan-tests.md | plan | Plan de tests de l'US-03 | VALIDÉ AVEC MODIFICATIONS | Précision T-US03-19 (CRLF = 1 caractère) acceptée, notée comme écart au plan | IK |
 | 20/12 | US-03 plan-tests.md | résultat | Rédaction du plan de tests (27 tests) | ACCEPTÉ | — | IK |
@@ -53,3 +52,6 @@ Par : initiales de la personne qui a pris la décision (AS, HA, IK, CH).
 | 20/12 | US-03 code | plan | Plan d'écriture du code de l'US-03 | VALIDÉ AVEC MODIFICATIONS | @GetMapping/@PostMapping seulement (S3752) ; 404 dans le contrôleur, sans @ControllerAdvice ; essai réel ; HistoriqueStatut sans setter | IK |
 | 20/12 | US-03 code | résultat | Code de l'US-03 (88 exécutions réussies) | ACCEPTÉ | Violation web → Offre corrigée par l'agent, non détectée par ArchUnit (remarque pour le bilan) ; essai agent sur base en mémoire | IK |
 | 20/12 | US-03 exécution | plan | Plan d'exécution de tous les tests et de la couverture (étape 4) | VALIDÉ | — | IK |
+| 20/12 | US-03 exécution | résultat | Exécution de tous les tests : 88/88, R1-R6 au vert, couverture 96,7 % | ACCEPTÉ | — | IK |
+| 20/12 | US-03 Sonar | plan | Plan d'analyse SonarQube Cloud de la PR #8 (étape 5) | VALIDÉ | — | IK |
+| 20/12 | US-03 Sonar | résultat | Analyse de la PR #8 : quality gate Passed dès la première analyse, 0 problème | ACCEPTÉ | — | IK |
