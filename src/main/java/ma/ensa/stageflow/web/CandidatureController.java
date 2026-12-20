@@ -9,12 +9,14 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.util.StringUtils;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -30,8 +32,13 @@ public class CandidatureController {
     }
 
     @GetMapping("/etudiant/offres")
-    public String offres(@AuthenticationPrincipal UtilisateurConnecte utilisateur, Model modele) {
-        modele.addAttribute("offres", service.listerOffres(utilisateur.getUsername()));
+    public String offres(@RequestParam(required = false) String motCle,
+                         @RequestParam(required = false) String lieu,
+                         @AuthenticationPrincipal UtilisateurConnecte utilisateur, Model modele) {
+        modele.addAttribute("offres", service.listerOffres(utilisateur.getUsername(), motCle, lieu));
+        modele.addAttribute("motCle", motCle);
+        modele.addAttribute("lieu", lieu);
+        modele.addAttribute("recherche", StringUtils.hasText(motCle) || StringUtils.hasText(lieu));
         return "etudiant/offres";
     }
 
