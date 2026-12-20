@@ -80,6 +80,20 @@ Par : initiales de la personne qui a pris la décision (AS, HA, IK, CH).
 | 20/12 | US-03 Sonar | résultat | Analyse de la PR #8 : quality gate Passed dès la première analyse, 0 problème | ACCEPTÉ | — | IK |
 | 20/12 | US-03 bilan | plan | Plan du bilan du sprint (étape 6) | VALIDÉ AVEC MODIFICATIONS | Durée et compteurs /usage ajoutés ; clavier vérifié par AS ; trou d'ArchUnit (web → Offre) ajouté pour la suite | IK |
 | 20/12 | US-03 bilan | résultat | Bilan du sprint (bilan.md) | ACCEPTÉ | — | IK |
+| 20/12 | US-04 | plan | Plan d'implémentation US-04 | VALIDÉ AVEC MODIFICATIONS | listerOffres(identifiant) conservée ; mot-clé sur titre et description ; casse sans accents ; troncature 150/100 ; chaîne contiguë ; tests de lecture pour CA-3 | IK |
+| 20/12 | US-04 | résultat | sprints/US-04/plan.md | ACCEPTÉ | — | IK |
+| 20/12 | US-04 | plan | Plan de tests US-04 | VALIDÉ AVEC MODIFICATIONS | Noms de méthodes en ASCII (accent dans T-15, caractère invisible dans T-31) | IK |
+| 20/12 | US-04 | résultat | sprints/US-04/plan-tests.md | ACCEPTÉ | — | IK |
+| 20/12 | US-04 | plan | Plan d'écriture des tests US-04 (3a) | VALIDÉ | — | IK |
+| 20/12 | US-04 | résultat | Tests US-04 (3a) | ACCEPTÉ | 4 erreurs de compilation attendues avant le code | IK |
+| 20/12 | US-04 | plan | Plan du code US-04 (3b) | VALIDÉ AVEC MODIFICATIONS | Échec Playwright connu sur le poste, ne pas installer | IK |
+| 20/12 | US-04 | résultat | Code US-04 (3b) | ACCEPTÉ | 41/41 pour la story, 272/273 pour le projet (Playwright absent du poste), ArchUnit 6/6 | IK |
+| 20/12 | US-04 | plan | Plan d'exécution des tests US-04 | VALIDÉ AVEC MODIFICATIONS | Une seule exécution verify avec maven.test.failure.ignore (échec Playwright connu) | IK |
+| 20/12 | US-04 | résultat | Exécution des tests US-04 | ACCEPTÉ | 272/273 (Playwright absent), ArchUnit 6/6, couverture 98,8 % ; parcours « candidater » et recherche vérifiés à la main (etu.gi1 refusé car déjà placé : Q-10 ; candidature d'etu.gi2 créée) | IK |
+| 20/12 | US-04 | plan | Plan d'analyse SonarQube US-04 (PR #11) | VALIDÉ | Option maven.test.failure.ignore acceptée (échec Playwright connu) | IK |
+| 20/12 | US-04 | résultat | Analyse SonarQube US-04 (PR #11) | ACCEPTÉ | Quality gate Passed ; couverture nouveau code 100 % ; 0 problème | IK |
+| 20/12 | US-04 | plan | Plan du bilan US-04 | VALIDÉ AVEC MODIFICATIONS | Pilote, validatrice, durée, messages, requêtes, coût fournis ; vérification manuelle ajoutée | IK |
+| 20/12 | US-04 | résultat | sprints/US-04/bilan.md | ACCEPTÉ | — | IK |
 | 20/12 | US-05 plan.md | plan | Plan d'implémentation de l'US-05 | VALIDÉ AVEC MODIFICATIONS | Liste minimale des offres (complétée par US-04) ; « Mes candidatures » en lecture seule ; 403 (Q-18) ; Playwright « candidater » obligatoire ; réconciliation par la branche fusionnée en second | IK |
 | 20/12 | US-05 plan.md | résultat | Rédaction du plan d'implémentation | ACCEPTÉ | — | IK |
 | 20/12 | US-05 plan-tests.md | plan | Plan de tests de l'US-05 | VALIDÉ AVEC MODIFICATIONS | Chromium de Playwright au lieu d'Edge (portable, y compris WSL), hors du dépôt ; commandes dans le README ; limite du T-20 notée | IK |
