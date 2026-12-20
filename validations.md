@@ -31,3 +31,8 @@ Par : initiales de la personne qui a pris la décision (AS, HA, IK, CH).
 | 20/12 | US-01 plan-tests.md | résultat | Rédaction du plan de tests (34 tests) | ACCEPTÉ | — | IK |
 | 20/12 | US-01 tests | résultat | Écriture des tests de l'US-01 (34 tests) | ACCEPTÉ | Tests 14 et 15 : UserDetailsService au lieu de @WithUserDetails, même critère. Remarque sans blocage : plan-tests.md §4 à mettre à jour | IK |
 | 20/12 | US-01 code | plan | Plan d'écriture du code de l'US-01 | VALIDÉ AVEC MODIFICATIONS | Pas de conflit d'id après les données de démo ; /acces-refuse affiché aussi après un POST refusé ; plan-tests.md §4 mis à jour | IK |
+| 20/12 | US-01 tests | plan | Plan d'écriture des tests (3a) + socle Maven | VALIDÉ | — | IK |
+| 20/12 | US-01 code | résultat | Code de l'US-01 | À REPRENDRE | La racine « / » affiche une page d'erreur au lieu de rediriger (connexion ou accueil du rôle) | IK |
+| 20/12 | US-01 code | plan | Plan de correction de la racine « / » (tests 35-36) | VALIDÉ | — | IK |
+| 20/12 | US-01 code | résultat | Correction de la racine « / » | ACCEPTÉ | — | IK |
+| 20/12 | US-01 | — | PR #5 fusionnée par erreur (12:38), annulée par PR #6 (12:42), remplacée par la PR #7 | — | — | IK |
