@@ -17,6 +17,7 @@
             <th scope="col">Offre</th>
             <th scope="col">Entreprise</th>
             <th scope="col">Statut</th>
+            <th scope="col">Détail</th>
         </tr>
         </thead>
         <tbody>
@@ -24,6 +25,7 @@
             <td th:text="${candidature.titreOffre}">Titre</td>
             <td th:text="${candidature.entreprise}">Entreprise</td>
             <td th:text="${candidature.libelleStatut()}">soumise</td>
+            <td><a th:href="@{/etudiant/candidatures/{id}(id=${candidature.id})}">Consulter</a></td>
         </tr>
         </tbody>
     </table>
