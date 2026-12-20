@@ -26,4 +26,40 @@ Projet « Prompt unique ou méthode ? » — ENSA Khouribga.
 
 ## Lancer l'application et les tests
 
-À compléter pendant le sprint US-01 (commande unique, comptes de démonstration).
+Prérequis : un JDK 21, avec la variable d'environnement `JAVA_HOME` qui pointe vers lui. Maven n'a pas à être installé.
+
+Les commandes sont pour PowerShell ; sous bash, remplacer `.\mvnw.cmd` par `./mvnw`.
+
+| Action | Commande |
+|---|---|
+| Lancer l'application (avec données de démo) | `.\mvnw.cmd spring-boot:run` |
+| Lancer les tests | `.\mvnw.cmd test` |
+| Tests et couverture (`target/site/jacoco`) | `.\mvnw.cmd verify` |
+
+L'application est ensuite disponible sur <http://localhost:8080/connexion>.
+
+### Comptes de démonstration (fictifs)
+
+| Identifiant | Rôle | Filière ou entreprise |
+|---|---|---|
+| `etu.gi1`, `etu.gi2`, `etu.gi3` | Étudiant | GI |
+| `etu.gind1` | Étudiant | GIND |
+| `resp.gi` | Responsable de filière | GI |
+| `resp.gind` | Responsable de filière | GIND |
+| `tuteur.atlas` | Tuteur | Atlas Logiciel |
+| `tuteur.rif` | Tuteur | Rif Industrie |
+
+Les 8 comptes partagent le même mot de passe, fictif et réservé à la démonstration.
+
+Mot de passe de démonstration (fictif) : `Demo-StageFlow-2026`
+
+### Réinitialiser les données de démonstration
+
+La base est enregistrée dans le dossier `data/` et conservée d'un lancement à l'autre. Pour repartir de données neuves, arrêter l'application puis, depuis la racine du projet :
+
+```powershell
+Remove-Item -Recurse -Force .\data -ErrorAction SilentlyContinue
+.\mvnw.cmd spring-boot:run
+```
+
+Sous bash : `rm -rf data && ./mvnw spring-boot:run`. **Tout le contenu de la base locale est effacé**, y compris vos essais. Les tests utilisent une base en mémoire et ne touchent pas à ce dossier.

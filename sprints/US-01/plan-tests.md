@@ -73,7 +73,7 @@
 
 - **Tests 01 à 06 :** objets créés par chaque test, repository simulé.
 - **Tests 07 à 12 :** chaque test crée ses comptes avec un mot de passe **aléatoire**, haché par l'encodeur réel. Aucun mot de passe n'est écrit dans le code.
-- **Tests 13 à 16 :** comptes de démonstration via `@WithUserDetails`, sans mot de passe.
+- **Tests 13 à 16 :** comptes de démonstration chargés par le `UserDetailsService`, sans mot de passe.
 - **Tests 17 à 28 :** jeu de démonstration chargé au démarrage. Les écritures sont annulées, et aucun test ne dépend de l'ordre.
 
 **Ligne du README lue par le test 20** (format stable, une ligne dédiée) :
