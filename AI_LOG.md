@@ -17,7 +17,8 @@ Les commits de l'agent sont préfixés `[agent]`, les retouches manuelles `[manu
 | Date | Début | Fin | Durée | Étape | Messages à l'agent | Requêtes consommées | Remarque |
 |---|---|---|---|---|---|---|---|
 | 19/12 | 23:11 (estimé) | 23:27 | 15 min 29 s | Exécution A (run-HA) | 1 (consigne) | 33 (session 5→13 %) | FIN DU DÉVELOPPEMENT, 0 Continue. ; Claude Code 2.1.351 ; coût estimé 1,59 $ |
-| 20/12 | 10:28 | 11:04 | 36 min | specification.md (B, pilote) | 3 (skill, VALIDÉ AVEC MODIFICATIONS, ACCEPTÉ) | 7 (session 5→y %, semaine 4→y %) | ACCEPTÉ par IK (PR #2) ; coût estimé 0,31 $ |
+| 20/12 | 10:28 | 11:04 | 36 min | specification.md (B, pilote) | 3 (skill, VALIDÉ AVEC MODIFICATIONS, ACCEPTÉ) | 7 (session 5→16 %, semaine 4→5 %) | ACCEPTÉ par IK (PR #2) ; coût estimé 0,31 $ ; % de session incluant l'usage du chat Claude (hors Claude Code) |
+
 ## Ikram (IK)
 
 | Date | Début | Fin | Durée | Étape | Messages à l'agent | Requêtes consommées | Remarque |
