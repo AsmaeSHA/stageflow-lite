@@ -175,9 +175,6 @@ Par : initiales de la personne qui a pris la décision (AS, HA, IK, CH).
 | 22/12 | US-09 code | plan | Plan de correction du T-US09-22 (une ligne, suite complète relancée) | VALIDÉ | — | CH |
 | 22/12 | US-09 code | résultat | Correction du T-US09-22 (432 exécutions réussies) | ACCEPTÉ | Écarts au bilan : OffresDeTest, T-US09-22 corrigé après le code, lettre perdue après la date | CH |
 | 22/12 | US-09 exécution | plan | Plan d'exécution de tous les tests et de la couverture (étape 4) | VALIDÉ | — | CH |
-Étape 4 — exécution de tous les tests
-Plan : VALIDÉ — clean verify avec JDK 21 et PLAYWRIGHT_BROWSERS_PATH.
-Résultat : ACCEPTÉ — 432/432 tests (132 unitaires, 290 intégration, 4 bout en bout, 6 ArchUnit), R1 à R6 au vert ; couverture domaine + application : 99,8 % des lignes, 97,2 % des branches. Remarque sans blocage : OffreController à 82,6 % des lignes, à suivre dans SonarQube.
 | 22/12 | US-09 Sonar | plan | Plan d'analyse SonarQube Cloud de la PR #15 (étape 5) | VALIDÉ | — | CH |
 | 22/12 | US-09 Sonar | résultat | Analyse de la PR #15 : quality gate Passed, 1 code smell Blocker (java:S2187 sur OffresDeTest) | À REPRENDRE | Utilitaire de test pris pour une classe de tests vide ; renommer en FabriqueOffres | CH |
 | 22/12 | US-09 Sonar | plan | Plan de correction java:S2187 (renommage en FabriqueOffres, 4 fichiers de test) | VALIDÉ | — | CH |
