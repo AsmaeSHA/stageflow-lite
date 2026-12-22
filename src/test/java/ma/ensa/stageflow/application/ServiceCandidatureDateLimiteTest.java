@@ -7,7 +7,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import java.time.LocalDate;
 import java.util.List;
 import ma.ensa.stageflow.HorlogeFigee;
-import ma.ensa.stageflow.OffresDeTest;
+import ma.ensa.stageflow.FabriqueOffres;
 import ma.ensa.stageflow.domaine.Candidature;
 import ma.ensa.stageflow.domaine.Offre;
 import ma.ensa.stageflow.domaine.StatutCandidature;
@@ -53,15 +53,15 @@ class ServiceCandidatureDateLimiteTest {
     @Autowired
     private UtilisateurRepository utilisateurs;
 
-    private OffresDeTest offresDeTest;
+    private FabriqueOffres fabriqueOffres;
 
     @BeforeEach
     void preparer() {
-        offresDeTest = new OffresDeTest(offres, filieres, entreprises);
+        fabriqueOffres = new FabriqueOffres(offres, filieres, entreprises);
     }
 
     private Long publiee(String titre, LocalDate dateLimite) {
-        return offresDeTest.publiee(titre, "Rabat", dateLimite).getId();
+        return fabriqueOffres.publiee(titre, "Rabat", dateLimite).getId();
     }
 
     private Utilisateur etudiant(String identifiant) {
@@ -84,8 +84,8 @@ class ServiceCandidatureDateLimiteTest {
     // T-US09-09 — CA-2
     @Test
     void neTrouvePasUneOffreExpireeQuiCorrespondALaRecherche() {
-        offresDeTest.publiee("Stage zébulon expiré", "Ifrane", J.minusDays(1));
-        Long ouverte = offresDeTest.publiee("Stage zébulon ouvert", "Ifrane", J).getId();
+        fabriqueOffres.publiee("Stage zébulon expiré", "Ifrane", J.minusDays(1));
+        Long ouverte = fabriqueOffres.publiee("Stage zébulon ouvert", "Ifrane", J).getId();
 
         assertThat(service.listerOffres(GI3, "zébulon", "Ifrane")).extracting(OffreOuverte::id)
                 .containsExactly(ouverte);
@@ -150,7 +150,7 @@ class ServiceCandidatureDateLimiteTest {
     // T-US09-14 — Q-24
     @Test
     void laisseAccepterUneCandidatureRetenueSurUneOffreExpiree() {
-        Offre offre = offresDeTest.publiee("Offre expirée", "Rabat", J.minusDays(1));
+        Offre offre = fabriqueOffres.publiee("Offre expirée", "Rabat", J.minusDays(1));
         Candidature candidature = Candidature.soumettre(etudiant(GI3), offre, LETTRE, List.of());
         candidature.mettreEnEtude();
         candidature.retenir();

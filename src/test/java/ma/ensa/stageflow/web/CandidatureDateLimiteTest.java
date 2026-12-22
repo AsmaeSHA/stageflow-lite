@@ -13,7 +13,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
 
 import ma.ensa.stageflow.HorlogeFigee;
-import ma.ensa.stageflow.OffresDeTest;
+import ma.ensa.stageflow.FabriqueOffres;
 import ma.ensa.stageflow.persistance.EntrepriseRepository;
 import ma.ensa.stageflow.persistance.FiliereRepository;
 import ma.ensa.stageflow.persistance.OffreRepository;
@@ -43,9 +43,9 @@ class CandidatureDateLimiteTest extends BaseCandidatureTest {
 
     @BeforeEach
     void preparer() {
-        OffresDeTest offresDeTest = new OffresDeTest(offres, filieres, entreprises);
-        idExpiree = offresDeTest.publiee("Stage zébulon expiré", "Rabat", J.minusDays(1)).getId();
-        offresDeTest.publiee("Stage zébulon ouvert", "Rabat", J);
+        FabriqueOffres fabriqueOffres = new FabriqueOffres(offres, filieres, entreprises);
+        idExpiree = fabriqueOffres.publiee("Stage zébulon expiré", "Rabat", J.minusDays(1)).getId();
+        fabriqueOffres.publiee("Stage zébulon ouvert", "Rabat", J);
     }
 
     private static void verifierRefusAvecMessage(ResultActions resultat) throws Exception {

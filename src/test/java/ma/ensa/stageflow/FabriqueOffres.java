@@ -9,13 +9,13 @@ import ma.ensa.stageflow.persistance.FiliereRepository;
 import ma.ensa.stageflow.persistance.OffreRepository;
 
 /** Offres GI d'Atlas Logiciel préparées par un test d'US-09, dans sa transaction. */
-public class OffresDeTest {
+public class FabriqueOffres {
 
     private final OffreRepository offres;
     private final FiliereRepository filieres;
     private final EntrepriseRepository entreprises;
 
-    public OffresDeTest(OffreRepository offres, FiliereRepository filieres, EntrepriseRepository entreprises) {
+    public FabriqueOffres(OffreRepository offres, FiliereRepository filieres, EntrepriseRepository entreprises) {
         this.offres = offres;
         this.filieres = filieres;
         this.entreprises = entreprises;

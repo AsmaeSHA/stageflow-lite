@@ -13,7 +13,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import java.time.LocalDate;
 import ma.ensa.stageflow.HorlogeFigee;
-import ma.ensa.stageflow.OffresDeTest;
+import ma.ensa.stageflow.FabriqueOffres;
 import ma.ensa.stageflow.domaine.Offre;
 import ma.ensa.stageflow.persistance.EntrepriseRepository;
 import ma.ensa.stageflow.persistance.FiliereRepository;
@@ -61,7 +61,7 @@ class OffreDateLimiteControllerTest {
     }
 
     private Offre brouillonDate() {
-        return new OffresDeTest(offres, filieres, entreprises).brouillon(TITRE, "Rabat", DATE);
+        return new FabriqueOffres(offres, filieres, entreprises).brouillon(TITRE, "Rabat", DATE);
     }
 
     private MockHttpServletRequestBuilder formulaire(MockHttpServletRequestBuilder requete, String date) {
