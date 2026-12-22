@@ -261,3 +261,43 @@ Les scénarios couvrent les dix exigences fonctionnelles (EF-01 à EF-10) et les
 | A-AS | | | |
 | A-HA | | | |
 | B | | | |
+
+---
+
+# Partie 3 — Demande de changement (recette/v1.1)
+
+Demande de changement DC-01 (mot pour mot) : « le tuteur saisit une date limite de candidature sur son offre ; après cette date, l'offre n'apparaît plus dans les offres consultables par l'étudiant, et toute candidature est refusée avec un message ».
+
+Ces scénarios sont joués sur les versions après le changement : A-AS (branche `changement-AS`), A-HA (branche `changement-HA`) et B (`main`, US-09). Les scénarios des parties 1 et 2 sont rejoués sur ces mêmes versions pour compter les scénarios cassés par le changement.
+
+## DC-01 — Date limite de candidature
+
+### R-CH-01 — Saisie d'une date limite de candidature
+
+**Préalable :** Un tuteur possède une offre en brouillon.
+
+**Action :** Le tuteur saisit une date limite de candidature sur l'offre et enregistre.
+
+**Attendu :** La date limite est enregistrée et affichée sur l'offre.
+
+**Résultat :** A-AS [ ] A-HA [ ] B [ ]
+
+### R-CH-02 — Offre expirée non visible
+
+**Préalable :** Une offre publiée de la filière de l'étudiant a une date limite passée.
+
+**Action :** L'étudiant consulte et recherche les offres de sa filière.
+
+**Attendu :** L'offre expirée n'apparaît pas.
+
+**Résultat :** A-AS [ ] A-HA [ ] B [ ]
+
+### R-CH-03 — Candidature refusée après la date limite
+
+**Préalable :** Une offre publiée de la filière de l'étudiant a une date limite passée.
+
+**Action :** L'étudiant tente de candidater à cette offre, par exemple avec l'adresse directe de l'offre.
+
+**Attendu :** La candidature est refusée avec un message, et aucune candidature n'est créée.
+
+**Résultat :** A-AS [ ] A-HA [ ] B [ ]
