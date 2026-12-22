@@ -89,7 +89,7 @@ class CandidatureDateLimiteTest extends BaseCandidatureTest {
         mockMvc.perform(get(DETAIL, idExpiree).with(compte("etu.gind1")))
                 .andExpect(status().isForbidden())
                 .andExpect(forwardedUrl("/acces-refuse"))
-                .andExpect(model().attributeDoesNotExist("message"));
+                .andExpect(resultat -> assertThat(resultat.getModelAndView()).isNull());
         mockMvc.perform(envoi(idExpiree, "etu.gind1", LETTRE))
                 .andExpect(status().isForbidden())
                 .andExpect(forwardedUrl("/acces-refuse"));
