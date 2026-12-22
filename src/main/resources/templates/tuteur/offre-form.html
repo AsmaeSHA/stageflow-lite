@@ -29,6 +29,9 @@
     <label for="nombrePostes">Nombre de postes</label>
     <input type="number" id="nombrePostes" th:field="*{nombrePostes}" min="1" max="100" required>
     <span class="champ-erreur" th:errors="*{nombrePostes}"></span>
+    <label for="dateLimite">Date limite de candidature (facultative)</label>
+    <input type="date" id="dateLimite" th:field="*{dateLimite}">
+    <span class="champ-erreur" th:errors="*{dateLimite}"></span>
     <p><button class="action" type="submit">Enregistrer</button> <a th:href="@{/tuteur/offres}">Annuler</a></p>
   </form>
 </main>

@@ -51,7 +51,7 @@ public class OffreService {
             case TUTEUR -> memeId(o.getEntreprise(), acteur.getEntreprise());
             case RESPONSABLE -> memeId(o.getFiliere(), acteur.getFiliere()) && o.getStatut() != StatutOffre.BROUILLON;
             case ETUDIANT -> memeId(o.getFiliere(), acteur.getFiliere())
-                    && (o.getStatut() == StatutOffre.PUBLIEE || candidatures.existsByOffreAndEtudiant(o, acteur));
+                    && ((o.getStatut() == StatutOffre.PUBLIEE && !o.estExpiree()) || candidatures.existsByOffreAndEtudiant(o, acteur));
         };
         if (!autorise) throw new AccessDeniedException("Accès refusé à cette offre.");
         return o;
@@ -92,7 +92,7 @@ public class OffreService {
     @Transactional(readOnly = true)
     public List<Offre> rechercher(Utilisateur etudiant, String motCle, String lieu) {
         exigerRole(etudiant, Role.ETUDIANT);
-        return offres.rechercherPubliees(etudiant.getFiliere(), normaliser(motCle), normaliser(lieu));
+        return offres.rechercherPubliees(etudiant.getFiliere(), normaliser(motCle), normaliser(lieu), java.time.LocalDate.now());
     }
 
     private static String normaliser(String s) { return s == null ? "" : s.trim(); }
@@ -129,6 +129,7 @@ public class OffreService {
         o.setDureeSemaines(f.getDureeSemaines());
         o.setLieu(f.getLieu().trim());
         o.setNombrePostes(f.getNombrePostes());
+        o.setDateLimite(f.getDateLimite());
     }
 
     public void soumettre(Utilisateur tuteur, Long id) {

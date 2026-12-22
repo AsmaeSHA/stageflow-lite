@@ -11,6 +11,8 @@
        — <strong>Filière :</strong> <span th:text="${offre.filiere.nom}"></span></p>
     <p><strong>Lieu :</strong> <span th:text="${offre.lieu}"></span> — <strong>Durée :</strong> <span th:text="${offre.dureeSemaines}"></span> semaines
        — <strong>Postes attribués :</strong> <span th:text="${offre.postesAttribues} + ' / ' + ${offre.nombrePostes}"></span></p>
+    <p th:if="${offre.dateLimite != null}"><strong>Date limite de candidature :</strong> <span th:text="${#temporals.format(offre.dateLimite, 'dd/MM/yyyy')}"></span>
+       <span class="badge" th:if="${offre.estExpiree()}">Expirée</span></p>
     <p th:if="${offre.motifRefus != null}"><strong>Motif du dernier refus :</strong> <span th:text="${offre.motifRefus}"></span></p>
     <p style="white-space:pre-line" th:text="${offre.description}"></p>
     <div th:if="${offre.statut.name() == 'BROUILLON'}">

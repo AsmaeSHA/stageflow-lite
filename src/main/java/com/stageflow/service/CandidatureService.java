@@ -71,6 +71,9 @@ public class CandidatureService {
             throw new AccessDeniedException("Cette offre n'appartient pas à votre filière.");
         }
         if (offre.getStatut() != StatutOffre.PUBLIEE) throw new RegleMetierException("Cette offre n'est pas publiée.");
+        if (offre.estExpiree()) {
+            throw new RegleMetierException("La date limite de candidature de cette offre est dépassée (" + offre.getDateLimite() + ") : les candidatures sont closes.");
+        }
         if (lettre == null || lettre.isBlank()) throw new RegleMetierException("La lettre de motivation est obligatoire.");
         if (lettre.length() > 4000) throw new RegleMetierException("La lettre de motivation est limitée à 4000 caractères.");
         if (candidatures.existsByEtudiantAndStatut(etudiant, StatutCandidature.ACCEPTEE)) {

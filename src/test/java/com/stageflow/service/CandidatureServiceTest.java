@@ -181,4 +181,27 @@ class CandidatureServiceTest extends ServiceTestBase {
         assertEquals(100.0 / 3, apres.tauxPlacement(), 0.001);
         assertThrows(AccessDeniedException.class, () -> tableauDeBordService.pour(user("lea.martin")));
     }
+
+    @Test
+    void dateLimiteDepasseeRefuseLaCandidatureEtMasqueLOffre() {
+        Offre o = offrePubliee("Expiree", 1);
+        o.setDateLimite(java.time.LocalDate.now().minusDays(1));
+        offreRepository.save(o);
+        Utilisateur hugo = user("hugo.bernard");
+        RegleMetierException e = assertThrows(RegleMetierException.class,
+                () -> candidatureService.candidater(hugo, o.getId(), "Lettre"));
+        assertTrue(e.getMessage().contains("date limite"));
+        assertTrue(offreService.rechercher(hugo, null, null).stream().noneMatch(x -> x.getId().equals(o.getId())));
+        assertThrows(AccessDeniedException.class, () -> offreService.consulter(hugo, o.getId()));
+    }
+
+    @Test
+    void dateLimiteAujourdhuiOuFutureResteOuverte() {
+        Offre o = offrePubliee("Ouverte", 1);
+        o.setDateLimite(java.time.LocalDate.now());
+        offreRepository.save(o);
+        Utilisateur hugo = user("hugo.bernard");
+        assertTrue(offreService.rechercher(hugo, null, null).stream().anyMatch(x -> x.getId().equals(o.getId())));
+        assertNotNull(candidatureService.candidater(hugo, o.getId(), "Lettre"));
+    }
 }

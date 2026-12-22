@@ -5,6 +5,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.LocalDate;
+
 @Entity
 @Getter @Setter @NoArgsConstructor
 public class Offre {
@@ -29,6 +31,13 @@ public class Offre {
     private StatutOffre statut = StatutOffre.BROUILLON;
     @Column(length = 1000)
     private String motifRefus;
+
+    /** Date limite de candidature (incluse) ; null = pas de limite. */
+    private LocalDate dateLimite;
+
+    public boolean estExpiree() { return estExpiree(LocalDate.now()); }
+
+    public boolean estExpiree(LocalDate aujourdhui) { return dateLimite != null && aujourdhui.isAfter(dateLimite); }
 
     public int postesRestants() { return nombrePostes - postesAttribues; }
 }

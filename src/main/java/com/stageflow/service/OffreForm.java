@@ -2,8 +2,11 @@ package com.stageflow.service;
 
 import com.stageflow.domain.Offre;
 import jakarta.validation.constraints.*;
+import org.springframework.format.annotation.DateTimeFormat;
 import lombok.Getter;
 import lombok.Setter;
+
+import java.time.LocalDate;
 
 @Getter @Setter
 public class OffreForm {
@@ -19,6 +22,9 @@ public class OffreForm {
     private String lieu;
     @NotNull(message = "Le nombre de postes est obligatoire.") @Min(value = 1, message = "Il faut au moins 1 poste.") @Max(value = 100, message = "Le nombre de postes est limité à 100.")
     private Integer nombrePostes;
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+    @FutureOrPresent(message = "La date limite ne peut pas être dans le passé.")
+    private LocalDate dateLimite;
 
     public static OffreForm depuis(Offre o) {
         OffreForm f = new OffreForm();
@@ -28,6 +34,7 @@ public class OffreForm {
         f.dureeSemaines = o.getDureeSemaines();
         f.lieu = o.getLieu();
         f.nombrePostes = o.getNombrePostes();
+        f.dateLimite = o.getDateLimite();
         return f;
     }
 }
