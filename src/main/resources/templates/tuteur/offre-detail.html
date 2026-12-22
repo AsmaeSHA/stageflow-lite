@@ -29,6 +29,8 @@
         <dd th:text="${offre.lieu}">Lieu</dd>
         <dt>Nombre de postes</dt>
         <dd th:text="${offre.nombrePostes}">1</dd>
+        <dt>Date limite de candidature</dt>
+        <dd th:text="${offre.dateLimiteCandidature != null} ? ${#temporals.format(offre.dateLimiteCandidature, 'dd/MM/yyyy')} : 'Aucune'">Aucune</dd>
         <dt th:if="${offre.dernierMotif}">Dernier motif de refus</dt>
         <dd th:if="${offre.dernierMotif}" th:text="${offre.dernierMotif}">Motif</dd>
     </dl>

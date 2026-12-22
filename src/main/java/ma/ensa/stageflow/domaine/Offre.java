@@ -10,6 +10,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Version;
+import java.time.LocalDate;
 
 @Entity
 public class Offre {
@@ -43,6 +44,9 @@ public class Offre {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     private Entreprise entreprise;
+
+    /** Dernier jour où l'on peut candidater ; vide : pas de limite. */
+    private LocalDate dateLimiteCandidature;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
@@ -161,6 +165,21 @@ public class Offre {
                          String lieu, Integer nombrePostes) {
         exigerBrouillon();
         appliquerSaisie(titre, description, filiereCiblee, dureeSemaines, lieu, nombrePostes);
+    }
+
+    /** Fixe ou vide la date limite de candidature ; seul un brouillon est modifiable (Q-25). */
+    public void fixerDateLimite(LocalDate dateLimite) {
+        exigerBrouillon();
+        dateLimiteCandidature = dateLimite;
+    }
+
+    /** Vrai à partir du lendemain de la date limite (Q-22). */
+    public boolean dateLimiteDepassee(LocalDate jour) {
+        return dateLimiteCandidature != null && jour.isAfter(dateLimiteCandidature);
+    }
+
+    public LocalDate getDateLimiteCandidature() {
+        return dateLimiteCandidature;
     }
 
     /** BROUILLON → SOUMISE ; l'historique est écrit par l'appelant. */

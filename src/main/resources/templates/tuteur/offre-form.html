@@ -39,6 +39,10 @@
         <input type="number" id="nombrePostes" th:field="*{nombrePostes}" min="1" required>
         <p th:if="${#fields.hasErrors('nombrePostes')}" class="erreur" th:errors="*{nombrePostes}">Erreur</p>
 
+        <label for="dateLimiteCandidature">Date limite de candidature (facultative)</label>
+        <input type="date" id="dateLimiteCandidature" th:field="*{dateLimiteCandidature}">
+        <p th:if="${#fields.hasErrors('dateLimiteCandidature')}" class="erreur">La date limite de candidature n'est pas une date valide.</p>
+
         <button type="submit">Enregistrer</button>
     </form>
     <p><a th:href="@{/tuteur/offres}">Retour à mes offres</a></p>

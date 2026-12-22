@@ -2,6 +2,7 @@ package ma.ensa.stageflow.web;
 
 import jakarta.validation.Valid;
 import ma.ensa.stageflow.application.CandidatureIntrouvableException;
+import ma.ensa.stageflow.application.DateLimiteDepasseeException;
 import ma.ensa.stageflow.application.OffreIntrouvableException;
 import ma.ensa.stageflow.application.ServiceCandidature;
 import ma.ensa.stageflow.application.UtilisateurConnecte;
@@ -104,6 +105,14 @@ public class CandidatureController {
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public String introuvable() {
         return "error";
+    }
+
+    /** Même page que les autres refus, avec le motif (Q-26). */
+    @ExceptionHandler(DateLimiteDepasseeException.class)
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    public String dateLimiteDepassee(DateLimiteDepasseeException exception, Model modele) {
+        modele.addAttribute("message", exception.getMessage());
+        return "acces-refuse";
     }
 
     private static String executer(Long id, Runnable action, String confirmation, RedirectAttributes redirection) {

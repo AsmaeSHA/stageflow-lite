@@ -1,6 +1,8 @@
 package ma.ensa.stageflow.application;
 
+import java.time.Clock;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.function.Consumer;
 import ma.ensa.stageflow.domaine.Candidature;
@@ -28,13 +30,16 @@ public class ServiceCandidature {
     private final CandidatureRepository candidatures;
     private final UtilisateurRepository utilisateurs;
     private final HistoriqueStatutRepository historiques;
+    private final Clock horloge;
 
     public ServiceCandidature(OffreRepository offres, CandidatureRepository candidatures,
-                              UtilisateurRepository utilisateurs, HistoriqueStatutRepository historiques) {
+                              UtilisateurRepository utilisateurs, HistoriqueStatutRepository historiques,
+                              Clock horloge) {
         this.offres = offres;
         this.candidatures = candidatures;
         this.utilisateurs = utilisateurs;
         this.historiques = historiques;
+        this.horloge = horloge;
     }
 
     @Transactional(readOnly = true)
@@ -42,12 +47,12 @@ public class ServiceCandidature {
         return listerOffres(identifiant, null, null);
     }
 
-    /** Offres publiées de la filière de l'étudiant, filtrées par mot-clé (titre, description) et par lieu (EF-05). */
+    /** Offres publiées de la filière de l'étudiant, à date limite non dépassée, filtrées par mot-clé (titre, description) et par lieu (EF-05). */
     @Transactional(readOnly = true)
     public List<OffreOuverte> listerOffres(String identifiant, String motCle, String lieu) {
         Long idFiliere = etudiant(identifiant).getFiliere().getId();
         return offres.rechercherPubliees(idFiliere, motif(motCle, LONGUEUR_MAX_MOT_CLE),
-                        motif(lieu, LONGUEUR_MAX_LIEU)).stream()
+                        motif(lieu, LONGUEUR_MAX_LIEU), aujourdhui()).stream()
                 .map(OffreOuverte::de)
                 .toList();
     }
@@ -141,12 +146,22 @@ public class ServiceCandidature {
         return new AccessDeniedException("Compte inconnu");
     }
 
-    /** Refuse l'accès à une offre d'une autre filière ou qui n'est pas publiée. */
+    private LocalDate aujourdhui() {
+        return LocalDate.now(horloge);
+    }
+
+    /**
+     * Refuse l'accès à une offre d'une autre filière, qui n'est pas publiée ou dont la date limite est dépassée.
+     * La date est vérifiée en dernier : elle n'est révélée qu'à un étudiant qui aurait eu accès à l'offre.
+     */
     private Offre offreOuverte(Long idOffre, Utilisateur etudiant) {
         Offre offre = offres.findById(idOffre).orElseThrow(() -> new OffreIntrouvableException(idOffre));
         if (offre.getStatut() != StatutOffre.PUBLIEE
                 || !offre.getFiliereCiblee().getId().equals(etudiant.getFiliere().getId())) {
             throw new AccessDeniedException("Offre non ouverte à cet étudiant");
+        }
+        if (offre.dateLimiteDepassee(aujourdhui())) {
+            throw new DateLimiteDepasseeException();
         }
         return offre;
     }

@@ -53,9 +53,7 @@ public class OffreController {
             return formulaire(modele, "Créer une offre", BASE);
         }
         try {
-            OffreVue offre = service.creer(formulaire.getTitre(), formulaire.getDescription(),
-                    formulaire.getIdFiliere(), formulaire.getDureeSemaines(), formulaire.getLieu(),
-                    formulaire.getNombrePostes(), utilisateur.getUsername());
+            OffreVue offre = service.creer(formulaire.versSaisie(), utilisateur.getUsername());
             redirection.addFlashAttribute("confirmation", "Offre créée en brouillon.");
             return "redirect:" + BASE + "/" + offre.id();
         } catch (RegleMetierException e) {
@@ -93,9 +91,7 @@ public class OffreController {
             return formulaire(modele, "Modifier l'offre", action);
         }
         try {
-            service.modifier(id, formulaire.getTitre(), formulaire.getDescription(), formulaire.getIdFiliere(),
-                    formulaire.getDureeSemaines(), formulaire.getLieu(), formulaire.getNombrePostes(),
-                    utilisateur.getUsername());
+            service.modifier(id, formulaire.versSaisie(), utilisateur.getUsername());
             redirection.addFlashAttribute("confirmation", "Offre modifiée.");
             return "redirect:" + BASE + "/" + id;
         } catch (RegleMetierException e) {
