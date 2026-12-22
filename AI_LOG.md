@@ -25,8 +25,11 @@ Les commits de l'agent sont préfixés `[agent]`, les retouches manuelles `[manu
 | 20/12 | 10:28 | 11:04 | 36 min | specification.md (B, pilote) | 3 (skill, VALIDÉ AVEC MODIFICATIONS, ACCEPTÉ) | 7 (session 5→16 %, semaine 4→5 %) | ACCEPTÉ par IK (PR #2) ; coût estimé 0,31 $ ; % de session incluant l'usage du chat Claude (hors Claude Code) |
 | 20/12 | 12:01 | 12:16 | 15 min | architecture.md (B, pilote) | 3 (skill, VALIDÉ AVEC MODIFICATIONS, ACCEPTÉ) | 8 (session 18→24 %, semaine 6→7 %) | ACCEPTÉ par CH ; coût estimé 0,37 $ ; % de session incluant l'usage du chat Claude (hors Claude Code) |
 | 20/12 | 15:19 | 17:35 | 2 h 16 | US-02 (B, pilote) | ~25 | 72 (session 0→42 %, semaine 9→15 %) | Sprint terminé, ACCEPTÉ par CH (PR #9) ; coût estimé 3,50 $ ; % de session incluant l'usage du chat Claude |
+| 20/12 | 18:43 | 19:35 | 52 min | US-04 (B, pilote) | ~20 | 52 (session 54→78 %, semaine 17→21 %) | Sprint terminé, ACCEPTÉ par IK (PR #11) ; coût estimé 2,24 $ ; % de session incluant l'usage du chat Claude ; bilan.md indique 46 requêtes / 1,96 $ (relevé avant la fin du bilan) |
 | 20/12 | 20:26 | 20:58 | 32 min | US-06 (B, pilote) | ~20 | 66 (session 1→20 %, semaine 21→24 %) | Sprint terminé, ACCEPTÉ par CH (PR #13) ; coût estimé 2,88 $ ; % de session incluant l'usage du chat Claude |
 | 20/12 | 21:04 | 21:29 | 25 min | US-08 (B, pilote) | ~22 | 58 (session 22→34 %, semaine 24→26 %) | Sprint terminé, ACCEPTÉ par CH (PR #14) ; coût estimé 2,52 $ ; % de session incluant l'usage du chat Claude |
+| 22/12 | 21:43 | 21:48 | 4 min 11 s | Demande de changement sur A-AS (branche changement-AS) | 1 | 13 (session 4→6 %, semaine 2→2 %) | 52 tests passent, application démarre ; 0 intervention ; coût 0,32 $ ; mvn du poste (mvnw KO) ; /usage en « 2x usage », % non comparables au 20/12 |
+| 22/12 | 21:59 | 22:01 | 2 min 17 s | Demande de changement sur A-HA (branche changement-HA) | 1 | 10 (session 7→8 %, semaine 2→2 %) | 58 tests passent (2 nouveaux), application démarre ; 0 intervention ; coût 0,32 $ ; /usage en « 2x usage », % non comparables au 20/12 |
 
 ## Ikram (IK)
 
