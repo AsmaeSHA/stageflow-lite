@@ -1,7 +1,7 @@
 # Journal des validations — approche B
 
-Une ligne par décision du binôme (plan ou résultat). Format de l'annexe D.3.
-Type : `plan` ou `résultat`. Décision : `VALIDÉ`, `VALIDÉ AVEC MODIFICATIONS`, `ACCEPTÉ`, `À REPRENDRE`.
+Une ligne par décision du binôme (plan ou résultat). Format de l'annexe D.3.  
+Type : `plan` ou `résultat`. Décision : `VALIDÉ`, `VALIDÉ AVEC MODIFICATIONS`, `ACCEPTÉ`, `À REPRENDRE`.  
 Par : initiales de la personne qui a pris la décision (AS, HA, IK, CH).
 
 | Date | Étape | Type | Objet | Décision | Défauts ou modifications | Par |
@@ -111,12 +111,12 @@ Par : initiales de la personne qui a pris la décision (AS, HA, IK, CH).
 | 20/12 | US-05 bilan | résultat | Bilan du sprint corrigé | ACCEPTÉ | — | IK |
 | 20/12 | US-06 | plan | Plan d'implémentation US-06 | VALIDÉ AVEC MODIFICATIONS | Pas de verrou (risque noté) ; réutiliser l'exception 404 d'US-07 ; @GetMapping/@PostMapping ; 404 dans le contrôleur ; pas d'entité du domaine dans web ; essai réel | CH |
 | 20/12 | US-06 | résultat | sprints/US-06/plan.md | ACCEPTÉ | — | CH |
-| 20/12 | US-06 | Plan de tests | HA | VALIDÉ AVEC MODIFICATIONS (liste T-20 alignée sur T-08, 2 points tranchés, noms ASCII) | CH | ACCEPTÉ |
-| 20/12 | US-06 | Tests (3a) | HA | VALIDÉ AVEC MODIFICATIONS (CandidatureRecue dans application, types simples) | CH | ACCEPTÉ |
-| 20/12 | US-06 | Code (3b) | HA | VALIDÉ (écarts acceptés : libellés, tri historique, pas de verrou) | CH | ACCEPTÉ |
-| 20/12 | US-06 | Exécution (4) | HA | VALIDÉ (essai complémentaire C4 ajouté) | CH | ACCEPTÉ |
-| 20/12 | US-06 | SonarQube (5) | HA | VALIDÉ AVEC MODIFICATIONS (numéro de PR, option TLS Windows-ROOT) | CH | ACCEPTÉ |
-| 20/12 | US-06 | Bilan (6) | HA | VALIDÉ (réponses : initiales, heures, messages, usage) | CH | ACCEPTÉ |
+| 20/12 | US-06 | plan | Plan de tests (HA) | ACCEPTÉ | VALIDÉ AVEC MODIFICATIONS : liste T-20 alignée sur T-08, 2 points tranchés, noms ASCII | CH |
+| 20/12 | US-06 | résultat | Tests (3a) (HA) | ACCEPTÉ | VALIDÉ AVEC MODIFICATIONS : CandidatureRecue dans application, types simples | CH |
+| 20/12 | US-06 | résultat | Code (3b) (HA) | ACCEPTÉ | VALIDÉ : écarts acceptés : libellés, tri historique, pas de verrou | CH |
+| 20/12 | US-06 | résultat | Exécution (4) (HA) | ACCEPTÉ | VALIDÉ : essai complémentaire C4 ajouté | CH |
+| 20/12 | US-06 | résultat | SonarQube (5) (HA) | ACCEPTÉ | VALIDÉ AVEC MODIFICATIONS : numéro de PR, option TLS Windows-ROOT | CH |
+| 20/12 | US-06 | résultat | Bilan (6) (HA) | ACCEPTÉ | VALIDÉ : réponses : initiales, heures, messages, usage | CH |
 | 20/12 | US-07 plan.md | plan | Plan d'implémentation de l'US-07 | VALIDÉ AVEC MODIFICATIONS | CA-2 et CA-3 par tests automatisés seulement ; page de détail, liste sans bouton (T-US05-24 inchangé) ; nom ServiceCandidature conservé ; absence de verrou sur Candidature signalée pour US-06 ; Playwright « accepter un stage » obligatoire | CH |
 | 20/12 | US-07 plan.md | résultat | Rédaction du plan d'implémentation | ACCEPTÉ | — | CH |
 | 20/12 | US-07 plan-tests.md | plan | Plan de tests de l'US-07 | VALIDÉ AVEC MODIFICATIONS | Caractère invisible (U+200B) dans le nom du T-US07-24, à supprimer | CH |
@@ -133,13 +133,13 @@ Par : initiales de la personne qui a pris la décision (AS, HA, IK, CH).
 | 20/12 | US-07 Sonar | résultat | Analyse de la PR #12 : quality gate Passed dès la première analyse, 0 problème, couverture 100 % | ACCEPTÉ | — | CH |
 | 20/12 | US-07 bilan | plan | Plan du bilan du sprint (étape 6) | VALIDÉ AVEC MODIFICATIONS | Pilote et validatrice, durée et compteurs /usage ajoutés ; vérification au clavier précisée | CH |
 | 20/12 | US-07 bilan | résultat | Bilan du sprint (bilan.md) | ACCEPTÉ | — | CH |
-| 20/12 | US-08 | Plan d'implémentation | HA | VALIDÉ AVEC MODIFICATIONS (points ouverts tranchés, numérateur du taux, leçons Sonar/404, essai réel) | CH | ACCEPTÉ |
-| 20/12 | US-08 | Plan de tests | HA | VALIDÉ AVEC MODIFICATIONS (points A-B-C tranchés, nom T-26 en ASCII, T-09 précisé, comptage 26) | CH | ACCEPTÉ |
-| 20/12 | US-08 | Tests (3a) | HA | VALIDÉ AVEC MODIFICATIONS (exécution sous PowerShell) | CH | ACCEPTÉ |
-| 20/12 | US-08 | Code (3b) | HA | VALIDÉ AVEC MODIFICATIONS (format « 33,3 % », suite complète, contrôle du rôle accepté) | CH | ACCEPTÉ |
-| 20/12 | US-08 | Exécution (4) | HA | VALIDÉ | CH | ACCEPTÉ |
-| 20/12 | US-08 | SonarQube (5) | HA | VALIDÉ AVEC MODIFICATIONS (numéro de PR corrigé, commande sur une ligne) | CH | ACCEPTÉ |
-| 20/12 | US-08 | Bilan (6) | HA | VALIDÉ AVEC MODIFICATIONS (libellé « Numérateur du taux ») | CH | ACCEPTÉ |
+| 20/12 | US-08 | plan | Plan d'implémentation (HA) | ACCEPTÉ | VALIDÉ AVEC MODIFICATIONS : points ouverts tranchés, numérateur du taux, leçons Sonar/404, essai réel | CH |
+| 20/12 | US-08 | plan | Plan de tests (HA) | ACCEPTÉ | VALIDÉ AVEC MODIFICATIONS : points A-B-C tranchés, nom T-26 en ASCII, T-09 précisé, comptage 26 | CH |
+| 20/12 | US-08 | résultat | Tests (3a) (HA) | ACCEPTÉ | VALIDÉ AVEC MODIFICATIONS : exécution sous PowerShell | CH |
+| 20/12 | US-08 | résultat | Code (3b) (HA) | ACCEPTÉ | VALIDÉ AVEC MODIFICATIONS : format « 33,3 % », suite complète, contrôle du rôle accepté | CH |
+| 20/12 | US-08 | résultat | Exécution (4) (HA) | ACCEPTÉ | VALIDÉ | CH |
+| 20/12 | US-08 | résultat | SonarQube (5) (HA) | ACCEPTÉ | VALIDÉ AVEC MODIFICATIONS : numéro de PR corrigé, commande sur une ligne | CH |
+| 20/12 | US-08 | résultat | Bilan (6) (HA) | ACCEPTÉ | VALIDÉ AVEC MODIFICATIONS : libellé « Numérateur du taux » | CH |
 | 22/12 | US-09 documents | plan | Plan de mise à jour de projet.md, specification.md et donnees.md (DC-01) | VALIDÉ AVEC MODIFICATIONS | Texte du client repris mot pour mot ; date du jour par horloge injectable (Clock) ; accès direct à une offre expirée : même page 403 que Q-18 | CH |
 | 22/12 | US-09 documents | résultat | Rédaction de la demande de changement dans les 3 documents | ACCEPTÉ | — | CH |
 | 22/12 | US-09 plan.md | plan | Plan d'implémentation de l'US-09 | VALIDÉ AVEC MODIFICATIONS | Anciennes signatures creer/modifier déléguant aux nouvelles ; @ExceptionHandler limité à DateLimiteDepasseeException ; un seul Clock figé dans les tests ; pas de date affichée à l'étudiant | CH |
@@ -162,23 +162,3 @@ Par : initiales de la personne qui a pris la décision (AS, HA, IK, CH).
 | 22/12 | US-09 Sonar | résultat | Nouvelle analyse de la PR #15 : quality gate Passed, 0 problème, couverture 100 % | ACCEPTÉ | Première relance échouée (disque C: plein), refaite avec TEMP sur D: | CH |
 | 22/12 | US-09 bilan | plan | Plan du bilan du sprint (étape 6) | VALIDÉ AVEC MODIFICATIONS | Heure de fin et durée ajoutées ; requêtes « non mesuré » ; lignes de validations.md et AI_LOG.md ajoutées sur main après la fusion | CH |
 | 22/12 | US-09 bilan | résultat | Bilan du sprint (bilan.md) | ACCEPTÉ | — | CH |
-| 22/12 | US-09 documents | résultat | Rédaction de la demande de changement dans les 3 documents | ACCEPTÉ | — | CH |
-| 22/12 | US-09 plan.md | plan | Plan d'implémentation de l'US-09 | VALIDÉ AVEC MODIFICATIONS | Anciennes signatures creer/modifier déléguant aux nouvelles ; @ExceptionHandler limité à DateLimiteDepasseeException ; un seul Clock figé dans les tests ; pas de date affichée à l'étudiant | CH |
-| 22/12 | US-09 plan.md | résultat | Rédaction du plan d'implémentation | ACCEPTÉ | — | CH |
-| 22/12 | US-09 plan-tests.md | plan | Plan de tests de l'US-09 | VALIDÉ AVEC MODIFICATIONS | T-US09-24 vérifie aussi les dates d'O9 et O10 (écart de 30 jours) ; HorlogeFigee importée seulement par les tests d'US-09 | CH |
-| 22/12 | US-09 plan-tests.md | résultat | Rédaction du plan de tests (24 tests) | ACCEPTÉ | — | CH |
-| 22/12 | US-09 tests | plan | Plan d'écriture des tests (3a, 24 tests) | VALIDÉ AVEC MODIFICATIONS | Utilitaire OffresDeTest accepté, écart à noter au bilan ; HorlogeFigee en @TestConfiguration de premier niveau, importée seulement par les tests d'US-09 | CH |
-| 22/12 | US-09 tests | plan | Plan d'écriture des tests (3a, 24 tests) | VALIDÉ AVEC MODIFICATIONS | Utilitaire OffresDeTest accepté, écart à noter au bilan ; HorlogeFigee en @TestConfiguration de premier niveau, importée seulement par les tests d'US-09 | CH |
-| 22/12 | US-09 tests | résultat | Écriture des tests de l'US-09 (24 tests) | ACCEPTÉ | Échec de compilation attendu (éléments de l'US-09 seulement) | CH |
-| 22/12 | US-09 code | plan | Plan d'écriture du code de l'US-09 | VALIDÉ AVEC MODIFICATIONS | Logique de creer/modifier dans des méthodes privées (pas d'appel interne @Transactional) ; tests avec JDK 21 et PLAYWRIGHT_BROWSERS_PATH ; @GetMapping/@PostMapping, 404 dans le contrôleur, aucune entité dans web, essai réel, caractères invisibles | CH |
-| 22/12 | US-09 code | résultat | Code de l'US-09 (essai réel 14/14) | À REPRENDRE | T-US09-22 en échec : assertion de modèle impossible sur un refus transféré par Spring Security (faute du test) ; remplacer la ligne par « aucun ModelAndView », sans la supprimer | CH |
-| 22/12 | US-09 code | plan | Plan de correction du T-US09-22 (une ligne, suite complète relancée) | VALIDÉ | — | CH |
-| 22/12 | US-09 code | résultat | Correction du T-US09-22 (432 exécutions réussies) | ACCEPTÉ | Écarts au bilan : OffresDeTest, T-US09-22 corrigé après le code, lettre perdue après la date | CH |
-| 22/12 | US-09 exécution | plan | Plan d'exécution de tous les tests et de la couverture (étape 4) | VALIDÉ | — | CH |
-| 22/12 | US-09 Sonar | plan | Plan d'analyse SonarQube Cloud de la PR #15 (étape 5) | VALIDÉ | — | CH |
-| 22/12 | US-09 Sonar | résultat | Analyse de la PR #15 : quality gate Passed, 1 code smell Blocker (java:S2187 sur OffresDeTest) | À REPRENDRE | Utilitaire de test pris pour une classe de tests vide ; renommer en FabriqueOffres | CH |
-| 22/12 | US-09 Sonar | plan | Plan de correction java:S2187 (renommage en FabriqueOffres, 4 fichiers de test) | VALIDÉ | — | CH |
-| 22/12 | US-09 Sonar | plan | Relance de l'analyse avec le dossier temporaire sur D: (disque C: plein, 2 tests de bout en bout non démarrés) | VALIDÉ | — | CH |
-| 22/12 | US-09 Sonar | résultat | Nouvelle analyse de la PR #15 : quality gate Passed, 0 problème, couverture 100 % | ACCEPTÉ | Première relance échouée (disque C: plein), refaite avec TEMP sur D: | CH |
-| 22/12 | US-09 bilan | plan | Plan du bilan du sprint (étape 6) | VALIDÉ AVEC MODIFICATIONS | Heure de fin et durée ajoutées ; requêtes « non mesuré » ; lignes de validations.md et AI_LOG.md ajoutées sur main après la fusion | CH |
-
