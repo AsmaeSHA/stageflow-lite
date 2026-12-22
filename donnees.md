@@ -1,6 +1,6 @@
 # StageFlow Lite — données
 
-Sources : besoin.md, specification.md. Les interprétations Q-1 à Q-17 sont consignées dans projet.md (« Réponses du client »).
+Sources : besoin.md, specification.md, demande de changement DC-01. Les interprétations Q-1 à Q-17 et Q-21 à Q-26 sont consignées dans projet.md (« Réponses du client »).
 
 ## Vue d'ensemble
 ```
@@ -49,6 +49,7 @@ Chaque entité a un attribut `id` (Long, obligatoire, unique, généré).
 | entreprise | Entreprise | oui | celle du tuteur créateur, non modifiable | EF-02, EF-03 |
 | statut | StatutOffre | oui | BROUILLON à la création | EF-03, RG-01 |
 | version | Long | oui | verrou optimiste : empêche deux acceptations simultanées du dernier poste | EF-08 |
+| dateLimiteCandidature | LocalDate | non | dernier jour où l'on peut candidater (Q-22) ; vide = pas de limite (Q-21) ; une date passée est acceptée à la saisie (Q-23) | DC-01 |
 
 Les champs saisis par le tuteur ne sont modifiables qu'au statut BROUILLON (Q-8).
 
@@ -127,6 +128,8 @@ L'acceptation forme une seule opération, entièrement appliquée ou annulée : 
 - Une seule candidature par couple (étudiant, offre), quel que soit son statut : pas de nouvelle candidature après un retrait ou un refus (EF-06).
 - Au plus 5 candidatures actives par étudiant (EF-06).
 - On ne candidate qu'à une offre PUBLIEE de sa propre filière (RG-03).
+- Une offre est « ouverte » si elle est PUBLIEE et que dateLimiteCandidature est vide ou égale ou postérieure à la date du jour. Un étudiant ne consulte que les offres ouvertes de sa filière et ne candidate qu'à elles (DC-01). La date du jour vient d'une horloge injectable (`java.time.Clock`), pour que les tests de date ne dépendent pas du jour d'exécution.
+- L'expiration ne change ni le statut de l'offre ni ses candidatures, et n'ajoute aucune entrée d'historique (Q-24).
 - Un étudiant a au plus une candidature ACCEPTEE ; il n'a alors aucune candidature active et ne peut plus candidater (EF-08, Q-10).
 - 0 ≤ postesAttribues ≤ nombrePostes, et postesAttribues = nombre de candidatures ACCEPTEE de l'offre.
 - Une offre est POURVUE si et seulement si postesAttribues = nombrePostes (EF-08).
@@ -174,6 +177,16 @@ Les données de démonstration contiennent uniquement les empreintes BCrypt des 
 | O8 | Supervision de capteurs | Rif Industrie | GI | 1 (0) | PUBLIEE |
 | O9 | Outil de gestion des tickets | Atlas Logiciel | GI | 1 (0) | PUBLIEE |
 | O10 | Tableau de bord qualité | Rif Industrie | GI | 1 (0) | PUBLIEE |
+
+### Dates limites de candidature (DC-01)
+| Offre | Date limite | Ce qu'elle permet de vérifier |
+|---|---|---|
+| O2 | 15/12/2026 (passée) | après publication par resp.gi, etu.gi3 ne la voit pas ; son accès direct est refusé avec le message |
+| O9 | jour du chargement + 30 jours | offre visible, candidature possible |
+| O10 | jour du chargement | cas limite : encore ouverte le jour même |
+| Autres offres | vide | comportement inchangé |
+
+Les dates d'O9 et O10 sont calculées au chargement des données (date de la base) : sur une base conservée, O10 est fermée dès le lendemain. Les données n'étant chargées que dans une base vide, supprimer la base locale `data/` avant de vérifier. Les tests de date fixent leur horloge et leurs propres dates, sans s'appuyer sur celles d'O9 et O10.
 
 ### Candidatures
 | Réf. | Étudiant | Offre | Statut |

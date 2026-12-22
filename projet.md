@@ -76,6 +76,11 @@ Le projet Maven n'existe pas encore : chaque commande est à vérifier au sprint
 - La quality gate « Sonar way » passe sur le nouveau code de la pull request `us-xx`
 - Le bilan sprints/US-xx/bilan.md est rédigé
 
+## Demandes de changement
+| # | Texte de la demande du client (mot pour mot) | Date | Story |
+|---|---|---|---|
+| DC-01 | « le tuteur saisit une date limite de candidature sur son offre ; après cette date, l'offre n'apparaît plus dans les offres consultables par l'étudiant, et toute candidature est refusée avec un message » | 22/12/2026 | US-09 |
+
 ## Réponses du client
 Le client n'a pas encore répondu : les réponses ci-dessous sont des interprétations retenues par l'équipe, à remplacer par les réponses du client.
 
@@ -98,3 +103,9 @@ Le client n'a pas encore répondu : les réponses ci-dessous sont des interprét
 | Q-15 | Quelles bornes pour la durée et le nombre de postes (EF-03) ? | Interprétation retenue : entiers d'au moins 1, sans maximum | 20/12/2026 |
 | Q-16 | Quelles limites pour les textes ? | Interprétation retenue : textes saisis non vides ; titre 150 caractères, lieu 100, description 4000, lettre de motivation 4000, motif de refus 500 | 20/12/2026 |
 | Q-17 | Quand une offre devient pourvue, que deviennent ses autres candidatures ? | Interprétation retenue : aucun changement automatique ; le tuteur peut encore les traiter, aucune ne peut être acceptée | 20/12/2026 |
+| Q-21 | La date limite de candidature est-elle obligatoire (DC-01) ? | Interprétation retenue : non, elle est facultative ; une offre sans date reste ouverte | 22/12/2026 |
+| Q-22 | Le jour de la date limite est-il encore ouvert (DC-01) ? | Interprétation retenue : oui, l'offre est fermée à partir du lendemain ; la date du jour est celle du serveur | 22/12/2026 |
+| Q-23 | Peut-on saisir, soumettre ou publier une offre dont la date limite est déjà passée ? | Interprétation retenue : oui, aucun contrôle n'est demandé ; l'offre est alors invisible pour les étudiants | 22/12/2026 |
+| Q-24 | Que deviennent les candidatures déposées avant la date limite ? | Interprétation retenue : aucun changement ; elles restent visibles, traitables, acceptables et retirables selon les règles existantes | 22/12/2026 |
+| Q-25 | Le tuteur peut-il modifier la date limite d'une offre publiée ? | Interprétation retenue : non, seulement en brouillon, comme les autres champs (Q-8) | 22/12/2026 |
+| Q-26 | Que se passe-t-il en cas d'accès direct à une offre dont la date limite est dépassée ? | Interprétation retenue : la même page de refus 403 que pour Q-18 (architecture.md), avec le message « La date limite de candidature est dépassée », sans nouvelle page d'erreur ; une candidature envoyée est refusée avec le même message | 22/12/2026 |
