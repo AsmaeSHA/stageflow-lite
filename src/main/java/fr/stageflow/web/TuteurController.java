@@ -80,6 +80,7 @@ public class TuteurController {
         form.setDureeSemaines(o.getDureeSemaines());
         form.setLieu(o.getLieu());
         form.setNombrePostes(o.getNombrePostes());
+        form.setDateLimite(o.getDateLimite());
         model.addAttribute("offreForm", form);
         model.addAttribute("filieres", filieres.findAll());
         model.addAttribute("action", "/tuteur/offres/" + id + "/modifier");

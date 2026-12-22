@@ -10,6 +10,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -39,6 +41,25 @@ class WorkflowIntegrationTest {
         assertThat(h.get(2).getActeur()).isEqualTo("resp-info");
         assertThat(h.get(2).getAncienStatut()).isEqualTo("SOUMISE");
         assertThat(h.get(2).getDate()).isNotNull();
+    }
+
+    @Test
+    void offreApresDateLimiteInvisibleEtCandidatureRefusee() {
+        Offre o = fx.offrePubliee(fx.tutAcme, fx.respInfo, "Dev", fx.info, 2);
+        o.setDateLimite(LocalDate.now().minusDays(1));
+        assertThat(offres.rechercher(fx.etu1, "", "")).doesNotContain(o);
+        assertThatThrownBy(() -> offres.offrePourEtudiant(fx.etu1, o.getId())).isInstanceOf(AccessDeniedException.class);
+        assertThatThrownBy(() -> candidatures.candidater(fx.etu1, o.getId(), "Lettre"))
+                .isInstanceOf(RegleMetierException.class).hasMessageContaining("date limite");
+    }
+
+    @Test
+    void offreOuverteLeJourDeLaDateLimiteOuSansDateLimite() {
+        Offre o = fx.offrePubliee(fx.tutAcme, fx.respInfo, "Dev", fx.info, 2);
+        Offre sans = fx.offrePubliee(fx.tutAcme, fx.respInfo, "Ops", fx.info, 2);
+        o.setDateLimite(LocalDate.now());
+        assertThat(offres.rechercher(fx.etu1, "", "")).contains(o, sans);
+        assertThat(candidatures.candidater(fx.etu1, o.getId(), "Lettre")).isNotNull();
     }
 
     @Test

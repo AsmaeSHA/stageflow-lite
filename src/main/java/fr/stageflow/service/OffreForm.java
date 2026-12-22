@@ -1,6 +1,9 @@
 package fr.stageflow.service;
 
 import jakarta.validation.constraints.*;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import java.time.LocalDate;
 
 public class OffreForm {
     @NotBlank(message = "Le titre est obligatoire")
@@ -28,6 +31,12 @@ public class OffreForm {
     @Max(value = 100, message = "Au maximum 100 postes")
     private Integer nombrePostes;
 
+    @FutureOrPresent(message = "La date limite ne peut pas être dans le passé")
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+    private LocalDate dateLimite;
+
+    public LocalDate getDateLimite() { return dateLimite; }
+    public void setDateLimite(LocalDate dateLimite) { this.dateLimite = dateLimite; }
     public String getTitre() { return titre; }
     public void setTitre(String titre) { this.titre = titre; }
     public String getDescription() { return description; }

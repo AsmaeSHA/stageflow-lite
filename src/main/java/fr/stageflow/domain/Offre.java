@@ -2,6 +2,8 @@ package fr.stageflow.domain;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDate;
+
 @Entity
 public class Offre {
     @Id
@@ -38,6 +40,9 @@ public class Offre {
 
     private String motifRefus;
 
+    /** Dernier jour (inclus) pour candidater ; null = pas de date limite. */
+    private LocalDate dateLimite;
+
     @Version
     private Long version;
 
@@ -66,6 +71,11 @@ public class Offre {
         this.nombrePostes = nombrePostes;
     }
 
+    /** Vrai si la date limite est dépassée à la date donnée (le jour de la date limite reste ouvert). */
+    public boolean isDateLimiteDepassee(LocalDate aujourdhui) {
+        return dateLimite != null && aujourdhui.isAfter(dateLimite);
+    }
+
     public int getPostesRestants() {
         return nombrePostes - postesAttribues;
     }
@@ -89,6 +99,8 @@ public class Offre {
     public int getPostesAttribues() { return postesAttribues; }
     public StatutOffre getStatut() { return statut; }
     public void setStatut(StatutOffre statut) { this.statut = statut; }
+    public LocalDate getDateLimite() { return dateLimite; }
+    public void setDateLimite(LocalDate dateLimite) { this.dateLimite = dateLimite; }
     public String getMotifRefus() { return motifRefus; }
     public void setMotifRefus(String motifRefus) { this.motifRefus = motifRefus; }
 }

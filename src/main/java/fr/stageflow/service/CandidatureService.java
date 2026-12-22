@@ -8,6 +8,7 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
@@ -43,6 +44,11 @@ public class CandidatureService {
         if (!offre.getFiliere().getId().equals(etudiant.getFiliere().getId())
                 || offre.getStatut() != StatutOffre.PUBLIEE) {
             throw new AccessDeniedException("On ne candidate qu'à une offre publiée de sa filière");
+        }
+        if (offre.isDateLimiteDepassee(LocalDate.now())) {
+            throw new RegleMetierException("La date limite de candidature de cette offre est dépassée (le "
+                    + offre.getDateLimite().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"))
+                    + ") : les candidatures sont closes.");
         }
         if (lettre == null || lettre.isBlank()) {
             throw new RegleMetierException("La lettre de motivation est obligatoire.");

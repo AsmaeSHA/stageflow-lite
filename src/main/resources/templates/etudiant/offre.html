@@ -9,6 +9,7 @@
 <div class="carte">
     <p><strong>Entreprise :</strong> <span th:text="${offre.entreprise.nom}"></span></p>
     <p><strong>Lieu :</strong> <span th:text="${offre.lieu}"></span> — <strong>Durée :</strong> <span th:text="${offre.dureeSemaines}"></span> semaines — <strong>Postes :</strong> <span th:text="${offre.nombrePostes}"></span></p>
+    <p th:if="${offre.dateLimite != null}"><strong>Date limite de candidature :</strong> <span th:text="${#temporals.format(offre.dateLimite, 'dd/MM/yyyy')}"></span></p>
     <p th:text="${offre.description}"></p>
 </div>
 <form class="carte" th:action="@{/etudiant/offres/{id}/candidater(id=${offre.id})}" method="post">

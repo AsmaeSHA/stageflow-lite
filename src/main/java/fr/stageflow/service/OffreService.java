@@ -8,6 +8,7 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
@@ -33,6 +34,7 @@ public class OffreService {
         Offre offre = new Offre(form.getTitre().trim(), form.getDescription().trim(), filiere,
                 tuteur.getEntreprise(), tuteur, form.getDureeSemaines(), form.getLieu().trim(),
                 form.getNombrePostes());
+        offre.setDateLimite(form.getDateLimite());
         offres.save(offre);
         historique.enregistrer(TypeObjet.OFFRE, offre.getId(), null, StatutOffre.BROUILLON,
                 tuteur.getIdentifiant(), "Création");
@@ -46,6 +48,7 @@ public class OffreService {
         }
         offre.modifier(form.getTitre().trim(), form.getDescription().trim(), filiere(form.getFiliereId()),
                 form.getDureeSemaines(), form.getLieu().trim(), form.getNombrePostes());
+        offre.setDateLimite(form.getDateLimite());
         return offre;
     }
 
@@ -114,7 +117,8 @@ public class OffreService {
     @Transactional(readOnly = true)
     public List<Offre> rechercher(Utilisateur etudiant, String motCle, String lieu) {
         exigerRole(etudiant, Role.ETUDIANT);
-        return offres.rechercherPubliees(etudiant.getFiliere().getId(), normaliser(motCle), normaliser(lieu));
+        return offres.rechercherPubliees(etudiant.getFiliere().getId(), normaliser(motCle), normaliser(lieu),
+                LocalDate.now());
     }
 
     @Transactional(readOnly = true)
@@ -122,7 +126,7 @@ public class OffreService {
         exigerRole(etudiant, Role.ETUDIANT);
         Offre offre = trouver(id);
         if (!offre.getFiliere().getId().equals(etudiant.getFiliere().getId())
-                || offre.getStatut() != StatutOffre.PUBLIEE) {
+                || offre.getStatut() != StatutOffre.PUBLIEE || offre.isDateLimiteDepassee(LocalDate.now())) {
             throw new AccessDeniedException("Offre non accessible");
         }
         return offre;
