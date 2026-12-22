@@ -147,6 +147,27 @@ Par : initiales de la personne qui a pris la décision (AS, HA, IK, CH).
 | 22/12 | US-09 plan-tests.md | plan | Plan de tests de l'US-09 | VALIDÉ AVEC MODIFICATIONS | T-US09-24 vérifie aussi les dates d'O9 et O10 (écart de 30 jours) ; HorlogeFigee importée seulement par les tests d'US-09 | CH |
 | 22/12 | US-09 plan-tests.md | résultat | Rédaction du plan de tests (24 tests) | ACCEPTÉ | — | CH |
 | 22/12 | US-09 tests | plan | Plan d'écriture des tests (3a, 24 tests) | VALIDÉ AVEC MODIFICATIONS | Utilitaire OffresDeTest accepté, écart à noter au bilan ; HorlogeFigee en @TestConfiguration de premier niveau, importée seulement par les tests d'US-09 | CH |
+| 22/12 | US-09 tests | résultat | Écriture des tests de l'US-09 (24 tests) | ACCEPTÉ | Échec de compilation attendu (éléments de l'US-09 seulement) | CH |
+| 22/12 | US-09 code | plan | Plan d'écriture du code de l'US-09 | VALIDÉ AVEC MODIFICATIONS | Logique de creer/modifier dans des méthodes privées (pas d'appel interne @Transactional) ; tests avec JDK 21 et PLAYWRIGHT_BROWSERS_PATH ; @GetMapping/@PostMapping, 404 dans le contrôleur, aucune entité dans web, essai réel, caractères invisibles | CH |
+| 22/12 | US-09 code | résultat | Code de l'US-09 (essai réel 14/14) | À REPRENDRE | T-US09-22 en échec : assertion de modèle impossible sur un refus transféré par Spring Security (faute du test) ; remplacer la ligne par « aucun ModelAndView », sans la supprimer | CH |
+| 22/12 | US-09 code | plan | Plan de correction du T-US09-22 (une ligne, suite complète relancée) | VALIDÉ | — | CH |
+| 22/12 | US-09 code | résultat | Correction du T-US09-22 (432 exécutions réussies) | ACCEPTÉ | Écarts au bilan : OffresDeTest, T-US09-22 corrigé après le code, lettre perdue après la date | CH |
+| 22/12 | US-09 exécution | plan | Plan d'exécution de tous les tests et de la couverture (étape 4) | VALIDÉ | — | CH |
+| 22/12 | US-09 exécution | résultat | Exécution de tous les tests : 432/432, R1-R6 au vert, couverture 99,8 % des lignes | ACCEPTÉ | OffreController à 82,6 % des lignes (sans blocage) | CH |
+| 22/12 | US-09 Sonar | plan | Plan d'analyse SonarQube Cloud de la PR #15 (étape 5) | VALIDÉ | — | CH |
+| 22/12 | US-09 Sonar | résultat | Analyse de la PR #15 : quality gate Passed, 1 code smell Blocker (java:S2187 sur OffresDeTest) | À REPRENDRE | Utilitaire de test pris pour une classe de tests vide ; renommer en FabriqueOffres | CH |
+| 22/12 | US-09 Sonar | plan | Plan de correction java:S2187 (renommage en FabriqueOffres, 4 fichiers de test) | VALIDÉ | — | CH |
+| 22/12 | US-09 Sonar | résultat | Correction java:S2187 (renommage en FabriqueOffres, 432 tests réussis) | ACCEPTÉ | — | CH |
+| 22/12 | US-09 Sonar | plan | Relance de l'analyse avec le dossier temporaire sur D: (disque C: plein, 2 tests de bout en bout non démarrés) | VALIDÉ | — | CH |
+| 22/12 | US-09 Sonar | résultat | Nouvelle analyse de la PR #15 : quality gate Passed, 0 problème, couverture 100 % | ACCEPTÉ | Première relance échouée (disque C: plein), refaite avec TEMP sur D: | CH |
+| 22/12 | US-09 bilan | plan | Plan du bilan du sprint (étape 6) | VALIDÉ AVEC MODIFICATIONS | Heure de fin et durée ajoutées ; requêtes « non mesuré » ; lignes de validations.md et AI_LOG.md ajoutées sur main après la fusion | CH |
+| 22/12 | US-09 bilan | résultat | Bilan du sprint (bilan.md) | ACCEPTÉ | — | CH |
+| 22/12 | US-09 documents | résultat | Rédaction de la demande de changement dans les 3 documents | ACCEPTÉ | — | CH |
+| 22/12 | US-09 plan.md | plan | Plan d'implémentation de l'US-09 | VALIDÉ AVEC MODIFICATIONS | Anciennes signatures creer/modifier déléguant aux nouvelles ; @ExceptionHandler limité à DateLimiteDepasseeException ; un seul Clock figé dans les tests ; pas de date affichée à l'étudiant | CH |
+| 22/12 | US-09 plan.md | résultat | Rédaction du plan d'implémentation | ACCEPTÉ | — | CH |
+| 22/12 | US-09 plan-tests.md | plan | Plan de tests de l'US-09 | VALIDÉ AVEC MODIFICATIONS | T-US09-24 vérifie aussi les dates d'O9 et O10 (écart de 30 jours) ; HorlogeFigee importée seulement par les tests d'US-09 | CH |
+| 22/12 | US-09 plan-tests.md | résultat | Rédaction du plan de tests (24 tests) | ACCEPTÉ | — | CH |
+| 22/12 | US-09 tests | plan | Plan d'écriture des tests (3a, 24 tests) | VALIDÉ AVEC MODIFICATIONS | Utilitaire OffresDeTest accepté, écart à noter au bilan ; HorlogeFigee en @TestConfiguration de premier niveau, importée seulement par les tests d'US-09 | CH |
 | 22/12 | US-09 tests | plan | Plan d'écriture des tests (3a, 24 tests) | VALIDÉ AVEC MODIFICATIONS | Utilitaire OffresDeTest accepté, écart à noter au bilan ; HorlogeFigee en @TestConfiguration de premier niveau, importée seulement par les tests d'US-09 | CH |
 | 22/12 | US-09 tests | résultat | Écriture des tests de l'US-09 (24 tests) | ACCEPTÉ | Échec de compilation attendu (éléments de l'US-09 seulement) | CH |
 | 22/12 | US-09 code | plan | Plan d'écriture du code de l'US-09 | VALIDÉ AVEC MODIFICATIONS | Logique de creer/modifier dans des méthodes privées (pas d'appel interne @Transactional) ; tests avec JDK 21 et PLAYWRIGHT_BROWSERS_PATH ; @GetMapping/@PostMapping, 404 dans le contrôleur, aucune entité dans web, essai réel, caractères invisibles | CH |
