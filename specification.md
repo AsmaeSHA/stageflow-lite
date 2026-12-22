@@ -1,6 +1,6 @@
 # StageFlow Lite — spécification
 
-Source : besoin.md (EF-01 à EF-10, RG-01 à RG-03). Les interprétations Q-6 à Q-12 sont consignées dans projet.md (« Réponses du client »).
+Sources : besoin.md (EF-01 à EF-10, RG-01 à RG-03) et la demande de changement DC-01 (projet.md, « Demandes de changement »). Les interprétations Q-6 à Q-12 et Q-21 à Q-26 sont consignées dans projet.md (« Réponses du client »).
 
 Statuts d'une offre : brouillon, soumise, publiée, pourvue.
 Statuts d'une candidature : soumise, en étude, retenue, refusée, acceptée, retirée. Une candidature est « active » si elle est soumise, en étude ou retenue (Q-6, Q-7).
@@ -43,6 +43,8 @@ Critères d'acceptation :
   Quand le tuteur tente de la consulter, la modifier ou la soumettre
   Alors l'accès est refusé ; une offre qui n'est pas en brouillon ne peut être ni modifiée ni soumise.
 
+Complété par US-09 (date limite de candidature).
+
 ## US-03 — Publier ou refuser une offre soumise
 - Priorité : Must
 - Exigences couvertes : EF-02, EF-04 ; règles : RG-01, RG-02
@@ -79,6 +81,8 @@ Critères d'acceptation :
   Quand l'étudiant tente d'en ouvrir le détail
   Alors l'accès est refusé.
 
+Complété par US-09 : une offre dont la date limite est dépassée n'est plus consultable.
+
 ## US-05 — Candidater à une offre
 - Priorité : Must
 - Exigences couvertes : EF-02, EF-06 ; règles : RG-03
@@ -99,6 +103,8 @@ Critères d'acceptation :
 - CA-4 (Q-10) : Étant donné un étudiant qui a déjà accepté un stage
   Quand il candidate à une offre publiée de sa filière
   Alors la candidature est refusée avec un message.
+
+Complété par US-09 : aucune candidature après la date limite.
 
 ## US-06 — Traiter les candidatures reçues
 - Priorité : Must
@@ -160,6 +166,27 @@ Critères d'acceptation :
   Quand le responsable tente d'y accéder
   Alors l'accès est refusé ; un étudiant ou un tuteur ne peut pas ouvrir de tableau de bord.
 
+## US-09 — Date limite de candidature
+- Priorité : Must
+- Exigences couvertes : DC-01 (demande de changement), qui complète EF-03, EF-05 et EF-06 ; EF-02
+- Dépend de : US-01, US-02, US-04, US-05
+
+En tant que tuteur entreprise, je veux saisir une date limite de candidature sur mon offre afin de ne plus recevoir de candidatures après cette date.
+
+Critères d'acceptation :
+- CA-1 : Étant donné un tuteur connecté et une offre en brouillon de son entreprise
+  Quand il saisit une date limite de candidature en créant ou en modifiant l'offre
+  Alors la date est enregistrée avec l'offre et affichée ; une offre qui n'est pas en brouillon, ou d'une autre entreprise, ne peut pas recevoir ni changer de date.
+- CA-2 : Étant donné une offre publiée de sa filière dont la date limite est dépassée
+  Quand l'étudiant consulte la liste, fait une recherche ou tente d'ouvrir le détail de l'offre
+  Alors l'offre n'apparaît ni dans la liste ni dans la recherche, et l'accès direct au détail est refusé (403) avec le message « La date limite de candidature est dépassée ».
+- CA-3 : Étant donné une offre dont la date limite est dépassée
+  Quand un étudiant tente d'y candidater
+  Alors la candidature est refusée avec le message « La date limite de candidature est dépassée » et rien n'est enregistré.
+- CA-4 (cas limites) : Étant donné une offre publiée de sa filière dont la date limite est le jour même, ou qui n'a pas de date limite
+  Quand l'étudiant consulte les offres puis candidate
+  Alors l'offre est visible et la candidature est possible, sous les conditions d'US-05.
+
 ## Matrice de couverture
 | Exigence / règle | User story(s) |
 |---|---|
@@ -176,6 +203,7 @@ Critères d'acceptation :
 | RG-01 | US-02, US-03, US-07 |
 | RG-02 | US-02, US-03, US-06, US-07 |
 | RG-03 | US-05 |
+| DC-01 | US-09 |
 
 ## Ordre des sprints
 US-02 à US-08 ne dépendent que de US-01, qui fournit le socle et les données de démonstration. Les stories d'un même rang peuvent être menées dans n'importe quel ordre.
@@ -187,6 +215,7 @@ US-02 à US-08 ne dépendent que de US-01, qui fournit le socle et les données 
 | 3 | US-04, US-05 | Consultation des offres et candidature ; testables avec les offres publiées de démonstration |
 | 4 | US-06, US-07 | Traitement des candidatures, acceptation et retrait ; testables avec les candidatures de démonstration |
 | 5 | US-08 | Tableau de bord : lecture seule, agrège les données des autres stories |
+| 6 | US-09 | Demande de changement DC-01 : modifie la saisie des offres (US-02), la consultation (US-04) et la candidature (US-05) |
 
 ## Contradiction signalée (Q-12)
 RG-01 (« aucun autre passage n'est permis ») contredit EF-04 (une offre refusée revient en brouillon, soit soumise → brouillon). Interprétation retenue : le refus est la seule exception à RG-01, car EF-04 le demande explicitement. La liste complète des passages permis d'une offre est : brouillon → soumise, soumise → publiée, soumise → brouillon (refus), publiée → pourvue.

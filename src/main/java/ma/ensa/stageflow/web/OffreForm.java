@@ -4,9 +4,12 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import java.time.LocalDate;
 import ma.ensa.stageflow.application.OffreVue;
+import ma.ensa.stageflow.application.SaisieOffre;
+import org.springframework.format.annotation.DateTimeFormat;
 
-/** Saisie du tuteur : les six champs modifiables d'une offre (l'entreprise vient de la session). */
+/** Saisie du tuteur : les champs modifiables d'une offre (l'entreprise vient de la session). */
 public class OffreForm {
 
     @NotBlank(message = "Le titre est obligatoire.")
@@ -32,6 +35,10 @@ public class OffreForm {
     @Min(value = 1, message = "Le nombre de postes doit être d'au moins 1.")
     private Integer nombrePostes;
 
+    /** Facultative. */
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+    private LocalDate dateLimiteCandidature;
+
     public static OffreForm de(OffreVue offre) {
         OffreForm formulaire = new OffreForm();
         formulaire.titre = offre.titre();
@@ -40,7 +47,13 @@ public class OffreForm {
         formulaire.dureeSemaines = offre.dureeSemaines();
         formulaire.lieu = offre.lieu();
         formulaire.nombrePostes = offre.nombrePostes();
+        formulaire.dateLimiteCandidature = offre.dateLimiteCandidature();
         return formulaire;
+    }
+
+    public SaisieOffre versSaisie() {
+        return new SaisieOffre(titre, description, idFiliere, dureeSemaines, lieu, nombrePostes,
+                dateLimiteCandidature);
     }
 
     public String getTitre() {
@@ -89,5 +102,13 @@ public class OffreForm {
 
     public void setNombrePostes(Integer nombrePostes) {
         this.nombrePostes = nombrePostes;
+    }
+
+    public LocalDate getDateLimiteCandidature() {
+        return dateLimiteCandidature;
+    }
+
+    public void setDateLimiteCandidature(LocalDate dateLimiteCandidature) {
+        this.dateLimiteCandidature = dateLimiteCandidature;
     }
 }

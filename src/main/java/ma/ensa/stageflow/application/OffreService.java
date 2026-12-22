@@ -53,21 +53,31 @@ public class OffreService {
     }
 
     @Transactional
+    public OffreVue creer(SaisieOffre saisie, String identifiant) {
+        return enregistrerNouvelle(saisie, identifiant);
+    }
+
+    /** Sans date limite. */
+    @Transactional
     public OffreVue creer(String titre, String description, Long idFiliere, Integer dureeSemaines, String lieu,
                           Integer nombrePostes, String identifiant) {
-        Utilisateur auteur = tuteur(identifiant);
-        Offre offre = Offre.creer(titre, description, filiere(idFiliere), dureeSemaines, lieu, nombrePostes,
-                auteur.getEntreprise());
-        offres.save(offre);
-        historiser(offre, null, auteur);
-        return vue(offre);
+        return enregistrerNouvelle(
+                new SaisieOffre(titre, description, idFiliere, dureeSemaines, lieu, nombrePostes, null),
+                identifiant);
     }
 
     @Transactional
+    public void modifier(Long id, SaisieOffre saisie, String identifiant) {
+        appliquerModification(id, saisie, identifiant);
+    }
+
+    /** Sans date limite : une date existante est vidée. */
+    @Transactional
     public void modifier(Long id, String titre, String description, Long idFiliere, Integer dureeSemaines,
                          String lieu, Integer nombrePostes, String identifiant) {
-        Offre offre = offreDeSonEntreprise(id, tuteur(identifiant));
-        offre.modifier(titre, description, filiere(idFiliere), dureeSemaines, lieu, nombrePostes);
+        appliquerModification(id,
+                new SaisieOffre(titre, description, idFiliere, dureeSemaines, lieu, nombrePostes, null),
+                identifiant);
     }
 
     @Transactional
@@ -77,6 +87,23 @@ public class OffreService {
         String ancien = offre.getStatut().name();
         offre.soumettre();
         historiser(offre, ancien, auteur);
+    }
+
+    private OffreVue enregistrerNouvelle(SaisieOffre saisie, String identifiant) {
+        Utilisateur auteur = tuteur(identifiant);
+        Offre offre = Offre.creer(saisie.titre(), saisie.description(), filiere(saisie.idFiliere()),
+                saisie.dureeSemaines(), saisie.lieu(), saisie.nombrePostes(), auteur.getEntreprise());
+        offre.fixerDateLimite(saisie.dateLimiteCandidature());
+        offres.save(offre);
+        historiser(offre, null, auteur);
+        return vue(offre);
+    }
+
+    private void appliquerModification(Long id, SaisieOffre saisie, String identifiant) {
+        Offre offre = offreDeSonEntreprise(id, tuteur(identifiant));
+        offre.modifier(saisie.titre(), saisie.description(), filiere(saisie.idFiliere()), saisie.dureeSemaines(),
+                saisie.lieu(), saisie.nombrePostes());
+        offre.fixerDateLimite(saisie.dateLimiteCandidature());
     }
 
     private void historiser(Offre offre, String ancienStatut, Utilisateur auteur) {

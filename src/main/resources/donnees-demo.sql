@@ -30,6 +30,11 @@ INSERT INTO offre (id, titre, description, filiere_ciblee_id, duree_semaines, li
     (9, 'Outil de gestion des tickets', 'Développer un outil de suivi des demandes.', 1, 8, 'Casablanca', 1, 0, 1, 'PUBLIEE', 0),
     (10, 'Tableau de bord qualité', 'Présenter les indicateurs de qualité.', 1, 8, 'Kénitra', 1, 0, 2, 'PUBLIEE', 0);
 
+-- Dates limites de candidature (DC-01) : O2 passée, O9 dans 30 jours, O10 le jour du chargement
+UPDATE offre SET date_limite_candidature = DATE '2026-12-15' WHERE id = 2;
+UPDATE offre SET date_limite_candidature = DATEADD('DAY', 30, CURRENT_DATE) WHERE id = 9;
+UPDATE offre SET date_limite_candidature = CURRENT_DATE WHERE id = 10;
+
 INSERT INTO candidature (id, etudiant_id, offre_id, lettre_motivation, statut) VALUES
     (1, 1, 5, 'Lettre de motivation fictive pour ce stage.', 'ACCEPTEE'),
     (2, 1, 3, 'Lettre de motivation fictive pour ce stage.', 'RETIREE'),

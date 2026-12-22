@@ -9,6 +9,7 @@
 <body>
 <main>
     <h1>Accès refusé</h1>
+    <p th:if="${message}" class="message erreur" role="alert" th:text="${message}">Motif</p>
     <p>Vous n'avez pas le droit d'effectuer cette action ou de consulter cette page.</p>
     <p><a th:href="@{/connexion}">Retour à la page de connexion</a></p>
 </main>
