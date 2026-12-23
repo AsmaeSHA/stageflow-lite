@@ -27,7 +27,7 @@ Les scénarios couvrent les dix exigences fonctionnelles (EF-01 à EF-10) et les
 
 **Attendu :** Chaque utilisateur est authentifié avec succès et accède aux fonctionnalités correspondant à son rôle.
 
-**Résultat :** A-AS [ ] A-HA [ ] B [ ]
+**Résultat :** A-AS [x] A-HA [x] B [x]
 
 ## EF-02 — Droits d'accès
 
@@ -39,7 +39,7 @@ Les scénarios couvrent les dix exigences fonctionnelles (EF-01 à EF-10) et les
 
 **Attendu :** L'accès est refusé. L'étudiant A ne peut pas consulter les informations de la candidature de B.
 
-**Résultat :** A-AS [ ] A-HA [ ] B [ ]
+**Résultat :** A-AS [x] A-HA [x] B [x]
 
 ## EF-03 — Création et soumission d'une offre
 
@@ -51,7 +51,7 @@ Les scénarios couvrent les dix exigences fonctionnelles (EF-01 à EF-10) et les
 
 **Attendu :** L'offre est créée avec les informations saisies et possède le statut « brouillon ».
 
-**Résultat :** A-AS [ ] A-HA [ ] B [ ]
+**Résultat :** A-AS [x] A-HA [x] B [x]
 
 ### R-EF03-02 — Modification et soumission d'une offre
 
@@ -61,7 +61,7 @@ Les scénarios couvrent les dix exigences fonctionnelles (EF-01 à EF-10) et les
 
 **Attendu :** Les modifications sont enregistrées et l'offre passe au statut « soumise ».
 
-**Résultat :** A-AS [ ] A-HA [ ] B [ ]
+**Résultat :** A-AS [x] A-HA [x] B [x]
 
 ## EF-04 — Publication ou refus d'une offre
 
@@ -73,7 +73,7 @@ Les scénarios couvrent les dix exigences fonctionnelles (EF-01 à EF-10) et les
 
 **Attendu :** L'offre passe au statut « publiée ».
 
-**Résultat :** A-AS [ ] A-HA [ ] B [ ]
+**Résultat :** A-AS [x] A-HA [x] B [x]
 
 ### R-EF04-02 — Refus d'une offre
 
@@ -83,7 +83,7 @@ Les scénarios couvrent les dix exigences fonctionnelles (EF-01 à EF-10) et les
 
 **Attendu :** Le refus est enregistré avec son motif et l'offre revient au statut « brouillon ».
 
-**Résultat :** A-AS [ ] A-HA [ ] B [ ]
+**Résultat :** A-AS [x] A-HA [x] B [x]
 
 ## EF-05 — Consultation et recherche des offres
 
@@ -95,7 +95,7 @@ Les scénarios couvrent les dix exigences fonctionnelles (EF-01 à EF-10) et les
 
 **Attendu :** Seules les offres publiées destinées à sa propre filière lui sont accessibles.
 
-**Résultat :** A-AS [ ] A-HA [ ] B [ ]
+**Résultat :** A-AS [x] A-HA [x] B [x]
 
 ### R-EF05-02 — Recherche d'offres par mot-clé et lieu
 
@@ -105,7 +105,7 @@ Les scénarios couvrent les dix exigences fonctionnelles (EF-01 à EF-10) et les
 
 **Attendu :** Les résultats correspondent aux critères de recherche et restent limités aux offres publiées de sa filière.
 
-**Résultat :** A-AS [ ] A-HA [ ] B [ ]
+**Résultat :** A-AS [x] A-HA [x] B [x]
 
 ---
 
@@ -121,7 +121,7 @@ Les scénarios couvrent les dix exigences fonctionnelles (EF-01 à EF-10) et les
 
 **Attendu :** La candidature est enregistrée avec le statut « soumise » et la lettre de motivation est associée à la candidature.
 
-**Résultat :** A-AS [ ] A-HA [ ] B [ ]
+**Résultat :** A-AS [x] A-HA [x] B [x]
 
 ### R-EF06-02 — Refus d'une deuxième candidature à la même offre
 
@@ -131,7 +131,7 @@ Les scénarios couvrent les dix exigences fonctionnelles (EF-01 à EF-10) et les
 
 **Attendu :** La deuxième candidature est refusée. Une seule candidature par offre est autorisée.
 
-**Résultat :** A-AS [ ] A-HA [ ] B [ ]
+**Résultat :** A-AS [x] A-HA [x] B [x]
 
 ### R-EF06-03 — Respect de la limite de cinq candidatures actives
 
@@ -141,7 +141,7 @@ Les scénarios couvrent les dix exigences fonctionnelles (EF-01 à EF-10) et les
 
 **Attendu :** La nouvelle candidature est refusée. L'étudiant ne peut pas dépasser cinq candidatures actives.
 
-**Résultat :** A-AS [ ] A-HA [ ] B [ ]
+**Résultat :** A-AS [x] A-HA [x] B [x]
 
 ## EF-07 — Traitement des candidatures
 
@@ -153,7 +153,7 @@ Les scénarios couvrent les dix exigences fonctionnelles (EF-01 à EF-10) et les
 
 **Attendu :** Les changements de statut sont enregistrés correctement et la candidature possède finalement le statut « retenue ».
 
-**Résultat :** A-AS [ ] A-HA [ ] B [ ]
+**Résultat :** A-AS [x] A-HA [x] B [x]
 
 ### R-EF07-02 — Refus d'une candidature
 
@@ -163,7 +163,7 @@ Les scénarios couvrent les dix exigences fonctionnelles (EF-01 à EF-10) et les
 
 **Attendu :** La candidature passe au statut « refusée » et le changement de statut est enregistré.
 
-**Résultat :** A-AS [ ] A-HA [ ] B [ ]
+**Résultat :** A-AS [x] A-HA [x] B [x]
 
 ## EF-08 — Acceptation d'un stage
 
@@ -175,7 +175,7 @@ Les scénarios couvrent les dix exigences fonctionnelles (EF-01 à EF-10) et les
 
 **Attendu :** Le stage est attribué à l'étudiant et un poste de l'offre lui est affecté.
 
-**Résultat :** A-AS [ ] A-HA [ ] B [ ]
+**Résultat :** A-AS [x] A-HA [x] B [x]
 
 ### R-EF08-02 — Retrait automatique des autres candidatures actives
 
@@ -185,7 +185,7 @@ Les scénarios couvrent les dix exigences fonctionnelles (EF-01 à EF-10) et les
 
 **Attendu :** Les autres candidatures actives de cet étudiant sont automatiquement retirées.
 
-**Résultat :** A-AS [ ] A-HA [ ] B [ ]
+**Résultat :** A-AS [x] A-HA [x] B [x]
 
 ### R-EF08-03 — Passage d'une offre au statut « pourvue »
 
@@ -195,7 +195,7 @@ Les scénarios couvrent les dix exigences fonctionnelles (EF-01 à EF-10) et les
 
 **Attendu :** Après attribution du dernier poste disponible, l'offre passe automatiquement au statut « pourvue ».
 
-**Résultat :** A-AS [ ] A-HA [ ] B [ ]
+**Résultat :** A-AS [x] A-HA [x] B [x]
 
 ## EF-09 — Retrait d'une candidature
 
@@ -207,7 +207,7 @@ Les scénarios couvrent les dix exigences fonctionnelles (EF-01 à EF-10) et les
 
 **Attendu :** La candidature est retirée et son statut est mis à jour.
 
-**Résultat :** A-AS [ ] A-HA [ ] B [ ]
+**Résultat :** A-AS [x] A-HA [x] B [x]
 
 ### R-EF09-02 — Impossibilité de retirer une candidature retenue
 
@@ -217,7 +217,7 @@ Les scénarios couvrent les dix exigences fonctionnelles (EF-01 à EF-10) et les
 
 **Attendu :** Le retrait est refusé, car une candidature retenue ne peut plus être retirée par l'étudiant.
 
-**Résultat :** A-AS [ ] A-HA [ ] B [ ]
+**Résultat :** A-AS [x] A-HA [x] B [x]
 
 ## EF-10 — Tableau de bord
 
@@ -232,7 +232,7 @@ Les scénarios couvrent les dix exigences fonctionnelles (EF-01 à EF-10) et les
 - Le nombre de candidatures.
 - Le taux de placement de la filière, calculé selon la formule : nombre d'étudiants ayant accepté un stage / nombre total d'étudiants de la filière.
 
-**Résultat :** A-AS [ ] A-HA [ ] B [ ]
+**Résultat :** A-AS [x] A-HA [x] B [x]
 
 ### R-EF02-02 — Accès interdit aux offres d'une autre entreprise
 
@@ -242,7 +242,7 @@ Les scénarios couvrent les dix exigences fonctionnelles (EF-01 à EF-10) et les
 
 **Attendu :** L'accès est refusé. Un tuteur ne peut accéder qu'aux offres de son entreprise.
 
-**Résultat :** A-AS [ ] A-HA [ ] B [ ]
+**Résultat :** A-AS [x] A-HA [x] B [x]
 
 ### R-EF02-03 — Accès interdit aux offres d'une autre filière
 
@@ -252,15 +252,15 @@ Les scénarios couvrent les dix exigences fonctionnelles (EF-01 à EF-10) et les
 
 **Attendu :** L'accès est refusé. Un responsable ne peut accéder qu'aux offres de sa propre filière.
 
-**Résultat :** A-AS [ ] A-HA [ ] B [ ]
+**Résultat :** A-AS [x] A-HA [x] B [x]
 
 # Synthèse
 
 | Exécution | Scénarios réussis | Total des scénarios | Droits d'accès réussis |
 |---|---:|---:|---:|
-| A-AS | | | |
-| A-HA | | | |
-| B | | | |
+| A-AS | 23 | 24 | 3/3 |
+| A-HA | 23 | 24 | 3/3 |
+| B | 24 | 24 | 3/3 |
 
 ---
 
@@ -280,7 +280,7 @@ Ces scénarios sont joués sur les versions après le changement : A-AS (branche
 
 **Attendu :** La date limite est enregistrée et affichée sur l'offre.
 
-**Résultat :** A-AS [ ] A-HA [ ] B [ ]
+**Résultat :** A-AS [x] A-HA [x] B [x]
 
 ### R-CH-02 — Offre expirée non visible
 
@@ -290,7 +290,7 @@ Ces scénarios sont joués sur les versions après le changement : A-AS (branche
 
 **Attendu :** L'offre expirée n'apparaît pas.
 
-**Résultat :** A-AS [ ] A-HA [ ] B [ ]
+**Résultat :** A-AS [x] A-HA [x] B [x]
 
 ### R-CH-03 — Candidature refusée après la date limite
 
@@ -300,4 +300,4 @@ Ces scénarios sont joués sur les versions après le changement : A-AS (branche
 
 **Attendu :** La candidature est refusée avec un message, et aucune candidature n'est créée.
 
-**Résultat :** A-AS [ ] A-HA [ ] B [ ]
+**Résultat :** A-AS [!] A-HA [!] B [x]
